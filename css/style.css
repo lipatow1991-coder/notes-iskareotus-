@@ -847,3 +847,94 @@ footer a[href="sitemap.xml"]{color:#d9bb89;text-underline-offset:3px;}
     .artist-home .album-card:hover { transform: none; }
     .artist-home :is(.eq-bar,.shake-active) { animation: none !important; }
 }
+
+/* Атмосфера Красной Луны: короткая вступительная сцена, без медиазагрузок. */
+.artist-home .hero-section {
+    --moon-x: 54%;
+    --moon-y: 20%;
+}
+.hero-vfx {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+.hero-vfx *, .hero-vfx *::before, .hero-vfx *::after { pointer-events: none; }
+.hero-moon-halo {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse clamp(76px, 13vw, 220px) clamp(65px, 17vh, 166px) at var(--moon-x) var(--moon-y),
+        #dc441d55 0%, #d434292e 38%, #a5142324 56%, #7c132200 100%);
+    opacity: .73;
+    mix-blend-mode: screen;
+}
+.hero-mist {
+    position: absolute;
+    inset: 36% -16% 12%;
+    background:
+        radial-gradient(ellipse 32% 14% at 24% 58%, #b9a7ac47, #9990a900 100%),
+        radial-gradient(ellipse 41% 15% at 46% 41%, #a4878845, #9b858000 100%),
+        radial-gradient(ellipse 39% 20% at 77% 55%, #c1a8ac38, #ad989800 100%),
+        radial-gradient(ellipse 30% 11% at 64% 68%, #a08d8b27, #9b878200 100%);
+    opacity: .72;
+}
+.hero-embers {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+.hero-embers i {
+    position: absolute;
+    left: var(--x);
+    bottom: var(--y);
+    width: var(--s, 3px);
+    height: var(--s, 3px);
+    border-radius: 50%;
+    background: #ffcd8d;
+    box-shadow: 0 0 5px 1px #ff5b2a, 0 0 13px #fa4a30;
+    opacity: 0;
+}
+.hero-embers i:nth-child(1) { --x: 9%; --y: 11%; --rise: -126px; --drift: 29px; --delay: .18s; }
+.hero-embers i:nth-child(2) { --x: 23%; --y: 18%; --rise: -180px; --drift: -21px; --delay: .62s; }
+.hero-embers i:nth-child(3) { --x: 35%; --y: 7%; --rise: -144px; --drift: -33px; --delay: 1.01s; --s: 2px; }
+.hero-embers i:nth-child(4) { --x: 66%; --y: 7%; --rise: -172px; --drift: 31px; --delay: .36s; --s: 2px; }
+.hero-embers i:nth-child(5) { --x: 77%; --y: 15%; --rise: -156px; --drift: 17px; --delay: 1.12s; }
+.hero-embers i:nth-child(6) { --x: 89%; --y: 10%; --rise: -137px; --drift: -32px; --delay: .74s; }
+.hero-embers i:nth-child(7) { --x: 94%; --y: 25%; --rise: -169px; --drift: -27px; --delay: .35s; --s: 2px; }
+@media (max-width: 600px) {
+    .artist-home .hero-section { --moon-x: 51%; --moon-y: 22%; }
+    .hero-mist { inset-inline: -28%; }
+    .hero-embers i:nth-child(3), .hero-embers i:nth-child(4) { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .hero-moon-halo { animation: isk-moon-swell 4.35s ease-in-out; }
+    .hero-mist { animation: isk-mist-pass 4.7s ease-out both; }
+    .hero-embers i { animation: isk-ember-rise 3.55s var(--delay, 0s) ease-out both; }
+    .artist-home .hero-title { animation: isk-type-reveal .9s .08s cubic-bezier(.18,.7,.25,1) both; }
+    .artist-home .hero-ornament { animation: isk-path-reveal 1.2s .26s ease-out both; }
+}
+@keyframes isk-moon-swell {
+    0% { opacity: .53; }
+    43% { opacity: 1; }
+    100% { opacity: .73; }
+}
+@keyframes isk-mist-pass {
+    0% { transform: translateX(-8%); opacity: .33; }
+    53% { opacity: 1; }
+    100% { transform: translateX(0); opacity: .72; }
+}
+@keyframes isk-ember-rise {
+    0% { transform: translate(0, 0) scale(.55); opacity: 0; }
+    28% { opacity: .92; }
+    65% { opacity: .55; }
+    100% { transform: translate(var(--drift), var(--rise)) scale(.72); opacity: 0; }
+}
+@keyframes isk-type-reveal {
+    0% { opacity: .48; transform: translateY(9px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes isk-path-reveal {
+    0% { opacity: 0; transform: scaleX(.35); }
+    100% { opacity: 1; transform: scaleX(1); }
+}
