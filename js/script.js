@@ -69,6 +69,28 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    const featuredPlayer = document.getElementById("featuredPlayer");
+    if (featuredPlayer) {
+        const choices = [...document.querySelectorAll(".featured-track")];
+        const status = document.getElementById("featuredStatus");
+        choices.forEach(button => button.addEventListener("click", () => {
+            if (button.getAttribute("aria-pressed") !== "true") {
+                choices.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+                featuredPlayer.src = button.dataset.src;
+                featuredPlayer.setAttribute("aria-label", `Плеер: ${button.textContent}`);
+            }
+            status.textContent = "";
+            featuredPlayer.play().catch(error => {
+                if (error.name !== "AbortError") status.textContent = "Не удалось запустить трек. Попробуйте ещё раз или откройте альбом на стриминге.";
+            });
+        }));
+        featuredPlayer.addEventListener("play", () => bgMusic?.pause());
+        featuredPlayer.addEventListener("playing", () => { status.textContent = ""; });
+        featuredPlayer.addEventListener("error", () => { status.textContent = "Не удалось загрузить трек. Попробуйте открыть альбом на стриминге."; });
+        bgMusic?.addEventListener("play", () => featuredPlayer.pause());
+        bgMusic?.addEventListener("pause", updateMusicButton);
+    }
+
     const modalPlayer = document.getElementById("modalPlayer");
     if (modalPlayer) {
         modalPlayer.addEventListener("error", () => showPlayerStatus("Не удалось загрузить аудио. Попробуйте другой трек."));
@@ -95,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // --- 4. ГЕНЕРАТОР ИСКР НА ФОНЕ ---
     const sparksContainer = document.getElementById("sparks-container");
     
-    if (sparksContainer) {
+    if (sparksContainer && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         function createSpark() {
             const spark = document.createElement("div");
             spark.classList.add("spark");
@@ -153,6 +175,7 @@ function openAlbum(albumTitle, folderPath, tracks) {
         shakeBtn.classList.remove('active');
     }
 
+    document.getElementById("featuredPlayer")?.pause();
     wasBackgroundPlayingBeforeAlbum = Boolean(bgMusic && !bgMusic.paused);
     previouslyFocusedElement = document.activeElement;
     if (bgMusic) bgMusic.pause();

@@ -724,3 +724,73 @@ footer a[href="sitemap.xml"]{color:#d9bb89;text-underline-offset:3px;}
 .album-actions > .album-play-button { color:#dfd1c4; border:1px solid #66534b; background:#1c1414; cursor:pointer; }
 .album-actions > .album-play-button:hover { color:#fff; border-color:#a77556; }
 @media (max-width:600px){ .hero-discovery{font-size:.9rem;} .album-actions > .music-platform-link{font-size:1rem;} }
+
+/* Главная: короткий путь от профиля к музыке. */
+.artist-home .site-nav {
+    position: sticky; inset-block-start: 0; display: flex; justify-content: center;
+    align-items: center; gap: clamp(2px, 2.3vw, 26px); padding: 3px 6px;
+    max-height: none; flex-wrap: nowrap; overflow: visible;
+    background: #100a0c; border-bottom: 1px solid #633335;
+}
+.site-nav a {
+    display: inline-flex; align-items: center; min-height: 44px; margin: 0;
+    padding: 0 clamp(5px, 1.65vw, 15px); color: #f1ddcf;
+    font: 700 clamp(.82rem, 3.5vw, 1rem) Arial, sans-serif;
+    text-transform: none; white-space: nowrap;
+}
+.artist-home :is(section[id], main[id]) { scroll-margin-top: 56px; }
+.artist-home :is(a,button,audio):focus-visible { outline: 2px solid #f4c888; outline-offset: 3px; }
+.artist-home .hero-section {
+    height: auto; min-height: min(710px, calc(100svh - 51px)); padding: clamp(24px, 4vw, 55px) 14px;
+    background-attachment: scroll;
+}
+.artist-home .hero-section::before {
+    background: linear-gradient(180deg,rgba(13,5,8,.55),rgba(8,5,7,.93));
+}
+.artist-home .logo-container {
+    width: clamp(88px, 23vw, 168px); height: auto; aspect-ratio: 1;
+    flex-shrink: 0; margin-bottom: 14px; animation: none;
+    border: 2px solid #a74844; box-shadow: 0 0 25px #641a20;
+}
+.artist-home .hero-subtitle {
+    margin: 0; font: 700 clamp(.7rem,2.4vw,.88rem) Arial, sans-serif;
+    color: #edbe8f; letter-spacing: .14em;
+}
+.artist-home .hero-title {
+    margin: 4px 0 0; line-height: 1.04; letter-spacing: .025em; animation: none;
+    font-size: clamp(1.95rem, 8.4vw, 4.8rem); color: #fff3e7;
+    text-shadow: 0 2px 3px #000, 0 0 24px #a43237;
+}
+.artist-home .hero-discovery {
+    color: #f0dfda; font-size: clamp(.87rem,2.6vw,1.04rem); max-width: 39ch;
+    margin: 8px auto 0; padding: 0;
+}
+.artist-home .hero-content .hero-actions { flex-direction: row; gap: 8px; margin-top: 12px; }
+.artist-home .hero-content .hero-actions a { width: auto; padding-inline: 12px; font-size: .9rem; }
+.featured-player {
+    width: min(100%, 430px); padding: 10px 12px; margin-top: 14px;
+    background: #180e11f5; border: 1px solid #713736; border-radius: 12px; color: #f6e8df;
+}
+.featured-caption { color: #efb98e; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+.featured-options { display: flex; justify-content: center; align-items: stretch; gap: 6px; margin: 6px 0 8px; }
+.featured-track {
+    background: #231519; border: 1px solid #835751; color: #fff5ea; border-radius: 7px;
+    font: 700 clamp(.75rem, 2.8vw, .93rem) Arial, sans-serif; min-height: 44px; padding: 4px 8px; cursor: pointer;
+}
+.featured-track[aria-pressed="true"] { border-color: #e09877; background: #6a2328; }
+.featured-track:hover { border-color: #ffd1a4; }
+#featuredPlayer { display: block; width: 100%; height: 45px; color-scheme: dark; }
+.featured-status:not(:empty) { margin-top: 6px; color: #ffd9a8; font-size: .85rem; }
+.clips-section {
+    position: relative; z-index: 1; background: #160f14; border-block: 1px solid #66303a;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px;
+    padding: 28px max(16px, calc((100% - 1040px) / 2));
+}
+.clips-section h2 { font-size: clamp(1.3rem, 4vw, 2rem); color: #ffe9db; }
+.clips-section p:not(.featured-caption) { color: #dec8c4; }
+.artist-footer .footer-links { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: center; align-items: center; margin-bottom: 14px; }
+.artist-footer .footer-links a { color: #ebc8af; }
+.artist-footer .music-btn { margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .artist-home .section-title, .artist-home .eq-bar, .artist-home .shake-active { animation: none !important; }
+}

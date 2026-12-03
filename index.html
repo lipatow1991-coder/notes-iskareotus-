@@ -11,47 +11,61 @@
     <link rel="icon" type="image/jpeg" href="images/logo.jpg">
     <link rel="canonical" href="https://lipatow1991-coder.github.io/notes-iskareotus-/">
     <link rel="sitemap" type="application/xml" href="sitemap.xml">
+    <meta property="og:url" content="https://lipatow1991-coder.github.io/notes-iskareotus-/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ru_RU">
     <meta property="og:title" content="NOTES ISKAREOTUS — музыка, альбомы и творческие проекты">
-    <meta property="og:description" content="Симфонический готик-метал, готическое фэнтези, пять релизов. Слушайте музыку и знакомьтесь с другими проектами автора.">
+    <meta property="og:description" content="Симфонический готик-метал и тёмное фэнтези. Слушайте треки на сайте, смотрите клипы и открывайте дискографию.">
     <meta property="og:image" content="https://lipatow1991-coder.github.io/notes-iskareotus-/images/logo.jpg">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"NOTES ISKAREOTUS","genre":["Symphonic gothic metal","Dark fantasy metal"],"url":"https://lipatow1991-coder.github.io/notes-iskareotus-/","sameAs":["https://www.tiktok.com/@notesiskareotus","https://open.spotify.com/artist/7x7m8jPYnWod0TBNC439X2","https://music.yandex.ru/artist/26548838","https://band.link/ZZAbz"]}</script>
     <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261203">
 </head>
-<body>
+<body class="artist-home">
 
-    <div id="sparks-container"></div>
+    <div id="sparks-container" aria-hidden="true"></div>
 
-<audio id="clickSound" src="sounds/click.mp3" preload="auto"></audio>
-    <audio id="bgMusic" src="sounds/ambient.mp3" loop></audio>
+    <audio id="bgMusic" src="sounds/ambient.mp3" preload="none" loop></audio>
 
-    <nav aria-label="Основная навигация">
-        <a href="#home">Главная</a>
-        <a href="#about">Описание</a>
-        <a href="#music">Музыка</a>
-        <a href="#projects">Другие проекты</a>
-        <a href="#orders">Музыка на заказ</a>
-        <a href="https://www.tiktok.com/@notesiskareotus" target="_blank" rel="noopener noreferrer">TikTok</a>
-        <a href="https://vk.com/notesiskareotus" target="_blank" rel="noopener noreferrer">ВК</a>
-        <a href="https://t.me/Wechernihuter" target="_blank" rel="noopener noreferrer">Telegram</a>
-        <button id="musicBtn" class="music-btn" type="button" aria-pressed="false">🔊 Включить фон</button>
+    <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#home" aria-label="На главную">Главная</a>
+        <a href="#music">Альбомы</a>
+        <a href="#clips">Клипы</a>
+        <a href="#orders">На заказ</a>
     </nav>
 
-    <section id="home" class="hero-section">
-        <div class="hero-content fade-in">
-            <h2 class="hero-subtitle">НЕЗАВИСИМЫЙ МУЗЫКАЛЬНЫЙ ПРОЕКТ</h2>
-            <h1 class="hero-title">NOTES ISKAREOTUS</h1>
+    <main>
+    <section id="home" class="hero-section" aria-labelledby="artistTitle">
+        <div class="hero-content">
             <div class="logo-container">
-                <img src="images/logo.jpg" alt="NOTES ISKAREOTUS Logo" class="main-logo">
+                <img src="images/logo.jpg" alt="" class="main-logo" width="180" height="180" fetchpriority="high">
             </div>
-            <p class="hero-discovery">Пять выпущенных альбомов · Мрачные истории · Gothic & Symphonic Metal</p>
+            <p class="hero-subtitle">Симфонический готик-метал</p>
+            <h1 class="hero-title" id="artistTitle">NOTES ISKAREOTUS</h1>
+            <p class="hero-discovery">Тяжёлые гитары, оперный баритон и истории из тёмного фэнтези.</p>
+            <div class="featured-player" aria-label="Избранные треки">
+                <p class="featured-caption">Слушать на сайте</p>
+                <div class="featured-options" aria-label="Выбрать трек">
+                    <button class="featured-track" type="button" aria-pressed="true" data-src="music/album5/08.mp3">Пепел империи</button>
+                    <button class="featured-track" type="button" aria-pressed="false" data-src="music/album2/03.mp3">Кладбище драконов</button>
+                </div>
+                <audio id="featuredPlayer" controls preload="none" src="music/album5/08.mp3" aria-label="Плеер: Пепел империи"></audio>
+                <p id="featuredStatus" class="featured-status" role="status"></p>
+            </div>
             <div class="hero-actions">
-                <a class="primary-cta" href="#music">Слушать альбомы</a>
-                <a class="secondary-cta" href="https://band.link/ZZAbz" target="_blank" rel="noopener noreferrer">🎧 Все стриминги</a>
+                <a class="primary-cta" href="#music">Все альбомы</a>
+                <a class="secondary-cta" href="#clips">Смотреть клипы</a>
             </div>
         </div>
+    </section>
+
+    <section id="clips" class="clips-section" aria-labelledby="clipsTitle">
+        <div>
+            <p class="featured-caption">Мрачные истории в кадре</p>
+            <h2 id="clipsTitle">Клипы NOTES ISKAREOTUS</h2>
+            <p>Смотри музыкальные видео в официальном профиле проекта.</p>
+        </div>
+        <a class="secondary-cta" href="https://www.tiktok.com/@notesiskareotus" target="_blank" rel="noopener noreferrer">Открыть TikTok</a>
     </section>
 
     <section id="about" class="content-section bg-runes">
@@ -251,7 +265,15 @@
         </div>
     </section>
 
-    <footer>
+    </main>
+    <footer class="artist-footer">
+        <div class="footer-links" aria-label="Разделы сайта и соцсети">
+            <a href="#about">О проекте</a>
+            <a href="#projects">Другие проекты</a>
+            <a href="https://vk.com/notesiskareotus" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+            <a href="https://t.me/Wechernihuter" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <button id="musicBtn" class="music-btn" type="button" aria-pressed="false">🔊 Включить фон</button>
+        </div>
         <p>© 2026 NOTES ISKAREOTUS. <a href="sitemap.xml" aria-label="XML-карта сайта">Карта сайта</a></p>
     </footer>
 
@@ -277,6 +299,6 @@
         </div>
     </div>
 
-    <script src="js/script.js"></script>
+    <script src="js/script.js?v=20261203"></script>
 </body>
 </html>
