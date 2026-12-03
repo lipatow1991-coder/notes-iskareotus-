@@ -15,15 +15,14 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ru_RU">
     <meta property="og:title" content="NOTES ISKAREOTUS — музыка, альбомы и творческие проекты">
-    <meta property="og:description" content="Симфонический готик-метал и тёмное фэнтези. Слушайте треки на сайте, смотрите клипы и открывайте дискографию.">
+    <meta property="og:description" content="Симфонический готик-метал и тёмное фэнтези. Официальная дискография, клипы и другие проекты NOTES ISKAREOTUS.">
     <meta property="og:image" content="https://lipatow1991-coder.github.io/notes-iskareotus-/images/logo.jpg">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"NOTES ISKAREOTUS","genre":["Symphonic gothic metal","Dark fantasy metal"],"url":"https://lipatow1991-coder.github.io/notes-iskareotus-/","sameAs":["https://www.tiktok.com/@notesiskareotus","https://open.spotify.com/artist/7x7m8jPYnWod0TBNC439X2","https://music.yandex.ru/artist/26548838","https://band.link/ZZAbz"]}</script>
     <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261203">
+    <link rel="preload" as="image" href="images/bg1.jpg">
+    <link rel="stylesheet" href="css/style.css?v=20261203-visual">
 </head>
 <body class="artist-home">
-
-    <div id="sparks-container" aria-hidden="true"></div>
 
     <audio id="bgMusic" src="sounds/ambient.mp3" preload="none" loop></audio>
 
@@ -38,19 +37,16 @@
     <section id="home" class="hero-section" aria-labelledby="artistTitle">
         <div class="hero-content">
             <div class="logo-container">
-                <img src="images/logo.jpg" alt="" class="main-logo" width="180" height="180" fetchpriority="high">
+                <img src="images/logo.jpg" alt="" class="main-logo" width="1088" height="1936" decoding="async">
             </div>
             <p class="hero-subtitle">Симфонический готик-метал</p>
-            <h1 class="hero-title" id="artistTitle">NOTES ISKAREOTUS</h1>
+            <h1 class="hero-title" id="artistTitle"><span>NOTES</span> <span>ISKAREOTUS</span></h1>
             <p class="hero-discovery">Тяжёлые гитары, оперный баритон и истории из тёмного фэнтези.</p>
-            <div class="featured-player" aria-label="Избранные треки">
-                <p class="featured-caption">Слушать на сайте</p>
-                <div class="featured-options" aria-label="Выбрать трек">
-                    <button class="featured-track" type="button" aria-pressed="true" data-src="music/album5/08.mp3">Пепел империи</button>
-                    <button class="featured-track" type="button" aria-pressed="false" data-src="music/album2/03.mp3">Кладбище драконов</button>
-                </div>
-                <audio id="featuredPlayer" controls preload="none" src="music/album5/08.mp3" aria-label="Плеер: Пепел империи"></audio>
-                <p id="featuredStatus" class="featured-status" role="status"></p>
+            <div class="hero-ornament" aria-hidden="true">
+                <svg viewBox="0 0 42 23" width="42" height="23" fill="none" stroke="currentColor">
+                    <path d="M1 11.5h8l6 5.5L21 22l6-5 6-5.5h8M9 11.5 15 6l6-5 6 5 6 5.5M21 5l6.5 6.5L21 18l-6.5-6.5z"/>
+                    <path d="M21 9l2.5 2.5L21 14l-2.5-2.5z" fill="currentColor" stroke="none"/>
+                </svg>
             </div>
             <div class="hero-actions">
                 <a class="primary-cta" href="#music">Все альбомы</a>
@@ -61,9 +57,9 @@
 
     <section id="clips" class="clips-section" aria-labelledby="clipsTitle">
         <div>
-            <p class="featured-caption">Мрачные истории в кадре</p>
+            <p class="collection-label">Видеоклипы</p>
             <h2 id="clipsTitle">Клипы NOTES ISKAREOTUS</h2>
-            <p>Смотри музыкальные видео в официальном профиле проекта.</p>
+            <p>Клипы проекта в официальном профиле TikTok.</p>
         </div>
         <a class="secondary-cta" href="https://www.tiktok.com/@notesiskareotus" target="_blank" rel="noopener noreferrer">Открыть TikTok</a>
     </section>
@@ -72,9 +68,9 @@
         <h2 class="section-title fade-in">О ПРОЕКТЕ</h2>
         <div class="about-container fade-in">
             <div class="about-image">
-                <img src="images/about_photo.jpg" alt="Notes Iskareotus Musician">
+                <img src="images/about_photo.jpg" alt="Автор проекта NOTES ISKAREOTUS" loading="lazy" decoding="async">
                 <div style="text-align: center; margin-top: 15px;">
-                    <a href="https://band.link/ZZAbz" target="_blank" rel="noopener noreferrer" style="color: #ff0000; font-family: 'Grenze Gotisch', serif; font-size: 1.5rem; text-decoration: none; text-shadow: 0 0 10px rgba(255,0,0,0.5); transition: 0.3s;">
+                    <a href="https://band.link/ZZAbz" target="_blank" rel="noopener noreferrer" class="about-platform">
                         🎧 Страница артиста на BandLink
                     </a>
                 </div>
@@ -299,6 +295,6 @@
         </div>
     </div>
 
-    <script src="js/script.js?v=20261203"></script>
+    <script src="js/script.js?v=20261203-visual"></script>
 </body>
 </html>
