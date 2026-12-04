@@ -1,0 +1,142 @@
+/* Nocturne lighting: decorative, local and independent of audio/video. */
+.artist-home .hero-section {
+    --isk-sky-position: center 40%;
+    background-position: var(--isk-sky-position);
+    isolation: isolate;
+}
+.artist-home .hero-section::before { pointer-events: none; }
+.hero-vfx .hero-moon-halo {
+    background: url('../images/moonlight.svg') var(--isk-sky-position) / cover no-repeat;
+    opacity: .78;
+    mix-blend-mode: screen;
+    animation: none;
+}
+.hero-vfx .hero-mist {
+    inset: 33% -12% 13%;
+    opacity: .7;
+    background:
+        radial-gradient(ellipse 32% 19% at 21% 63%, #ca766e92 0%, #9e47673e 48%, transparent 100%),
+        radial-gradient(ellipse 40% 12% at 34% 44%, #ffac9270 0%, #a45c6248 45%, transparent 100%),
+        radial-gradient(ellipse 34% 14% at 74% 59%, #cc7c9c7a 0%, #89426730 54%, transparent 100%),
+        radial-gradient(ellipse 34% 23% at 95% 44%, #84476580 0%, transparent 95%);
+    animation: none;
+}
+.hero-vfx .hero-mist::after {
+    content: ""; position: absolute; inset: 12% -3% -10%;
+    background:
+        radial-gradient(ellipse 28% 9% at 28% 54%, #ffc7aa68, transparent 100%),
+        radial-gradient(ellipse 31% 12% at 70% 74%, #f7979c55, transparent 100%);
+}
+.hero-vfx .hero-embers i {
+    --period: 8s;
+    --phase: var(--delay, 0s);
+    background: #ffe8ad;
+    box-shadow: 0 0 5px 1px #ffac66, 0 0 13px 2px #fa573a;
+    animation: none;
+}
+.hero-embers i:nth-child(2n) { --period: 10.5s; }
+.hero-embers i:nth-child(3n) { --period: 7s; }
+.hero-embers i:nth-child(8) { --x: 13%; --y: 33%; --rise: -115px; --drift: 54px; --phase: -3s; }
+.hero-embers i:nth-child(9) { --x: 28%; --y: 27%; --rise: -166px; --drift: -19px; --phase: -4s; --s: 2px; }
+.hero-embers i:nth-child(10) { --x: 81%; --y: 39%; --rise: -130px; --drift: 26px; --phase: -1.8s; --s: 2px; }
+.hero-embers i:nth-child(11) { --x: 5%; --y: 19%; --rise: -204px; --drift: 31px; --phase: -5s; --s: 4px; }
+.hero-embers i:nth-child(12) { --x: 91%; --y: 28%; --rise: -164px; --drift: -21px; --phase: -3.2s; }
+.hero-embers i:nth-child(13) { --x: 13%; --y: 48%; --rise: -70px; --drift: 40px; --phase: -5.5s; --s: 2px; }
+.hero-embers i:nth-child(14) { --x: 88%; --y: 9%; --rise: -138px; --drift: -16px; --phase: -2s; --s: 4px; }
+
+.artist-home .hero-section::after {
+    border-color: #d692686e;
+    box-shadow: inset 0 0 20px #dd513526, 0 0 17px #c454323b;
+}
+.hero-filigree::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+        linear-gradient(90deg,transparent 3%,#e97942 35%,#fff0bf 50%,#e97942 64%,transparent 97%) center top / 46% 1px no-repeat,
+        linear-gradient(90deg,transparent,#ff9956 48%,#fff0bf 50%,#ff9956 52%,transparent) center bottom / 64% 1px no-repeat;
+    opacity: .72;
+    filter: drop-shadow(0 0 5px #ff7741);
+}
+.hero-filigree .clip-corner {
+    filter: drop-shadow(0 0 2px #ffc079a0) drop-shadow(0 0 7px #dc6339b0);
+}
+.artist-home .hero-content .logo-container {
+    box-shadow: 0 0 0 3px #ad695548, 0 0 19px #f46c495c, 0 0 49px #ad233467;
+}
+.artist-home .hero-content .hero-title {
+    text-shadow: 0 3px 5px #130809, 0 0 22px #f16c595e, 0 0 52px #9f2832b3;
+}
+.artist-home .hero-content .hero-ornament {
+    color: #f5c893; filter: drop-shadow(0 0 6px #fa6e43);
+}
+
+.artist-home .chapter-rubric span {
+    border-color: #deaa7d;
+    box-shadow: 0 0 16px #f569414a,inset 0 0 8px #a94136a6;
+}
+.artist-home .clip-heading h2::after,
+.artist-home .chapter-heading .section-title::after {
+    color: #ffd4a1;
+    background-image: linear-gradient(90deg,transparent,#ee935d 43%,transparent 43%,transparent 57%,#ee935d 57%,transparent);
+    filter: drop-shadow(0 0 5px #ff6f3f);
+    animation: none;
+}
+.artist-home .clip-poster::after {
+    background: linear-gradient(105deg,transparent 21%,#ffc78546 50%,transparent 77%) 100% center / 250% 100% no-repeat;
+    border-color: #ce946e8c;
+    box-shadow: inset 0 0 15px #ef855025, 0 0 14px #dc584544;
+}
+.artist-home .clip-poster .clip-corner {
+    filter: drop-shadow(0 0 4px #f47749c4);
+}
+.artist-home .clip-play {
+    box-shadow: 0 0 0 4px #1f1017b3,0 0 0 5px #e3b68aad, 0 0 26px #e55b4d82;
+}
+.artist-home .clip-poster:is(:hover,:focus-visible) .clip-play {
+    box-shadow: 0 0 0 4px #1f1017b3,0 0 0 5px #ffe1a7, 0 0 34px #ff8645b3;
+}
+.artist-home .clip-dialog { box-shadow: 0 0 0 4px #23121a,0 0 0 5px #9d6859,0 0 45px #e654424d; }
+.artist-home .release-feature {
+    box-shadow: 0 12px 38px #090509b3,inset 0 0 0 5px #25141c,0 0 31px #bc493d44;
+}
+@media (max-width: 600px) {
+    .artist-home .hero-section { --isk-sky-position: 54% center; }
+    .hero-vfx .hero-mist { inset-inline: -25%; }
+    .hero-embers i:nth-child(n+12) { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .hero-vfx .hero-moon-halo { animation: isk-red-bloom 9s ease-in-out infinite; }
+    .hero-vfx .hero-mist { animation: isk-drift-layer 15s ease-in-out infinite alternate; }
+    .hero-vfx .hero-mist::after { animation: isk-drift-layer 21s ease-in-out infinite alternate-reverse; }
+    .hero-vfx .hero-embers i { animation: isk-living-embers var(--period) var(--phase) linear infinite; }
+    .hero-filigree::after { animation: isk-brass-glimmer 8s ease-in-out infinite; }
+    [data-lights-paused] :is(.hero-moon-halo,.hero-mist,.hero-embers i),
+    [data-lights-paused] :is(.hero-mist,.hero-filigree)::after { animation-play-state: paused; }
+    .artist-home .isk-kindled:is(.clip-heading,.chapter-heading) h2::after { animation: isk-kindling 1.45s ease-out both; }
+    .isk-kindled.clip-poster::after { animation: isk-poster-polish 1.25s ease-out; }
+}
+@keyframes isk-red-bloom {
+    0%,100% { opacity: .82; } 14%,54% { opacity: 1; } 30%,76% { opacity: .67; }
+}
+@keyframes isk-drift-layer {
+    from { transform: translateX(-7%); opacity: .58; }
+    to { transform: translateX(8%); opacity: .88; }
+}
+@keyframes isk-living-embers {
+    0% { opacity: 0; transform: translate(0,0) scale(.8); }
+    16% { opacity: .92; }
+    55% { opacity: .65; }
+    85%,100% { opacity: 0; transform: translate(var(--drift),var(--rise)) scale(.4); }
+}
+@keyframes isk-brass-glimmer {
+    0%,100% { opacity: .64; transform: scaleX(.82); }
+    50% { opacity: 1; transform: scaleX(1); }
+}
+@keyframes isk-kindling {
+    from { opacity: .4; transform: scaleX(.5); }
+    55% { opacity: 1; filter: drop-shadow(0 0 9px #ff9654); }
+    to { opacity: 1; transform: scaleX(1); }
+}
+@keyframes isk-poster-polish {
+    from { background-position: 100% center; }
+    to { background-position: 0% center; }
+}

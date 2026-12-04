@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 309" width="1936" height="1088">
+  <!-- The centers use the same image coordinates as bg1.jpg. -->
+  <defs>
+    <radialGradient id="sky">
+      <stop stop-color="#ff602f" stop-opacity=".78"/>
+      <stop offset=".28" stop-color="#ff392d" stop-opacity=".60"/>
+      <stop offset=".54" stop-color="#f22043" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#bd1740" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fire">
+      <stop stop-color="#ffc476" stop-opacity=".74"/>
+      <stop offset=".2" stop-color="#ff8f40" stop-opacity=".53"/>
+      <stop offset="1" stop-color="#f24413" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="diffuse" x="-.35" y="-.5" width="1.7" height="2"><feGaussianBlur stdDeviation="3.8"/></filter>
+    <linearGradient id="beam" x1="1" y1="0" x2="0" y2=".85">
+      <stop stop-color="#ffb19a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffa87a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="rim">
+      <stop offset=".78" stop-color="#ff7751" stop-opacity="0"/>
+      <stop offset=".90" stop-color="#ffad79" stop-opacity=".67"/>
+      <stop offset="1" stop-color="#ff452d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge"><stop stop-color="#fff"/><stop offset=".9" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="left"><path fill="url(#edge)" d="M262 28h66v69h-66z"/></mask>
+  </defs>
+  <ellipse cx="295" cy="63" rx="99" ry="82" fill="url(#sky)"/>
+  <circle cx="295" cy="64" r="32" fill="url(#rim)" mask="url(#left)"/>
+  <path filter="url(#diffuse)" opacity=".77" fill="url(#beam)" d="M280 64 144 137 178 132 287 69z M277 57 168 81 199 84 283 62z M282 72 221 152 235 148 286 77z"/>
+  <ellipse cx="74" cy="123" rx="52" ry="23" fill="url(#fire)"/>
+</svg>
