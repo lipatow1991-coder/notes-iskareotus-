@@ -1,0 +1,80 @@
+@font-face {
+    font-family: "Ruslan Display";
+    src: url("../fonts/ruslan-buttons.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+.artist-home .hero-content .hero-actions .gothic-cta,
+.artist-home .release-story .gothic-cta {
+    --cta-metal-top: #ffe5bc;
+    --cta-metal-mid: #f0c992;
+    --cta-metal-base: #d8aa82;
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 46px;
+    padding: .47em clamp(13px, 2.5vw, 26px);
+    border: 1px solid #d99b73;
+    border-radius: 4px;
+    background: linear-gradient(168deg, var(--cta-metal-top), var(--cta-metal-mid) 58%, var(--cta-metal-base));
+    box-shadow: 0 0 0 2px #29141a, 0 5px 14px #0d060bbb, 0 0 16px #c853404a;
+    isolation: isolate;
+    font: 400 clamp(1.11rem, 4.75vw, 1.44rem)/1.25 "Ruslan Display", Georgia, serif;
+    letter-spacing: .032em;
+    text-align: center;
+    text-decoration: none;
+    text-shadow: none;
+}
+.artist-home .hero-content .hero-actions .secondary-cta.gothic-cta {
+    --cta-metal-top: #f6dfcf;
+    --cta-metal-mid: #e8c5ad;
+    --cta-metal-base: #d6ae99;
+}
+.gothic-cta::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid #71434b99;
+    border-radius: 2px;
+    pointer-events: none;
+    background:
+        linear-gradient(45deg,#653343 51%,transparent 52%) left bottom / 6px 6px,
+        linear-gradient(135deg,#653343 51%,transparent 52%) left top / 6px 6px,
+        linear-gradient(225deg,#653343 51%,transparent 52%) right top / 6px 6px,
+        linear-gradient(315deg,#653343 51%,transparent 52%) right bottom / 6px 6px;
+    background-repeat: no-repeat;
+}
+.gothic-cta-ink {
+    color: #68162f;
+    position: relative;
+    -webkit-text-stroke: .55px #1a080d;
+    paint-order: stroke fill;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .gothic-cta-ink {
+        background: linear-gradient(108deg,#69152f 25%,#83203f 41%,#a03b51 49%,#83203f 57%,#69152f 74%) 100% 50% / 255% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
+.artist-home .hero-content .hero-actions .gothic-cta:is(:hover,:focus-visible),
+.artist-home .release-story .gothic-cta:is(:hover,:focus-visible) {
+    border-color: #ffe3ae;
+    box-shadow: 0 0 0 2px #432129, 0 5px 15px #0d060bbb, 0 0 24px #ee8c576b;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .gothic-cta-ink { animation: isk-wine-sheen 6.4s ease-in-out infinite; }
+    .secondary-cta .gothic-cta-ink { animation-delay: -.55s; }
+}
+@keyframes isk-wine-sheen {
+    0%, 16% { background-position: 100% 50%; }
+    67%, 100% { background-position: 0% 50%; }
+}
+@media (forced-colors: active) {
+    .gothic-cta-ink { background: none; color: ButtonText; -webkit-text-fill-color: ButtonText; -webkit-text-stroke: 0; animation: none; }
+}
