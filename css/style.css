@@ -938,3 +938,14 @@ footer a[href="sitemap.xml"]{color:#d9bb89;text-underline-offset:3px;}
     0% { opacity: 0; transform: scaleX(.35); }
     100% { opacity: 1; transform: scaleX(1); }
 }
+
+/* Optional background track: separate from the homepage's main actions. */
+.artist-home .hero-content .hero-sound {
+    min-height: 44px; margin: 7px 0 0; padding: 6px 14px;
+    border: 1px solid transparent; border-radius: 3px; background: #140b12b3;
+    color: #f0ceb0; font: 700 .84rem/1.25 Arial, sans-serif;
+}
+.artist-home .hero-content .hero-sound:hover,
+.artist-home .hero-content .hero-sound[aria-pressed="true"] {
+    color: #fff0db; background: #32201d; border-color: #97745d;
+}
