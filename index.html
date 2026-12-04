@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="css/style.css?v=20261204-chapters">
     <link rel="stylesheet" href="css/lights.css?v=20261204-nocturne">
     <link rel="stylesheet" href="css/gothic-buttons.css?v=20261204">
+    <link rel="stylesheet" href="css/cinema-gate.css?v=20261204">
 </head>
 <body class="artist-home">
 
@@ -78,9 +79,44 @@
         </header>
         <div class="clip-grid">
             <article class="clip-card clip-card-main">
-                <a class="clip-poster" data-clip-title="Шпили с горгульями" href="videos/spires.mp4" aria-label="Смотреть клип «Шпили с горгульями»">
-                    <img src="images/clips/spires.webp" alt="" loading="lazy" decoding="async">
-                    <span aria-hidden="true"><i class="clip-corner tl"></i><i class="clip-corner tr"></i><i class="clip-corner br"></i><i class="clip-corner bl"></i></span>
+                <a class="clip-poster cinema-gate" data-clip-title="Шпили с горгульями" href="videos/spires.mp4" aria-label="Смотреть клип «Шпили с горгульями»">
+                    <span class="gate-window" aria-hidden="true">
+                        <img src="images/clips/spires.webp" alt="" width="640" height="1138" loading="lazy" decoding="async">
+                        <span class="gate-mist"></span>
+                    </span>
+                    <svg class="gate-frame" viewBox="0 0 560 350" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+                        <defs>
+                            <clipPath id="spires-gate-cut" clipPathUnits="objectBoundingBox">
+                                <path transform="scale(.001785714 .002857143)" d="M118 312V161C118 101 189 71 280 25C371 71 442 101 442 161V312Z"/>
+                            </clipPath>
+                            <linearGradient id="spires-gold" x1="280" y1="12" x2="280" y2="334" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#ffdb9c"/><stop offset=".31" stop-color="#be7852"/><stop offset=".56" stop-color="#e9b979"/><stop offset="1" stop-color="#765046"/>
+                            </linearGradient>
+                            <linearGradient id="spires-stone" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+                                <stop stop-color="#29191d"/><stop offset=".22" stop-color="#4b3030"/><stop offset=".5" stop-color="#2d1b22"/><stop offset=".83" stop-color="#513232"/><stop offset="1" stop-color="#1a1118"/>
+                            </linearGradient>
+                            <g id="spires-side">
+                                <path d="M42 295V129L49 116V87L69 106L89 87V116L96 129V295L107 310V325H31V310Z" fill="url(#spires-stone)"/>
+                                <path d="M54 247V155Q54 142 69 129Q84 142 84 155V247ZM61 240V159Q61 150 69 142Q77 150 77 159V240ZM69 162v73M49 113l20 13 20-13M35 311h68m-63-12h58M49 260h39m-39 8h39M57 291v-15m23 15v-15"/>
+                                <path d="M42 144l12 4M42 183h12m-12 23h12m-12 23h12m30-81 12-4m-12 39h12m-12 23h12m-12 23h12" opacity=".55"/>
+                                <circle cx="69" cy="190" r="6" fill="#331a23"/>
+                                <path d="m69 179 4 11-4 11-4-11z" fill="#a44e43"/>
+                            </g>
+                        </defs>
+                        <path d="M105 319V161C105 97 174 65 280 12C386 65 455 97 455 161V319L442 312V161C442 101 371 71 280 25C189 71 118 101 118 161V312Z" fill="url(#spires-stone)"/>
+                        <g stroke="url(#spires-gold)" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M98 319V160C98 94 169 60 280 7C391 60 462 94 462 160V319" stroke-width="1.2" opacity=".73"/>
+                            <path d="M109 316V160C109 99 178 68 280 17C382 68 451 99 451 160V316" stroke-width="1.25"/>
+                            <path d="M118 312V161C118 101 189 71 280 25C371 71 442 101 442 161V312" stroke-width="1.8"/>
+                            <path d="M108 161h10m-5-26 10 3m4-29 8 5m13-24 7 6m16-23 6 6m18-20 5 6m17-19 6 7m19-21 6 8m204 121h-10m5-26-10 3m-4-29-8 5m-13-24-7 6m-16-23-6 6m-18-20-5 6m-17-19-6 7m-19-21-6 8" opacity=".62"/>
+                            <use href="#spires-side"/>
+                            <use href="#spires-side" transform="translate(560 0) scale(-1 1)"/>
+                            <path d="M101 312h358l12 8H89Zm-25 14h408l12 7H64ZM33 338h494" stroke-width="1.15"/>
+                            <path d="m280 15 5 8-5 8-5-8z" fill="#f8d39f" stroke="#ffcf9b" stroke-width="1.5"/>
+                            <path d="m280 35 8 12-8 12-8-12z M267 48q-13-2-15 9 9 4 17-4m24-5q13-2 15 9-9 4-17-4" opacity=".73"/>
+                        </g>
+                        <path class="gate-trace" pathLength="1" d="M118 312V161C118 101 189 71 280 25C371 71 442 101 442 161V312" stroke="#ffd4a0" stroke-width="2.4"/>
+                    </svg>
                     <span class="clip-play" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 0.8 13 8 1 15.2z" fill="currentColor"/></svg></span>
                     <span class="clip-time" aria-hidden="true">1:50</span>
                 </a>

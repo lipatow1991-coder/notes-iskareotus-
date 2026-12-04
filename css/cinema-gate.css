@@ -1,0 +1,101 @@
+/* The featured clip is the entrance to the cinema, not an autoplay banner. */
+.artist-home .clip-poster.cinema-gate {
+    aspect-ratio: 8 / 5;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 85%, #552624 0%, transparent 59%),
+        radial-gradient(ellipse at 50% 29%, #4b2a34, #1c1119 52%, #100b11 85%);
+    border-color: #926756;
+}
+.artist-home .cinema-gate::before {
+    z-index: 0;
+    background: repeating-linear-gradient(0deg, transparent 0 13%, #f3bb8a11 13.2% 13.4%, #08060830 13.5% 14%);
+    opacity: .8;
+}
+.artist-home .cinema-gate::after {
+    z-index: 1;
+    inset: 5px;
+    border-color: #a97b6063;
+    box-shadow: inset 0 0 18px #10070ab0;
+}
+.gate-window {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    clip-path: url(#spires-gate-cut);
+    overflow: hidden;
+    background: #141b2a;
+    pointer-events: none;
+}
+.artist-home .cinema-gate .gate-window img {
+    inset: 5% auto auto 20%;
+    width: 60%;
+    height: 88%;
+    object-position: 50% 47%;
+    transform: none;
+}
+.gate-window::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg,#0b080ecb,transparent 43%);
+}
+.gate-mist {
+    position: absolute;
+    inset: 37% -9% 5%;
+    background:
+        radial-gradient(ellipse 34% 16% at 57% 69%,#ffd2a963,transparent 100%),
+        radial-gradient(ellipse 33% 9% at 46% 82%,#b2c4e458,transparent 100%);
+    opacity: .76;
+}
+.gate-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+}
+.gate-trace {
+    filter: drop-shadow(0 0 4px #ff9657) drop-shadow(0 0 7px #e67142);
+    opacity: .78;
+    stroke-linecap: round;
+}
+.artist-home .cinema-gate .clip-play {
+    z-index: 4;
+    align-self: end;
+    margin-bottom: 12%;
+    width: clamp(44px,7vw,56px);
+    height: clamp(44px,7vw,56px);
+    color: #fff1da;
+    background: #27141ceb;
+    border-color: #ffcd99;
+}
+.artist-home .cinema-gate:is(:hover,:focus-visible) .clip-play { background: #722936; }
+.artist-home .cinema-gate .clip-time { bottom: 7%; right: 4%; }
+@media (prefers-reduced-motion: no-preference) {
+    .artist-home .cinema-gate.isk-kindled .gate-trace { animation: isk-gate-ignite 1.35s cubic-bezier(.22,.6,.4,1) both; }
+    .artist-home .cinema-gate.isk-kindled .gate-window img { animation: isk-gate-picture 1.15s .13s ease-out both; }
+    .artist-home .cinema-gate.isk-kindled .gate-mist { animation: isk-gate-fog 1.65s ease-out both; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 620px) {
+    .artist-home .cinema-gate.isk-kindled .gate-trace { animation: none; }
+    .artist-home .cinema-gate.isk-kindled .gate-window img { animation: isk-gate-mobile .72s ease-out both; }
+    .artist-home .cinema-gate.isk-kindled .gate-mist { animation: none; }
+}
+@keyframes isk-gate-ignite {
+    0% { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .3; }
+    72% { stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dasharray: 1; stroke-dashoffset: 0; opacity: .78; }
+}
+@keyframes isk-gate-picture {
+    from { opacity: .27; transform: scale(1.055); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes isk-gate-fog {
+    from { opacity: .12; transform: translateX(-15%); }
+    60% { opacity: .95; }
+    to { opacity: .76; transform: translateX(0); }
+}
+@keyframes isk-gate-mobile { from { opacity: .38; } to { opacity: 1; } }
+.artist-home .cinema-gate.isk-kindled::after { animation: none; }
