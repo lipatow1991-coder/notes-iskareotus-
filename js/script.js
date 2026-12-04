@@ -55,9 +55,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const bgMusic = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn");
 
-    if(bgMusic) bgMusic.volume = 0.2; 
+    if (bgMusic) {
+        bgMusic.volume = 0.2;
+        bgMusic.addEventListener("play", updateMusicButton);
+        bgMusic.addEventListener("pause", updateMusicButton);
+        // A visitor can still start it with the button if the browser blocks autoplay.
+        bgMusic.play().then(updateMusicButton).catch(updateMusicButton);
+    }
 
-    if(musicBtn) {
+    if (musicBtn && bgMusic) {
         musicBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             if (bgMusic.paused) {
