@@ -26,16 +26,16 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"NOTES ISKAREOTUS","genre":["Symphonic gothic metal","Dark fantasy metal"],"url":"https://lipatow1991-coder.github.io/notes-iskareotus-/","sameAs":["https://www.tiktok.com/@notesiskareotus","https://open.spotify.com/artist/7x7m8jPYnWod0TBNC439X2","https://music.yandex.ru/artist/26548838","https://band.link/ZZAbz"]}</script>
     <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="images/bg1.jpg">
-    <link rel="stylesheet" href="css/style.css?v=20261204-cinema">
+    <link rel="stylesheet" href="css/style.css?v=20261204-chapters">
 </head>
 <body class="artist-home">
 
     <audio id="bgMusic" src="sounds/ambient.mp3" preload="none" loop></audio>
 
     <nav class="site-nav" aria-label="Основная навигация">
-        <a href="#home" aria-label="На главную">Главная</a>
-        <a href="#music">Альбомы</a>
+        <a href="#home" aria-label="На главную" aria-current="location">Главная</a>
         <a href="#clips">Клипы</a>
+        <a href="#music">Альбомы</a>
         <a href="#orders">На заказ</a>
     </nav>
 
@@ -46,6 +46,7 @@
             <div class="hero-mist"></div>
             <div class="hero-embers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
+        <div class="hero-filigree" aria-hidden="true"><i class="clip-corner tl"></i><i class="clip-corner tr"></i><i class="clip-corner br"></i><i class="clip-corner bl"></i></div>
         <div class="hero-content">
             <div class="logo-container">
                 <img src="images/logo.jpg" alt="" class="main-logo" width="1088" height="1936" decoding="async">
@@ -69,7 +70,7 @@
 
     <section id="clips" class="clips-section clip-gallery" aria-labelledby="clipsTitle">
         <header class="clip-heading">
-            <p class="collection-label">NOTES ISKAREOTUS</p>
+            <p class="chapter-rubric"><span aria-hidden="true">I</span> Фильмы проекта</p>
             <h2 id="clipsTitle">Кинозал</h2>
             <p>От башен под красной луной до крепости над огненной пропастью.</p>
         </header>
@@ -117,29 +118,20 @@
         </div>
     </section>
 
-    <section id="about" class="content-section bg-runes">
-        <h2 class="section-title fade-in">О ПРОЕКТЕ</h2>
-        <div class="about-container fade-in">
-            <div class="about-image">
-                <img src="images/about_photo.jpg" alt="Автор проекта NOTES ISKAREOTUS" loading="lazy" decoding="async">
-                <div style="text-align: center; margin-top: 15px;">
-                    <a href="https://band.link/ZZAbz" target="_blank" rel="noopener noreferrer" class="about-platform">
-                        🎧 Страница артиста на BandLink
-                    </a>
-                </div>
-            </div>
-            <div class="description-box">
-                <p><strong>NOTES ISKAREOTUS</strong> — это твоя темная сторона души.</p>
-                <p>Это симфонический готик-метал, пропитанный мрачным средневековьем и темным фэнтези. Это история о падших ангелах и восставших демонах, о забытых культах и мрачных писаниях, написанных кровью.</p>
-                <p>Здесь нет места свету. Только тяжелые риффы, оперный вокал, готические хоры и древние существа, что скрываются в тенях. Каждый трек — это ритуал. Каждый альбом — это страница из запретной книги.</p>
-                <p class="highlight-text">Слушай. Пока твоя тьма не поглотила тебя.</p>
-            </div>
-        </div>
-    </section>
-
     <section id="music" class="content-section bg-dungeon">
-        <h2 class="section-title fade-in">ДИСКОГРАФИЯ</h2>
-        
+        <header class="chapter-heading">
+            <p class="chapter-rubric"><span aria-hidden="true">II</span> Музыкальные миры</p>
+            <h2 class="section-title">Дискография</h2>
+        </header>
+        <article class="release-feature" aria-labelledby="releaseFeatureTitle">
+            <div class="release-cover"><img src="images/release-earth.webp" alt="Обложка альбома «Земли пропитанные болью»" width="620" height="620" loading="lazy" decoding="async"></div>
+            <div class="release-story">
+                <p class="collection-label">Альбом в фокусе</p>
+                <h3 id="releaseFeatureTitle">Земли пропитанные болью</h3>
+                <p>Чумной доктор, инквизитор и Жнец. Восемь историй о мире, где империи рушатся, а свидетели остаются.</p>
+                <a class="primary-cta" href="https://band.link/BB21t" target="_blank" rel="noopener noreferrer">Открыть альбом</a>
+            </div>
+        </article>
 
         <div class="platform-strip" aria-label="Музыкальные платформы">
             <p>Все опубликованные релизы и страницы исполнителя</p>
@@ -230,6 +222,26 @@
     </section>
 
 
+    <section id="about" class="content-section bg-runes">
+        <h2 class="section-title fade-in">О ПРОЕКТЕ</h2>
+        <div class="about-container fade-in">
+            <div class="about-image">
+                <img src="images/about_photo.jpg" alt="Автор проекта NOTES ISKAREOTUS" loading="lazy" decoding="async">
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="https://band.link/ZZAbz" target="_blank" rel="noopener noreferrer" class="about-platform">
+                        🎧 Страница артиста на BandLink
+                    </a>
+                </div>
+            </div>
+            <div class="description-box">
+                <p><strong>NOTES ISKAREOTUS</strong> — это твоя темная сторона души.</p>
+                <p>Это симфонический готик-метал, пропитанный мрачным средневековьем и темным фэнтези. Это история о падших ангелах и восставших демонах, о забытых культах и мрачных писаниях, написанных кровью.</p>
+                <p>Здесь нет места свету. Только тяжелые риффы, оперный вокал, готические хоры и древние существа, что скрываются в тенях. Каждый трек — это ритуал. Каждый альбом — это страница из запретной книги.</p>
+                <p class="highlight-text">Слушай. Пока твоя тьма не поглотила тебя.</p>
+            </div>
+        </div>
+    </section>
+
     <section id="projects" class="content-section bg-runes">
         <h2 class="section-title fade-in">ДРУГИЕ МУЗЫКАЛЬНЫЕ МИРЫ</h2>
         <p class="section-lead">Три музыкальных направления, созданных одним независимым автором. У каждого — своё звучание.</p>
@@ -253,7 +265,10 @@
     </section>
 
     <section id="orders" class="content-section bg-dungeon">
-        <h2 class="section-title fade-in">МУЗЫКА НА ЗАКАЗ</h2>
+        <header class="chapter-heading">
+            <p class="chapter-rubric"><span aria-hidden="true">III</span> Сотрудничество</p>
+            <h2 class="section-title">Музыка на заказ</h2>
+        </header>
         <p class="section-lead">Песня по личной истории, музыка для видео или атмосферный саундтрек. Обсудим задачу, подберём звучание и согласуем стоимость до начала работы.</p>
 
         <div class="order-offers" aria-label="Форматы музыкальных заказов">
@@ -355,6 +370,7 @@
         <div class="clip-frame" id="clipFrame"></div>
         <a id="clipDirect" class="clip-album" target="_blank" rel="noopener noreferrer">Открыть видеофайл</a>
     </dialog>
+    <script src="js/chapters.js?v=20261204" defer></script>
     <script src="js/clips.js?v=20261204-cinema"></script>
     <script src="js/script.js?v=20261204-autoplay"></script>
 </body>

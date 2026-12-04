@@ -1003,3 +1003,75 @@ footer a[href="sitemap.xml"]{color:#d9bb89;text-underline-offset:3px;}
     .clip-grid, .clip-card-main { grid-template-columns: 1fr; }
 }
 .clip-card:not(.clip-card-main) .clip-poster { aspect-ratio: 5/4; }
+
+/* Готичные главы: металл, глубокий бордовый и читаемый кремовый. */
+.artist-home .site-nav { box-shadow: 0 4px 16px #08040980; }
+.artist-home .site-nav a { position: relative; }
+.artist-home .site-nav a::after {
+    content:""; position:absolute; inset-inline:12%; bottom:3px; height:1px;
+    background:linear-gradient(90deg,transparent,#e9bd8f 50%,transparent);
+    transform:scaleX(.35); opacity:0;
+}
+.artist-home .site-nav a:is([aria-current="location"],:hover,:focus-visible) { color:#ffdfb9; }
+.artist-home .site-nav a:is([aria-current="location"],:hover,:focus-visible)::after { transform:scaleX(1); opacity:1; }
+.hero-filigree { position:absolute; z-index:2; inset:clamp(9px,1.7vw,24px); pointer-events:none; }
+.hero-filigree .clip-corner { width:clamp(45px,8vw,112px); opacity:.88; }
+.chapter-heading, .clip-heading { text-align:center; }
+.chapter-heading { position:relative; margin-bottom:clamp(22px,4vw,41px); }
+.chapter-heading .section-title { margin:12px 0 0; }
+.chapter-rubric {
+    display:inline-flex; align-items:center; gap:.75em; color:#f1c396 !important;
+    font:700 clamp(.66rem,2vw,.78rem)/1.3 Arial,sans-serif; letter-spacing:.16em;
+    text-transform:uppercase;
+}
+.chapter-rubric span {
+    display:inline-grid; place-items:center; min-width:2em; height:2em;
+    font:700 1em/1 Georgia,serif; letter-spacing:0; border:1px solid #ba875e;
+    color:#ffe2b9; background:#2a121b; transform:rotate(-8deg);
+}
+.artist-home .clip-heading h2 { margin-top:10px; text-shadow:0 8px 30px #100810; }
+.artist-home .clip-heading h2:after,
+.artist-home .chapter-heading .section-title:after {
+    width:min(72vw,230px); height:16px; content:"◆"; color:#d4a87e; font:13px/16px Georgia,serif;
+    background:linear-gradient(90deg,transparent,#a87553 41%,transparent 41%,transparent 59%,#a87553 59%,transparent) center/100% 1px no-repeat;
+}
+.release-feature {
+    position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(170px,280px) minmax(0,1fr);
+    align-items:center; gap:clamp(18px,4vw,55px); width:min(100%,990px); margin:0 auto clamp(24px,4vw,43px);
+    padding:clamp(15px,3.6vw,43px); border:1px solid #92664a;
+    background:radial-gradient(ellipse at 20% 35%,#3d191f 0%,#1c1017 63%,#140c12 100%);
+    box-shadow:0 12px 38px #090509b3,inset 0 0 0 5px #25141c;
+}
+.release-feature::before,.release-feature::after {
+    content:""; position:absolute; width:clamp(45px,7vw,92px); aspect-ratio:1; z-index:-1; pointer-events:none;
+    background:url('../images/gothic-corner.svg') center/contain no-repeat; opacity:.75;
+}
+.release-feature::before { inset:6px auto auto 6px; }
+.release-feature::after { inset:auto 6px 6px auto; transform:rotate(180deg); }
+.release-cover { width:100%; aspect-ratio:1; padding:5px; border:1px solid #c29064; box-shadow:0 8px 25px #080405cf; }
+.release-cover img { display:block; width:100%; height:100%; object-fit:cover; }
+.release-story h3 { font:700 clamp(1.65rem,4vw,3.35rem)/1.09 Georgia,serif; color:#ffe9cd; margin:7px 0 12px; }
+.release-story p:not(.collection-label) { color:#e1cdc0; max-width:44ch; margin-bottom:17px; }
+.release-story .primary-cta { border-radius:3px; }
+@media (max-width:620px) {
+    .release-feature { grid-template-columns:1fr; }
+    .release-cover { width:min(74%,232px); margin:5px auto 0; }
+    .release-story { padding:0 5px 6px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+    .artist-home .site-nav a::after { transition:transform .23s ease,opacity .23s ease; }
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+    .clip-poster img { transition:transform .48s cubic-bezier(.2,.65,.25,1); }
+    .clip-poster:hover img { transform:scale(1.035); }
+}
+@media (prefers-reduced-motion:no-preference) {
+    @supports (animation-timeline:view()) and (animation-range:entry 0% cover 32%) {
+        .artist-home .clip-heading h2:after,.artist-home .chapter-heading .section-title:after {
+            animation:isk-chapter-sigil 1ms ease-out both;
+            animation-timeline:view();
+            animation-range:entry 0% cover 32%;
+        }
+    }
+}
+@keyframes isk-chapter-sigil { from { opacity:0; transform:scaleX(.3); } to { opacity:1; transform:scaleX(1); } }
