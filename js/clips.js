@@ -6,11 +6,11 @@
     const slot = document.getElementById("clipFrame");
     const background = document.getElementById("bgMusic");
     let opener = null;
+    let clip = null;
     let resumeBackground = false;
 
     document.querySelectorAll(".clip-poster[data-clip-title]").forEach(link => {
-        const match = /^https:\/\/www\.tiktok\.com\/@notesiskareotus\/video\/(\d+)$/.exec(link.href);
-        if (!match) return;
+        if (!/^videos\/(spires|ashes|legion)\.mp4$/.test(link.getAttribute("href"))) return;
         link.addEventListener("click", event => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || dialog.open) return;
             event.preventDefault();
@@ -20,16 +20,24 @@
 
             title.textContent = link.dataset.clipTitle;
             direct.href = link.href;
-            const frame = document.createElement("iframe");
-            frame.title = link.dataset.clipTitle;
-            frame.allow = "autoplay; fullscreen; picture-in-picture";
-            frame.allowFullscreen = true;
-            frame.src = "https://www.tiktok.com/player/v1/" + match[1] + "?autoplay=1&rel=0";
-            slot.replaceChildren(frame);
+            clip = document.createElement("video");
+            clip.controls = true;
+            clip.playsInline = true;
+            clip.preload = "none";
+            clip.setAttribute("aria-label", link.dataset.clipTitle);
+            clip.src = link.href;
+            slot.replaceChildren(clip);
             dialog.showModal();
+            clip.play().catch(() => {});
         });
     });
     dialog.addEventListener("close", () => {
+        if (clip) {
+            clip.pause();
+            clip.removeAttribute("src");
+            clip.load();
+            clip = null;
+        }
         slot.replaceChildren();
         direct.removeAttribute("href");
         if (resumeBackground && background) background.play().catch(() => {});

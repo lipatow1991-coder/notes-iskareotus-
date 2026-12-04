@@ -950,43 +950,56 @@ footer a[href="sitemap.xml"]{color:#d9bb89;text-underline-offset:3px;}
     color: #fff0db; background: #32201d; border-color: #97745d;
 }
 
-/* Clip gallery: feature + two companion stories. */
+/* Кинозал: порталы из патинированной латуни. */
 .artist-home .clip-gallery {
-    display: grid; justify-content: normal; gap: 23px;
-    padding: clamp(34px, 6vw, 68px) max(16px, calc((100% - 1060px)/2));
+    display: grid; justify-content: normal; gap: clamp(21px,3vw,31px);
+    padding: clamp(43px,7vw,91px) max(16px, calc((100% - 1080px)/2));
+    background: radial-gradient(ellipse at 49% 4%,#3a141e 0%,#1b0e16 33%,#120b12 72%);
 }
-.clip-heading { max-width: 65ch; }
-.clip-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.clip-heading { text-align: center; width: 100%; }
+.clip-heading h2 { font-size: clamp(2.3rem,6vw,4.3rem); color: #ffe8cc; }
+.clip-heading h2:after { content: "◆"; font: 14px Georgia,serif; color: #ce9f70; display: block; width: min(77%,280px); margin: 11px auto 5px; line-height: 16px;
+    background: linear-gradient(90deg,transparent,#a775534d 43%,transparent 43%,transparent 57%,#a775534d 57%,transparent) center/100% 1px no-repeat; }
+.clip-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px,2vw,26px); }
 .clip-card {
-    display: grid; align-content: start; overflow: hidden; min-width: 0;
-    color: var(--paper); background: #1a1118; border: 1px solid #5f3d43; border-radius: 7px;
+    display: grid; align-content: start; min-width: 0; padding: clamp(7px,1vw,11px);
+    position: relative; color: #f5e2d1; background: linear-gradient(157deg,#2d1720,#160d14 70%);
+    box-shadow: inset 0 0 0 1px #633c3d,0 12px 36px #08040891;
 }
-.clip-card-main { grid-column: 1 / -1; grid-template-columns: 1fr .92fr; align-items: center; }
+.clip-card-main { grid-column: 1/-1; grid-template-columns: 1.32fr 1fr; align-items: center; }
 .clip-poster {
-    display: grid; place-items: center; width: 100%; aspect-ratio: 16/9; position: relative;
-    overflow: hidden; color: #fff0df; background: #231218;
+    display: grid; place-items: center; width: 100%; aspect-ratio: 16/9; position: relative; overflow: hidden;
+    color: #fff2e2; background: #1a0d14; border: 1px solid #d4a87763;
 }
-.clip-poster img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
-.clip-poster:after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#10090d99,#170b101e 66%); pointer-events: none; }
-.clip-play { position: relative; z-index: 1; display: grid; place-items: center; width: 54px; height: 54px; padding-left: 3px;
-    border: 1px solid #dfb28e; border-radius: 50%; background: #2b1119e6; font-size: 1.16rem; }
-.clip-poster:is(:hover,:focus-visible) .clip-play { background: #792d36; }
+.clip-poster img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center 42%; }
+.clip-poster:before { content: ""; z-index: 1; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg,#10070edb,transparent 64%); }
+.clip-poster:after { content: ""; z-index: 2; position: absolute; inset: 6px; border: 1px solid #d4a87760; pointer-events: none; }
+.clip-corner { position: absolute; pointer-events: none; z-index: 3; width: clamp(43px,9vw,98px); aspect-ratio: 1;
+    background: url('../images/gothic-corner.svg') center/contain no-repeat; }
+.clip-corner.tl { top: 5px; left: 5px; }
+.clip-corner.tr { top: 5px; right: 5px; transform:rotate(90deg); }
+.clip-corner.br { bottom: 5px; right: 5px; transform:rotate(180deg); }
+.clip-corner.bl { bottom: 5px; left: 5px; transform:rotate(270deg); }
+.clip-play { position: relative; z-index: 3; display: grid; place-items: center; width: 53px; height: 53px; padding-left: 3px; font-size: 1.12rem;
+    border-radius: 50%; border: 1px solid #edc394; box-shadow:0 0 0 4px #1f1017b3,0 0 0 5px #d8ad8180; background: #2f1120e6; }
+.clip-poster:is(:hover,:focus-visible) .clip-play { background: #872f40; }
 .clip-poster:focus-visible { outline-offset: -4px !important; }
-.clip-time { position: absolute; bottom: 11px; right: 12px; z-index: 1; padding: 2px 7px; background: #160c12e8; border-radius: 3px; font-size: .82rem; }
-.clip-info { padding: clamp(16px,3vw,28px); }
-.clip-info h3 { font: 700 clamp(1.25rem,3vw,1.8rem)/1.2 Georgia,serif; margin-bottom: 7px; }
-.clip-info .collection-label { margin-bottom: 7px; }
-.clip-album { display: inline-block; color: #f0c498; text-underline-offset: .22em; margin-top: 11px; padding: 5px 0; }
-.clip-gallery > .secondary-cta { justify-self: start; }
-.clip-dialog { margin: auto; width: min(94vw,550px); max-height: 93dvh; overflow: auto; padding: 13px;
-    background: #170e15; color: #f9e9d8; border: 1px solid #9b6c59; border-radius: 8px; }
-.clip-dialog::backdrop { background: #0a060ae8; }
+.clip-time { position: absolute; bottom: 14px; right: 25px; z-index: 4; padding: 2px 5px; background: #100a12d9; color: #f8dfc4; font-size: .79rem; }
+.clip-info { padding: clamp(15px,3vw,29px); }
+.clip-info h3 { color: #ffead2; font: 700 clamp(1.2rem,3vw,1.85rem)/1.2 Georgia,serif; margin-bottom: 8px; }
+.clip-card-main h3 { font-size: clamp(1.55rem,4vw,2.65rem); }
+.clip-info .collection-label { margin-bottom: 9px; }
+.clip-album { display: inline-block; color: #f0c498; text-underline-offset: .24em; margin-top: 10px; padding: 5px 0; }
+.clip-dialog { margin: auto; width: min(94vw,600px); max-height: 94dvh; overflow: auto; padding: 14px;
+    color: #f9e9d8; background: #1c1018; border: 1px solid #ba8a61; box-shadow: 0 0 0 4px #23121a,0 0 0 5px #725043; }
+.clip-dialog::backdrop { background: #0a060aed; }
 .clip-dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .clip-dialog-head h2 { font: 700 clamp(1.1rem,4vw,1.5rem)/1.2 Georgia,serif; }
-.clip-dialog-head button { min-width: 44px; min-height: 44px; border: 1px solid #795048; border-radius: 4px; background: #29151d; color: #f9e9d8; font-size: 1.55rem; cursor: pointer; }
-.clip-frame { margin: 8px auto 0; width: min(100%,calc(69dvh * .5625)); aspect-ratio: 9/16; background: #0a070b; }
-.clip-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-.clip-dialog > .clip-album { margin-top: 5px; }
+.clip-dialog-head button { min-width:44px; min-height:44px; border:1px solid #8f614e; background:#311923; color:#ffe7cf; font-size:1.55rem; cursor:pointer; }
+.clip-frame { margin: 8px auto 0; width: 100%; display: grid; place-items: center; background: #0a070b; }
+.clip-frame video { width: 100%; height: min(69dvh,720px); object-fit: contain; display:block; }
+.clip-dialog > .clip-album { margin-top: 6px; }
 @media (max-width: 620px) {
     .clip-grid, .clip-card-main { grid-template-columns: 1fr; }
 }
+.clip-card:not(.clip-card-main) .clip-poster { aspect-ratio: 5/4; }
