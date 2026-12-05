@@ -1,0 +1,56 @@
+/* Replace the old thin hero rim with cast towers and add the artist's raven frame. */
+.artist-home #home {
+    --metal-corner:url('../images/frames/moon-spires.webp');
+    --metal-light:#c1a08f; --metal-face:#5b3a36; --metal-black:#24151b; --metal-stud:#ffd0a5;
+    --metal-etch:repeating-linear-gradient(45deg,transparent 0 7px,#dd9c745a 8px,#521c2a99 10px,transparent 12px 19px);
+    --stone:#b93d4f;
+}
+.artist-home #about {
+    isolation:isolate;
+    --metal-corner:url('../images/frames/raven-manuscript.webp');
+    --metal-light:#c5ab86; --metal-face:#52463d; --metal-black:#26232b; --metal-stud:#e5cda9;
+    --metal-etch:repeating-linear-gradient(112deg,transparent 0 4px,#c6a57955 5px,#211c25a6 7px,transparent 9px 16px);
+    --stone:#8092a0;
+}
+.artist-home #home::after { content:none; }
+.artist-home #home .chapter-metal {
+    z-index:1; --metal-cap:clamp(54px,10.7vw,163px); --metal-depth:clamp(8px,1.42vw,22px);
+}
+.artist-home #about .chapter-metal { --metal-cap:clamp(48px,9vw,140px); }
+.artist-home :is(#home,#about) .metal-corner { aspect-ratio:.875; }
+.artist-home #about .metal-corner { aspect-ratio:.92; }
+.artist-home :is(#home,#about) .metal-rail-north { top:calc(var(--metal-cap) * .14); }
+.artist-home :is(#home,#about) .metal-rail-south { bottom:calc(var(--metal-cap) * .14); }
+.artist-home :is(#home,#about) .metal-keystone-top { top:calc(var(--metal-cap) * .13); }
+.artist-home :is(#home,#about) .metal-keystone-bottom { bottom:calc(var(--metal-cap) * .13); }
+.artist-home #home .metal-keystone {
+    width:clamp(15px,2.1vw,30px); border-radius:50%;
+    transform:translateX(-50%);
+    background:
+       radial-gradient(circle at 54% 37%,#421622 0 37%,transparent 40%),
+       radial-gradient(circle at 44% 34%,#ffb17a,#c1223d 57%,#3f101a 84%);
+    box-shadow:0 0 0 2px var(--metal-black),0 0 13px #d13c4ca0;
+}
+.artist-home #about > .section-title { position:relative; z-index:1; }
+@media (max-width:640px) {
+    .artist-home #home .chapter-metal { --metal-cap:clamp(51px,16vw,77px); }
+    .artist-home #about .chapter-metal { --metal-cap:clamp(45px,14vw,70px); }
+    .artist-home #about .about-container { width:calc(100% - 6px); }
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    .artist-home #home .metal-keystone-top::after {
+        content:""; position:absolute; inset:-5px; border-radius:inherit;
+        box-shadow:0 0 13px #f257467c; animation:isk-moon-medallion 6.5s ease-in-out infinite;
+    }
+    .artist-home #home[data-lights-paused] .metal-keystone-top::after { animation-play-state:paused; }
+}
+@keyframes isk-moon-medallion {
+    0%,100% { opacity:.32; }
+    48% { opacity:.92; }
+}
+.artist-home #about .about-image img {
+    border:1px solid #b39472;
+    border-radius:4px;
+    box-shadow:0 0 0 3px #201c20,0 0 0 4px #695749,0 10px 24px #060509b5;
+    animation:none;
+}
