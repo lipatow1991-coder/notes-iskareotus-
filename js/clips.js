@@ -19,6 +19,7 @@
             background?.pause();
 
             title.textContent = link.dataset.clipTitle;
+            dialog.dataset.frame = link.getAttribute("href").slice(7, -4);
             direct.href = link.href;
             clip = document.createElement("video");
             clip.controls = true;

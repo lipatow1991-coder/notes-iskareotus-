@@ -1,0 +1,72 @@
+/* Forged mounts sit outside the video element, so they cannot crop the file or intercept its controls. */
+.cinema-screen[data-frame="spires"], .screen-poster-frame[data-frame="spires"] {
+    --screen-corner:url('../images/frames/gargoyle.webp');
+    --screen-shine:#c7a383; --screen-face:#5b4334; --screen-shadow:#261a19; --screen-accent:#bc7857;
+}
+.cinema-screen[data-frame="ashes"], .screen-poster-frame[data-frame="ashes"] {
+    --screen-corner:url('../images/frames/ash-crown.webp');
+    --screen-shine:#cca678; --screen-face:#574333; --screen-shadow:#23181a; --screen-accent:#b06c53;
+}
+.cinema-screen[data-frame="legion"], .screen-poster-frame[data-frame="legion"] {
+    --screen-corner:url('../images/frames/legion-hound.webp');
+    --screen-shine:#b98874; --screen-face:#613739; --screen-shadow:#231820; --screen-accent:#dc6747;
+}
+.screen-frame {
+    --screen-gutter:clamp(9px,1.3vw,16px);
+    --screen-cap:clamp(43px,8.4vw,82px);
+    position:relative; isolation:isolate; min-width:0; padding:var(--screen-gutter);
+    background:
+        repeating-linear-gradient(124deg,transparent 0 9px,#120b1599 10px,#e6bc8c30 11px,transparent 13px 20px),
+        linear-gradient(147deg,var(--screen-shine),var(--screen-face) 23%,var(--screen-shadow) 53%,var(--screen-face) 83%,var(--screen-shine));
+    border:1px solid var(--screen-shine);
+    box-shadow:inset 0 0 0 1px #0f090e,inset 0 0 0 3px #4c3538,0 6px 21px #10090fb3;
+}
+.screen-frame .clip-poster {
+    border-color:var(--screen-shine);
+    outline-offset:-4px;
+}
+.artist-home .screen-frame .clip-poster::after { border-color:#ffd29b5e; }
+.screen-metalwork {
+    position:absolute; inset:0; pointer-events:none; z-index:4;
+}
+.screen-metalwork i {
+    position:absolute; display:block; width:var(--screen-cap); aspect-ratio:.86;
+    background:var(--screen-corner) 0 0 / 100% auto no-repeat; pointer-events:none;
+    filter:drop-shadow(0 2px 3px #080507c9);
+}
+.screen-metalwork i:nth-child(1) { top:-1px;left:-1px; }
+.screen-metalwork i:nth-child(2) { top:-1px;right:-1px;transform:scaleX(-1); }
+.screen-metalwork i:nth-child(3) { bottom:-1px;left:-1px;transform:scaleY(-1); }
+.screen-metalwork i:nth-child(4) { bottom:-1px;right:-1px;transform:scale(-1); }
+.screen-poster-frame:focus-within { outline:2px solid #f4c888; outline-offset:3px; }
+.cinema-screen {
+    width:min(94vw,560px);
+    border-color:var(--screen-shine);
+    box-shadow:0 0 0 4px var(--screen-shadow),0 0 0 5px var(--screen-face),0 0 45px #09060ae6;
+}
+.screen-player-frame {
+    --screen-gutter:clamp(15px,4vw,28px);
+    --screen-cap:clamp(34px,6.6vw,58px);
+    width:min(100%,calc(37vh + 2 * var(--screen-gutter)),440px);
+    width:min(100%,calc(37dvh + 2 * var(--screen-gutter)),440px);
+    margin:10px auto 0;
+}
+.screen-player-frame .screen-metalwork { z-index:0; }
+.cinema-screen .screen-player-frame .clip-frame {
+    position:relative; z-index:1; margin:0; width:100%; aspect-ratio:480 / 854;
+    box-shadow:0 0 0 1px #0a050a,0 0 0 2px var(--screen-accent);
+}
+.cinema-screen .screen-player-frame video {
+    width:100%; height:auto; aspect-ratio:480 / 854; object-fit:contain; background:#0a070b;
+}
+.cinema-screen .screen-player-frame video:fullscreen {
+    width:100%; height:100%; aspect-ratio:auto; object-fit:contain;
+}
+.cinema-screen .screen-player-frame video:focus-visible { outline-offset:-2px; }
+@media (max-width:640px) {
+    .screen-poster-frame { --screen-cap:clamp(36px,11vw,61px); }
+}
+@media (forced-colors:active) {
+    .screen-metalwork { display:none; }
+    .screen-frame { border-color:CanvasText; background:Canvas; box-shadow:none; }
+}
