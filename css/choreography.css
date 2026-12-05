@@ -1,0 +1,66 @@
+/* Layers of motion on the public homepage; content remains visible by default. */
+.artist-home .page-emberline {
+    display:none; position:absolute; left:0; right:0; bottom:-1px; height:2px;
+    pointer-events:none; transform-origin:left; transform:scaleX(0);
+    background:linear-gradient(90deg,#81323f,#d77a57 66%,#ffda9d);
+    box-shadow:0 0 6px #eb825ba6;
+}
+.artist-home .hero-wandering-light {
+    position:absolute; pointer-events:none; inset:0; opacity:.42;
+    background:
+        radial-gradient(ellipse 29% 42% at 20% 48%,#dd72425e,transparent 100%),
+        radial-gradient(ellipse 25% 44% at 80% 47%,#bd525b5c,transparent 94%);
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    .artist-home .site-nav.has-emberline .page-emberline { display:block; }
+    .artist-home .hero-wandering-light { animation:isk-lantern-wash 12s ease-in-out infinite alternate; }
+    [data-lights-paused] .hero-wandering-light { animation-play-state:paused; }
+    .artist-home .choreo-seen:not(:focus-within) {
+        animation:isk-scene-in .62s cubic-bezier(.16,.7,.25,1) var(--scene-delay,0ms) both;
+    }
+    .artist-home :is(.clip-heading,.chapter-heading,.section-title).choreo-seen:not(:focus-within) {
+        animation:isk-heading-in .66s cubic-bezier(.16,.7,.25,1) both;
+    }
+    .artist-home .gothic-cta::after,
+    .artist-home .order-offer .brief-link::after {
+        content:""; position:absolute; inset:2px; pointer-events:none; border-radius:inherit;
+        border:1px solid #fff0c8; opacity:0;
+        box-shadow:0 0 11px #ffbf78b3,inset 0 0 8px #fbc8788c;
+    }
+    .artist-home .order-offer .brief-link { position:relative; }
+    .artist-home :is(.gothic-cta,.order-offer .brief-link):is(:hover,:focus-visible,:active)::after {
+        animation:isk-action-light .48s ease-out both;
+    }
+    .artist-home .clip-poster:is(:hover,:focus-visible,:active) .clip-play {
+        animation:isk-play-imprint .28s ease-out both;
+    }
+    .artist-home .order-steps li.choreo-seen:not(:focus-within) {
+        animation-duration:.43s;
+    }
+}
+@media (max-width:620px) {
+    .artist-home .hero-wandering-light { opacity:.28; }
+    .artist-home .choreo-seen { --scene-rise:12px; }
+}
+@keyframes isk-lantern-wash {
+    from { opacity:.38; transform:translateX(-4%); }
+    to { opacity:.72; transform:translateX(6%); }
+}
+@keyframes isk-scene-in {
+    from { opacity:.46; translate:0 var(--scene-rise,25px); }
+    to { opacity:1; translate:0 0; }
+}
+@keyframes isk-heading-in {
+    from { opacity:.5; translate:0 10px; }
+    to { opacity:1; translate:0 0; }
+}
+@keyframes isk-action-light {
+    0% { opacity:0; transform:scale(.965); }
+    38% { opacity:.85; }
+    100% { opacity:.33; transform:scale(1); }
+}
+@keyframes isk-play-imprint {
+    0% { transform:scale(.97); }
+    58% { transform:scale(1.13); }
+    100% { transform:scale(1); }
+}
