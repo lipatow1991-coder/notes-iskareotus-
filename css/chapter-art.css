@@ -1,0 +1,52 @@
+/* Each chapter opens on an illustrated scene that fades into its own dark palette. */
+.artist-home .illustrated-chapter {
+    position:relative; isolation:isolate;
+    background:
+        radial-gradient(ellipse at 50% 34%,var(--chapter-shadow) 0%,transparent 78%),
+        var(--chapter-ink);
+}
+.artist-home #clips.illustrated-chapter {
+    --chapter-shadow:#251719; --chapter-ink:#130b10; --chapter-border:#734b3c;
+}
+.artist-home #music.illustrated-chapter {
+    --chapter-shadow:#241522; --chapter-ink:#120e16; --chapter-border:#654152;
+}
+.artist-home #projects.illustrated-chapter {
+    --chapter-shadow:#112627; --chapter-ink:#0c1416; --chapter-border:#3e6261;
+}
+.artist-home :is(#clips,#music,#projects).illustrated-chapter { border-top:1px solid var(--chapter-border); }
+.chapter-backdrop {
+    display:block; position:absolute; inset:0 0 auto; height:clamp(320px,31vw,510px);
+    z-index:-1; pointer-events:none; overflow:hidden;
+}
+.chapter-backdrop img {
+    display:block; width:100%; height:100%; object-fit:cover; object-position:center top;
+}
+.chapter-backdrop::after {
+    content:""; position:absolute; inset:0;
+    background:
+        radial-gradient(ellipse 52% 62% at 50% 29%,#130b10a6,transparent 95%),
+        linear-gradient(180deg,#10091020 0%,#10091022 35%,transparent 47%,var(--chapter-ink) 100%);
+}
+.artist-home .illustrated-chapter :is(.clip-heading h2,.section-title) {
+    text-shadow:0 2px 6px #090509,0 0 23px #090509e6;
+}
+.artist-home .illustrated-chapter .clip-heading p,
+.artist-home .illustrated-chapter .section-lead {
+    text-shadow:0 1px 5px #090509,0 0 10px #090509;
+}
+.artist-home #projects .project-card {
+    border-color:#4c6862;
+    background:linear-gradient(148deg,#142125f2,#100d14fa 69%);
+}
+@media (max-width:640px) {
+    .chapter-backdrop { height:clamp(298px,81vw,400px); }
+    .chapter-backdrop::after {
+        background:
+            radial-gradient(ellipse 71% 63% at 49% 29%,#130b10ad,transparent),
+            linear-gradient(180deg,#10091024 0%,transparent 43%,var(--chapter-ink) 100%);
+    }
+}
+@media (forced-colors:active) {
+    .chapter-backdrop { display:none; }
+}
