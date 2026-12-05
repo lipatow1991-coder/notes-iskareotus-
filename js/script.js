@@ -172,6 +172,7 @@ function openAlbum(albumTitle, folderPath, tracks) {
         const trackItem = document.createElement('button');
         trackItem.type = 'button';
         trackItem.className = 'track-item';
+        trackItem.dataset.gem = 'sapphire';
         
         const number = document.createElement("span");
         number.className = "track-number";

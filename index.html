@@ -37,6 +37,7 @@
     <link rel="stylesheet" href="css/hero-frame.css?v=20261205">
     <link rel="stylesheet" href="css/cinema-metal.css?v=20261205-noarch">
     <link rel="stylesheet" href="css/ruby-nav.css?v=20261205">
+<link rel="stylesheet" href="css/gem-buttons.css?v=20261205">
 </head>
 <body class="artist-home">
 
@@ -79,10 +80,10 @@
                 </svg>
             </div>
             <div class="hero-actions">
-                <a class="primary-cta gothic-cta" href="#music"><span class="gothic-cta-ink">Все альбомы</span></a>
-                <a class="secondary-cta gothic-cta" href="#clips"><span class="gothic-cta-ink">Смотреть клипы</span></a>
+                <a class="primary-cta gothic-cta" href="#music" data-gem="amber"><span class="gothic-cta-ink">Все альбомы</span></a>
+                <a class="secondary-cta gothic-cta" href="#clips" data-gem="sapphire"><span class="gothic-cta-ink">Смотреть клипы</span></a>
             </div>
-            <button id="musicBtn" class="music-btn hero-sound" type="button" aria-pressed="false">🔊 Включить фон</button>
+            <button id="musicBtn" class="music-btn hero-sound" type="button" aria-pressed="false" data-gem="amethyst">🔊 Включить фон</button>
         </div>
     </section>
 
@@ -111,7 +112,7 @@
                 <div class="screen-frame screen-poster-frame" data-frame="spires">
                 <a class="clip-poster featured-clip-poster" data-clip-title="Шпили с горгульями" href="videos/spires.mp4" aria-label="Смотреть клип «Шпили с горгульями»">
                     <img src="images/clips/spires.webp" alt="" width="640" height="1138" loading="lazy" decoding="async">
-                    <span class="clip-play" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 0.8 13 8 1 15.2z" fill="currentColor"/></svg></span>
+                    <span class="clip-play" aria-hidden="true" data-gem="sapphire"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 0.8 13 8 1 15.2z" fill="currentColor"/></svg></span>
                     <span class="clip-time" aria-hidden="true">1:50</span>
                 </a>
                     <span class="screen-metalwork" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -123,7 +124,7 @@
                     <a class="clip-album" href="https://band.link/QFJIl" target="_blank" rel="noopener noreferrer">Альбом «Мир красной луны»</a>
 
                     <div class="clip-share" hidden>
-                        <button class="clip-share-button" type="button" aria-describedby="clip-title-spires">
+                        <button class="clip-share-button" type="button" aria-describedby="clip-title-spires" data-gem="amethyst">
                             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13.5a4 4 0 0 0 5.7.2l3.4-3.4a4 4 0 0 0-5.7-5.7L11.5 6.5m2.5 4a4 4 0 0 0-5.7-.2l-3.4 3.4a4 4 0 0 0 5.7 5.7l1.9-1.9"/></svg>
                             <span>Скопировать ссылку</span>
                         </button>
@@ -139,7 +140,7 @@
                 <a class="clip-poster" data-clip-title="Пепел империи" href="videos/ashes.mp4" aria-label="Смотреть клип «Пепел империи»">
                     <img src="images/clips/ashes.webp" alt="" loading="lazy" decoding="async">
 
-                    <span class="clip-play" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 0.8 13 8 1 15.2z" fill="currentColor"/></svg></span>
+                    <span class="clip-play" aria-hidden="true" data-gem="sapphire"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 0.8 13 8 1 15.2z" fill="currentColor"/></svg></span>
                     <span class="clip-time" aria-hidden="true">2:17</span>
                 </a>
                     <span class="screen-metalwork" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -150,7 +151,7 @@
                     <a class="clip-album" href="https://band.link/BB21t" target="_blank" rel="noopener noreferrer">Альбом «Земли пропитанные болью»</a>
 
                     <div class="clip-share" hidden>
-                        <button class="clip-share-button" type="button" aria-describedby="clip-title-ashes">
+                        <button class="clip-share-button" type="button" aria-describedby="clip-title-ashes" data-gem="amethyst">
                             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13.5a4 4 0 0 0 5.7.2l3.4-3.4a4 4 0 0 0-5.7-5.7L11.5 6.5m2.5 4a4 4 0 0 0-5.7-.2l-3.4 3.4a4 4 0 0 0 5.7 5.7l1.9-1.9"/></svg>
                             <span>Скопировать ссылку</span>
                         </button>
@@ -166,7 +167,7 @@
                 <a class="clip-poster" data-clip-title="Я есть легион" href="videos/legion.mp4" aria-label="Смотреть клип «Я есть легион»">
                     <img src="images/clips/legion.webp" alt="" loading="lazy" decoding="async">
 
-                    <span class="clip-play" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 0.8 13 8 1 15.2z" fill="currentColor"/></svg></span>
+                    <span class="clip-play" aria-hidden="true" data-gem="sapphire"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 0.8 13 8 1 15.2z" fill="currentColor"/></svg></span>
                     <span class="clip-time" aria-hidden="true">1:59</span>
                 </a>
                     <span class="screen-metalwork" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -177,7 +178,7 @@
                     <a class="clip-album" href="https://band.link/cI1AL" target="_blank" rel="noopener noreferrer">Альбом «Последний завет ада»</a>
 
                     <div class="clip-share" hidden>
-                        <button class="clip-share-button" type="button" aria-describedby="clip-title-legion">
+                        <button class="clip-share-button" type="button" aria-describedby="clip-title-legion" data-gem="amethyst">
                             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13.5a4 4 0 0 0 5.7.2l3.4-3.4a4 4 0 0 0-5.7-5.7L11.5 6.5m2.5 4a4 4 0 0 0-5.7-.2l-3.4 3.4a4 4 0 0 0 5.7 5.7l1.9-1.9"/></svg>
                             <span>Скопировать ссылку</span>
                         </button>
@@ -214,11 +215,11 @@
             <h3 id="worldsTitle" class="worlds-heading">Пять миров</h3>
             <p class="worlds-intro" hidden>Выбери печать, чтобы открыть главу.</p>
             <div class="world-seals" role="group" aria-label="Выбрать альбом" hidden>
-                <button class="world-seal" type="button" data-world="moon" aria-controls="world-moon" aria-pressed="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 2 46 24 24 46 2 24Z" opacity=".56"/><path d="M26 13a13 13 0 1 0 10 20 13 13 0 0 1-10-20Z M33 16v8m-4-4h8"/></svg><span>Мир красной луны</span></button>
-                <button class="world-seal" type="button" data-world="afterlife" aria-controls="world-afterlife" aria-pressed="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 2 46 24 24 46 2 24Z" opacity=".56"/><path d="M16 32V22q0-5 8-11 8 6 8 11v10Z M24 18v15 M12 35h24 M24 36v3"/></svg><span>Пути загробного мира</span></button>
-                <button class="world-seal" type="button" data-world="heaven" aria-controls="world-heaven" aria-pressed="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 2 46 24 24 46 2 24Z" opacity=".56"/><path d="M17 29a9 9 0 1 1 14 0 M26 13l-6 10h7l-6 12 M15 33l-4 3m22-3 4 3"/></svg><span>Грехи небес</span></button>
-                <button class="world-seal" type="button" data-world="hell" aria-controls="world-hell" aria-pressed="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 2 46 24 24 46 2 24Z" opacity=".56"/><path d="M17 34q-6-7 0-13 0 5 4 5-2-8 5-14-1 6 5 11 5 5 0 11Z M24 34q-4-4 1-9 4 6 0 9"/></svg><span>Последний завет ада</span></button>
-                <button class="world-seal" type="button" data-world="earth" aria-controls="world-earth" aria-pressed="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 2 46 24 24 46 2 24Z" opacity=".56"/><path d="M11 23h26l-4 11H15Z M20 23l5 4-4 3 3 4 M14 19l4-5h12l4 5"/></svg><span>Земли пропитанные болью</span></button>
+                <button class="world-seal" type="button" data-world="moon" aria-controls="world-moon" aria-pressed="true" data-gem="ruby"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 2 46 24 24 46 2 24Z" opacity=".56"/><path d="M26 13a13 13 0 1 0 10 20 13 13 0 0 1-10-20Z M33 16v8m-4-4h8"/></svg><span>Мир красной луны</span></button>
+                <button class="world-seal" type="button" data-world="afterlife" aria-controls="world-afterlife" aria-pressed="false" data-gem="emerald"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 2 46 24 24 46 2 24Z" opacity=".56"/><path d="M16 32V22q0-5 8-11 8 6 8 11v10Z M24 18v15 M12 35h24 M24 36v3"/></svg><span>Пути загробного мира</span></button>
+                <button class="world-seal" type="button" data-world="heaven" aria-controls="world-heaven" aria-pressed="false" data-gem="sapphire"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 2 46 24 24 46 2 24Z" opacity=".56"/><path d="M17 29a9 9 0 1 1 14 0 M26 13l-6 10h7l-6 12 M15 33l-4 3m22-3 4 3"/></svg><span>Грехи небес</span></button>
+                <button class="world-seal" type="button" data-world="hell" aria-controls="world-hell" aria-pressed="false" data-gem="amber"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 2 46 24 24 46 2 24Z" opacity=".56"/><path d="M17 34q-6-7 0-13 0 5 4 5-2-8 5-14-1 6 5 11 5 5 0 11Z M24 34q-4-4 1-9 4 6 0 9"/></svg><span>Последний завет ада</span></button>
+                <button class="world-seal" type="button" data-world="earth" aria-controls="world-earth" aria-pressed="false" data-gem="onyx"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 2 46 24 24 46 2 24Z" opacity=".56"/><path d="M11 23h26l-4 11H15Z M20 23l5 4-4 3 3 4 M14 19l4-5h12l4 5"/></svg><span>Земли пропитанные болью</span></button>
             </div>
             <article id="world-moon" class="world-panel release-story" data-world="moon" aria-labelledby="world-title-moon">
                 <div class="world-cover"><img src="images/worlds/world-1.webp" alt="Обложка альбома «Мир красной луны»" width="600" height="600" loading="lazy" decoding="async"></div>
@@ -227,7 +228,7 @@
                     <p class="collection-label">Глава I · Багряный двор</p>
                     <h3 id="world-title-moon">Мир красной луны</h3>
                     <p>Маскарад, готические шпили и лес теней. Ночь здесь начинается с танца, а заканчивается там, где гаснут огни.</p>
-                    <a class="primary-cta gothic-cta" href="https://band.link/QFJIl" target="_blank" rel="noopener noreferrer"><span class="gothic-cta-ink">Открыть альбом</span></a>
+                    <a class="primary-cta gothic-cta" href="https://band.link/QFJIl" target="_blank" rel="noopener noreferrer" data-gem="amber"><span class="gothic-cta-ink">Открыть альбом</span></a>
                 </div>
             </article>
             <article id="world-afterlife" class="world-panel release-story" data-world="afterlife" aria-labelledby="world-title-afterlife" hidden>
@@ -237,7 +238,7 @@
                     <p class="collection-label">Глава II · Порог мёртвых</p>
                     <h3 id="world-title-afterlife">Пути загробного мира</h3>
                     <p>Некрополис, проклятые темницы и шёлковые лабиринты. Путник пересекает границу, за которой у смерти свои законы.</p>
-                    <a class="primary-cta gothic-cta" href="https://band.link/OW9IO" target="_blank" rel="noopener noreferrer"><span class="gothic-cta-ink">Открыть альбом</span></a>
+                    <a class="primary-cta gothic-cta" href="https://band.link/OW9IO" target="_blank" rel="noopener noreferrer" data-gem="amber"><span class="gothic-cta-ink">Открыть альбом</span></a>
                 </div>
             </article>
             <article id="world-heaven" class="world-panel release-story" data-world="heaven" aria-labelledby="world-title-heaven" hidden>
@@ -247,7 +248,7 @@
                     <p class="collection-label">Глава III · Расколотый нимб</p>
                     <h3 id="world-title-heaven">Грехи небес</h3>
                     <p>Падение Люцифера, первый грех и тридцать монет. Истории о падении тех, кого считали непогрешимыми.</p>
-                    <a class="primary-cta gothic-cta" href="https://band.link/4qaw4" target="_blank" rel="noopener noreferrer"><span class="gothic-cta-ink">Открыть альбом</span></a>
+                    <a class="primary-cta gothic-cta" href="https://band.link/4qaw4" target="_blank" rel="noopener noreferrer" data-gem="amber"><span class="gothic-cta-ink">Открыть альбом</span></a>
                 </div>
             </article>
             <article id="world-hell" class="world-panel release-story" data-world="hell" aria-labelledby="world-title-hell" hidden>
@@ -257,7 +258,7 @@
                     <p class="collection-label">Глава IV · Престол бездны</p>
                     <h3 id="world-title-hell">Последний завет ада</h3>
                     <p>Огненная река, падший серафим и войско у врат. Девять глав ведут к престолу бездны.</p>
-                    <a class="primary-cta gothic-cta" href="https://band.link/cI1AL" target="_blank" rel="noopener noreferrer"><span class="gothic-cta-ink">Открыть альбом</span></a>
+                    <a class="primary-cta gothic-cta" href="https://band.link/cI1AL" target="_blank" rel="noopener noreferrer" data-gem="amber"><span class="gothic-cta-ink">Открыть альбом</span></a>
                 </div>
             </article>
             <article id="world-earth" class="world-panel release-story" data-world="earth" aria-labelledby="world-title-earth" hidden>
@@ -267,7 +268,7 @@
                     <p class="collection-label">Глава V · Пепел и камень</p>
                     <h3 id="world-title-earth">Земли пропитанные болью</h3>
                     <p>Чумной доктор, инквизитор и Жнец. Восемь историй о мире, где империи рушатся, а свидетели остаются.</p>
-                    <a class="primary-cta gothic-cta" href="https://band.link/BB21t" target="_blank" rel="noopener noreferrer"><span class="gothic-cta-ink">Открыть альбом</span></a>
+                    <a class="primary-cta gothic-cta" href="https://band.link/BB21t" target="_blank" rel="noopener noreferrer" data-gem="amber"><span class="gothic-cta-ink">Открыть альбом</span></a>
                 </div>
             </article>
             <a class="world-catalog" href="#album-catalog">Все релизы и треклисты ↓</a>
@@ -276,10 +277,10 @@
         <div class="platform-strip" aria-label="Музыкальные платформы">
             <p>Все опубликованные релизы и страницы исполнителя</p>
             <div class="platform-buttons">
-                <a href="https://open.spotify.com/artist/7x7m8jPYnWod0TBNC439X2/discography" target="_blank" rel="noopener noreferrer">Spotify: дискография</a>
-                <a href="https://music.yandex.ru/artist/26548838" target="_blank" rel="noopener noreferrer">Яндекс Музыка: исполнитель</a>
-                <a href="https://music.mts.ru/artist/26548838" target="_blank" rel="noopener noreferrer">КИОН Музыка: исполнитель</a>
-                <a href="https://band.link/ZZAbz" target="_blank" rel="noopener noreferrer">BandLink: страница артиста</a>
+                <a href="https://open.spotify.com/artist/7x7m8jPYnWod0TBNC439X2/discography" target="_blank" rel="noopener noreferrer" data-gem="emerald">Spotify: дискография</a>
+                <a href="https://music.yandex.ru/artist/26548838" target="_blank" rel="noopener noreferrer" data-gem="emerald">Яндекс Музыка: исполнитель</a>
+                <a href="https://music.mts.ru/artist/26548838" target="_blank" rel="noopener noreferrer" data-gem="emerald">КИОН Музыка: исполнитель</a>
+                <a href="https://band.link/ZZAbz" target="_blank" rel="noopener noreferrer" data-gem="emerald">BandLink: страница артиста</a>
             </div>
         </div>
         <div class="album-grid" id="album-catalog">
@@ -287,15 +288,15 @@
                 <img loading="lazy" decoding="async" src="images/worlds/world-1.webp" alt="Мир Красной Луны">
                 <h3>Мир Красной Луны</h3>
                 <div class="album-actions">
-                    <a href="https://band.link/QFJIl" target="_blank" rel="noopener noreferrer" class="music-platform-link stream-primary" aria-label="BandLink: Мир Красной Луны">🎧 Слушать на стримингах</a>
+                    <a href="https://band.link/QFJIl" target="_blank" rel="noopener noreferrer" class="music-platform-link stream-primary" aria-label="BandLink: Мир Красной Луны" data-gem="emerald">🎧 Слушать на стримингах</a>
                     <button type="button" class="music-platform-link album-play-button" onclick="openAlbum('Мир Красной Луны', 'music/album1', [
                         { file: '01.mp3', title: 'Бал Маскарад' }, { file: '02.mp3', title: 'Первородная Кровь' },
                         { file: '03.mp3', title: 'Шпили с Горгульями' }, { file: '04.mp3', title: 'Моя Душа' },
                         { file: '05.mp3', title: 'Лес Теней' }, { file: '06.mp3', title: 'Темный Дворецкий' },
                         { file: '07.mp3', title: 'Поля Красных Цветов' }, { file: '08.mp3', title: 'Станцуй Последний Раз' },
                         { file: '09.mp3', title: 'Слезы Темных Волн' }, { file: '10.mp3', title: 'Любовь в Объятьях Ночи' }
-                    ])">▶ Послушать на сайте</button>
-                    <a href="https://www.iheart.com/artist/notes-iskareotus-52176447/albums/-429440663/" target="_blank" rel="noopener noreferrer" class="music-platform-link" aria-label="Мир Красной Луны: iHeart — альбом">iHeart — альбом</a>
+                    ])" data-gem="sapphire">▶ Послушать на сайте</button>
+                    <a href="https://www.iheart.com/artist/notes-iskareotus-52176447/albums/-429440663/" target="_blank" rel="noopener noreferrer" class="music-platform-link" aria-label="Мир Красной Луны: iHeart — альбом" data-gem="emerald">iHeart — альбом</a>
                 </div>
             </div>
             
@@ -303,14 +304,14 @@
                 <img loading="lazy" decoding="async" src="images/worlds/world-2.webp" alt="Пути Загробного Мира">
                 <h3>Пути Загробного Мира</h3>
                 <div class="album-actions">
-                    <a href="https://band.link/OW9IO" target="_blank" rel="noopener noreferrer" class="music-platform-link stream-primary" aria-label="BandLink: Пути Загробного Мира">🎧 Слушать на стримингах</a>
+                    <a href="https://band.link/OW9IO" target="_blank" rel="noopener noreferrer" class="music-platform-link stream-primary" aria-label="BandLink: Пути Загробного Мира" data-gem="emerald">🎧 Слушать на стримингах</a>
                     <button type="button" class="music-platform-link album-play-button" onclick="openAlbum('Пути Загробного Мира', 'music/album2', [
                         { file: '01.mp3', title: 'Некромантия' }, { file: '02.mp3', title: 'Некрополис из Тлена' },
                         { file: '03.mp3', title: 'Кладбище Драконов' }, { file: '04.mp3', title: 'Темницы Проклятых' },
                         { file: '05.mp3', title: 'Кровавая Принцесса' }, { file: '06.mp3', title: 'Курганы Вечных Песен' },
                         { file: '07.mp3', title: 'Лабиринты из Шелка' }, { file: '08.mp3', title: 'Симфония Лича' }
-                    ])">▶ Послушать на сайте</button>
-                    <a href="https://open.spotify.com/album/4H2ua5yloYhhaZg8XO0OPh" target="_blank" rel="noopener noreferrer" class="music-platform-link" aria-label="Пути Загробного Мира: Spotify — альбом">Spotify — альбом</a>
+                    ])" data-gem="sapphire">▶ Послушать на сайте</button>
+                    <a href="https://open.spotify.com/album/4H2ua5yloYhhaZg8XO0OPh" target="_blank" rel="noopener noreferrer" class="music-platform-link" aria-label="Пути Загробного Мира: Spotify — альбом" data-gem="emerald">Spotify — альбом</a>
                 </div>
             </div>
             
@@ -318,13 +319,13 @@
                 <img loading="lazy" decoding="async" src="images/worlds/world-3.webp" alt="Грехи Небес">
                 <h3>Грехи Небес</h3>
                 <div class="album-actions">
-                    <a href="https://band.link/4qaw4" target="_blank" rel="noopener noreferrer" class="music-platform-link stream-primary" aria-label="BandLink: Грехи Небес">🎧 Слушать на стримингах</a>
+                    <a href="https://band.link/4qaw4" target="_blank" rel="noopener noreferrer" class="music-platform-link stream-primary" aria-label="BandLink: Грехи Небес" data-gem="emerald">🎧 Слушать на стримингах</a>
                     <button type="button" class="music-platform-link album-play-button" onclick="openAlbum('Грехи Небес', 'music/album3', [
                         { file: '01.mp3', title: 'Падение Люцифера' }, { file: '02.mp3', title: 'Первый Грех' },
                         { file: '03.mp3', title: 'Первая Женщина' }, { file: '04.mp3', title: 'Ад Данте' },
                         { file: '05.mp3', title: 'Саломея' }, { file: '06.mp3', title: 'Тридцать Монет' }
-                    ])">▶ Послушать на сайте</button>
-                    <a href="https://open.spotify.com/album/3oR4PMqYG78z63fw93By2l" target="_blank" rel="noopener noreferrer" class="music-platform-link" aria-label="Грехи Небес: Spotify — релиз">Spotify — релиз</a>
+                    ])" data-gem="sapphire">▶ Послушать на сайте</button>
+                    <a href="https://open.spotify.com/album/3oR4PMqYG78z63fw93By2l" target="_blank" rel="noopener noreferrer" class="music-platform-link" aria-label="Грехи Небес: Spotify — релиз" data-gem="emerald">Spotify — релиз</a>
                 </div>
             </div>
             
@@ -332,15 +333,15 @@
                 <img loading="lazy" decoding="async" src="images/worlds/world-4.webp" alt="Последний Завет Ада">
                 <h3>Последний Завет Ада</h3>
                 <div class="album-actions">
-                    <a href="https://band.link/cI1AL" target="_blank" rel="noopener noreferrer" class="music-platform-link stream-primary" aria-label="BandLink: Последний Завет Ада">🎧 Слушать на стримингах</a>
+                    <a href="https://band.link/cI1AL" target="_blank" rel="noopener noreferrer" class="music-platform-link stream-primary" aria-label="BandLink: Последний Завет Ада" data-gem="emerald">🎧 Слушать на стримингах</a>
                     <button type="button" class="music-platform-link album-play-button" onclick="openAlbum('Последний Завет Ада', 'music/album4', [
                         { file: '01.mp3', title: 'Апокалипсис' }, { file: '02.mp3', title: 'Огонь Обжигающий Небеса' },
                         { file: '03.mp3', title: 'Престол Бездны' }, { file: '04.mp3', title: 'Падший Серафим' },
                         { file: '05.mp3', title: 'Дюны Боли' }, { file: '06.mp3', title: 'Огненная Река' },
                         { file: '07.mp3', title: 'Глубины Чревоугодия' }, { file: '08.mp3', title: 'Холмы Наслаждения' },
                         { file: '09.mp3', title: 'Я Есть Легион' }
-                    ])">▶ Послушать на сайте</button>
-                    <a href="https://open.spotify.com/album/46SamwdEtzMplhnjJM3x2G" target="_blank" rel="noopener noreferrer" class="music-platform-link" aria-label="Последний Завет Ада: Spotify — альбом">Spotify — альбом</a>
+                    ])" data-gem="sapphire">▶ Послушать на сайте</button>
+                    <a href="https://open.spotify.com/album/46SamwdEtzMplhnjJM3x2G" target="_blank" rel="noopener noreferrer" class="music-platform-link" aria-label="Последний Завет Ада: Spotify — альбом" data-gem="emerald">Spotify — альбом</a>
                 </div>
             </div>
             
@@ -348,14 +349,14 @@
                 <img loading="lazy" decoding="async" src="images/release-earth.webp" alt="Земли Пропитанные Болью">
                 <h3>Земли Пропитанные Болью</h3>
                 <div class="album-actions">
-                    <a href="https://band.link/BB21t" target="_blank" rel="noopener noreferrer" class="music-platform-link stream-primary" aria-label="BandLink: Земли Пропитанные Болью">🎧 Слушать на стримингах</a>
+                    <a href="https://band.link/BB21t" target="_blank" rel="noopener noreferrer" class="music-platform-link stream-primary" aria-label="BandLink: Земли Пропитанные Болью" data-gem="emerald">🎧 Слушать на стримингах</a>
                     <button type="button" class="music-platform-link album-play-button" onclick="openAlbum('Земли Пропитанные Болью', 'music/album5', [
                         { file: '01.mp3', title: 'Чумной Доктор' }, { file: '02.mp3', title: 'Святой Инквизитор' },
                         { file: '03.mp3', title: 'Голубая Кровь' }, { file: '04.mp3', title: 'Бездушная Толпа' },
                         { file: '05.mp3', title: 'Голод' }, { file: '06.mp3', title: 'Война' },
                         { file: '07.mp3', title: 'Красная Графиня' }, { file: '08.mp3', title: 'Пепел Империи' }
-                    ])">▶ Послушать на сайте</button>
-                    <a href="https://open.spotify.com/album/0d7dHUuxMsRQg1vZ2daqdB" target="_blank" rel="noopener noreferrer" class="music-platform-link" aria-label="Земли Пропитанные Болью: Spotify — альбом">Spotify — альбом</a>
+                    ])" data-gem="sapphire">▶ Послушать на сайте</button>
+                    <a href="https://open.spotify.com/album/0d7dHUuxMsRQg1vZ2daqdB" target="_blank" rel="noopener noreferrer" class="music-platform-link" aria-label="Земли Пропитанные Болью: Spotify — альбом" data-gem="emerald">Spotify — альбом</a>
                 </div>
             </div>
         </div>
@@ -410,17 +411,17 @@
             <article class="project-card">
                 <h3>NOTES ISKAREOTUS</h3>
                 <p>Симфонический готик-метал, тяжёлые гитары, хоры и мрачные истории.</p>
-                <a href="https://www.tiktok.com/@notesiskareotus" target="_blank" rel="noopener noreferrer">TikTok NOTES ISKAREOTUS</a>
+                <a href="https://www.tiktok.com/@notesiskareotus" target="_blank" rel="noopener noreferrer" data-gem="amethyst">TikTok NOTES ISKAREOTUS</a>
             </article>
             <article class="project-card">
                 <h3>S-HABAS-H</h3>
                 <p>Оккультная электроника, Witch House и ритуальная тёмная эстетика. Пока музыка представлена в TikTok.</p>
-                <a href="https://www.tiktok.com/@shabash6775" target="_blank" rel="noopener noreferrer">TikTok S-HABAS-H</a>
+                <a href="https://www.tiktok.com/@shabash6775" target="_blank" rel="noopener noreferrer" data-gem="amethyst">TikTok S-HABAS-H</a>
             </article>
             <article class="project-card">
                 <h3>FAIRY-TALE LAND</h3>
                 <p>Славянские мифы, фантастические сюжеты и киберпанк. Пока музыка представлена в TikTok.</p>
-                <a href="https://www.tiktok.com/@fairytale.land07" target="_blank" rel="noopener noreferrer">TikTok FAIRY-TALE LAND</a>
+                <a href="https://www.tiktok.com/@fairytale.land07" target="_blank" rel="noopener noreferrer" data-gem="amethyst">TikTok FAIRY-TALE LAND</a>
             </article>
         </div>
     </section>
@@ -441,7 +442,7 @@
     <!-- ВСПЛЫВАЮЩЕЕ ОКНО ПЛЕЕРА -->
     <div id="albumModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
         <div class="modal-content">
-            <button type="button" class="close-btn" aria-label="Закрыть плеер" onclick="closeAlbum()">&times;</button>
+            <button type="button" class="close-btn" aria-label="Закрыть плеер" onclick="closeAlbum()" data-gem="onyx">&times;</button>
             <h2 id="modalTitle">Название альбома</h2>
             
             <!-- ЭКВАЛАЙЗЕР -->
@@ -456,14 +457,14 @@
             <div id="trackList" class="track-list"></div>
             <audio id="modalPlayer" controls preload="none" style="width: 100%; margin-top: 20px;"></audio>
             <p id="playerStatus" class="player-status" role="status" aria-live="polite"></p>
-            <button id="shakeBtn" class="shake-btn">📳 ВКЛЮЧИТЬ ТРЯСКУ</button>
+            <button id="shakeBtn" class="shake-btn" data-gem="ruby">📳 ВКЛЮЧИТЬ ТРЯСКУ</button>
         </div>
     </div>
 
     <dialog id="clipDialog" class="clip-dialog cinema-screen" data-frame="spires" aria-labelledby="clipDialogTitle">
         <div class="clip-dialog-head">
             <h2 id="clipDialogTitle">Клип</h2>
-            <form method="dialog"><button type="submit" aria-label="Закрыть клип" autofocus>×</button></form>
+            <form method="dialog"><button type="submit" aria-label="Закрыть клип" autofocus data-gem="onyx">×</button></form>
         </div>
         <div class="screen-frame screen-player-frame">
             <div class="clip-frame" id="clipFrame"></div>
@@ -478,6 +479,6 @@
     <script src="js/chapters.js?v=20261204" defer></script>
     <script src="js/clip-share.js?v=20261205" defer></script>
     <script src="js/clips.js?v=20261205-framed"></script>
-    <script src="js/script.js?v=20261204-autoplay"></script>
+    <script src="js/script.js?v=20261205-gems"></script>
 </body>
 </html>

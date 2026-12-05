@@ -1,0 +1,67 @@
+/* Jewel finishes share the same bevels and metal setting. Existing layout and behavior are untouched. */
+[data-gem="amber"] {
+    --gem-edge:#e4b575; --gem-bright:#a76535; --gem-mid:#71401c; --gem-dark:#3a2016; --gem-spark:#ffcc84;
+    --gem-clear-light:#ffe7ab; --gem-clear-mid:#edc681; --gem-clear-dark:#d5a35f;
+}
+[data-gem="sapphire"] {
+    --gem-edge:#95c4e6; --gem-bright:#497caa; --gem-mid:#244b76; --gem-dark:#111e3b; --gem-spark:#99daff;
+    --gem-clear-light:#e4efff; --gem-clear-mid:#c0d7ee; --gem-clear-dark:#9dbbd8;
+}
+[data-gem="emerald"] {
+    --gem-edge:#99d0b1; --gem-bright:#438c76; --gem-mid:#21574a; --gem-dark:#092f2b; --gem-spark:#9ef9c7;
+}
+[data-gem="amethyst"] {
+    --gem-edge:#c3a9dc; --gem-bright:#795e9c; --gem-mid:#513468; --gem-dark:#2c193d; --gem-spark:#e0bbff;
+}
+[data-gem="ruby"] {
+    --gem-edge:#e8a29e; --gem-bright:#a84b5f; --gem-mid:#711d37; --gem-dark:#350e1c; --gem-spark:#ff9ea9;
+}
+[data-gem="onyx"] {
+    --gem-edge:#bfb5b0; --gem-bright:#74676d; --gem-mid:#4b4049; --gem-dark:#231a23; --gem-spark:#ffe6d7;
+}
+[data-gem] {
+    --gem-facets:conic-gradient(from 25deg at 50% 49%, #ffffff12,transparent 11%,#ffffff38 21%,transparent 34%,#13081259 43%,transparent 54%,#ffffff20 71%,#09050a52 88%,#ffffff12);
+    --gem-under:linear-gradient(151deg,var(--gem-bright),var(--gem-mid) 29%,var(--gem-dark) 69%,var(--gem-mid));
+    --gem-corner:conic-gradient(from 45deg,transparent 0 25%,var(--gem-edge) 25% 50%,transparent 50% 100%);
+    --gem-metal:#20141e;
+    background:
+       var(--gem-corner) 3px 3px / 7px 7px no-repeat,
+       var(--gem-corner) right 3px top 3px / 7px 7px no-repeat,
+       var(--gem-corner) right 3px bottom 3px / 7px 7px no-repeat,
+       var(--gem-corner) left 3px bottom 3px / 7px 7px no-repeat,
+       var(--gem-facets), var(--gem-under) !important;
+    border-color:var(--gem-edge) !important;
+    border-style:solid;
+    border-width:1px;
+    box-shadow:inset 0 0 0 2px var(--gem-metal),inset 0 0 0 3px #fff2d13d,0 3px 6px #050308c0 !important;
+    color:#fff1df !important;
+    text-shadow:0 1px 2px #0e080e,0 2px 3px #10090d;
+}
+[data-gem].gothic-cta {
+    --gem-under:linear-gradient(155deg,var(--gem-clear-light),var(--gem-clear-mid) 52%,var(--gem-clear-dark));
+    --gem-facets:conic-gradient(from 28deg at 50% 47%,#fff5dd32,transparent 12%,#fff6db51 20%,transparent 32%,#64254317 43%,transparent 53%,#fff9e230 69%,#71443c25 87%,#fff5dd32);
+    --gem-metal:#997550;
+    text-shadow:none;
+}
+[data-gem]:is(:hover,:focus-visible) {
+    border-color:#ffe6b4 !important;
+    box-shadow:inset 0 0 0 2px var(--gem-metal),inset 0 0 12px color-mix(in srgb,var(--gem-spark) 44%,transparent),0 0 14px color-mix(in srgb,var(--gem-spark) 38%,transparent) !important;
+}
+[data-gem]:focus-visible { outline:2px solid #ffd69a; outline-offset:3px; }
+[data-gem]:is([aria-pressed="true"],.active) {
+    border-color:#ffe0a2 !important;
+    box-shadow:inset 0 -3px var(--gem-edge),inset 0 0 15px color-mix(in srgb,var(--gem-spark) 46%,transparent),0 0 10px #fbc17452 !important;
+}
+[data-gem]:disabled { opacity:.62; cursor:not-allowed; }
+.clip-play[data-gem] {
+    border-radius:50%;
+    --gem-corner:linear-gradient(transparent,transparent);
+    box-shadow:inset 0 0 0 2px #18202d,0 0 0 3px #140b156b,0 0 13px #86bbe679 !important;
+}
+@media (forced-colors:active) {
+    [data-gem], [data-gem].gothic-cta, .clip-play[data-gem] {
+        background:Canvas !important; color:CanvasText !important;
+        border-color:CanvasText !important; box-shadow:none !important; text-shadow:none;
+    }
+    [data-gem]:is([aria-pressed="true"],.active) { outline:2px solid Highlight; outline-offset:-3px; }
+}

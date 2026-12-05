@@ -60,6 +60,7 @@
     @media(max-width:680px){.nav{padding:12px 0}.nav-brand{font-size:.91rem}.nav-brand img{width:38px;height:38px}.feature-grid,.fields{grid-template-columns:1fr}.feature-grid{margin:25px 0}.actions>*{width:100%}header{padding-top:34px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
   </style>
+<link rel="stylesheet" href="css/gem-buttons.css?v=20261205">
 </head>
 <body>
   <div class="shell">
@@ -140,8 +141,8 @@
             </div>
           </div>
           <div class="actions">
-            <button class="primary" type="submit">Сформировать заявку</button>
-            <a class="button secondary" href="https://t.me/Wechernihuter" target="_blank" rel="noopener noreferrer">Написать напрямую в Telegram</a>
+            <button class="primary" type="submit" data-gem="amber">Сформировать заявку</button>
+            <a class="button secondary" href="https://t.me/Wechernihuter" target="_blank" rel="noopener noreferrer" data-gem="sapphire">Написать напрямую в Telegram</a>
           </div>
         </form>
         <div class="output" id="result" hidden aria-live="polite">
@@ -150,8 +151,8 @@
           <label for="message">Текст для исполнителя</label>
           <textarea id="message" readonly></textarea>
           <div class="actions">
-            <button type="button" id="copy" class="primary">Скопировать текст заявки</button>
-            <a class="button secondary" href="https://t.me/Wechernihuter" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+            <button type="button" id="copy" class="primary" data-gem="amethyst">Скопировать текст заявки</button>
+            <a class="button secondary" href="https://t.me/Wechernihuter" target="_blank" rel="noopener noreferrer" data-gem="sapphire">Открыть Telegram</a>
           </div>
           <p class="status" id="status" role="status"></p>
         </div>
