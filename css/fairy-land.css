@@ -1,0 +1,127 @@
+/* Сказочный край: cold circuit traces, red enamelling and carved geometric metal. */
+.fairy-site {
+    --nav-teal:#83f9e6; --nav-red:#ffa586;
+    background:
+        repeating-linear-gradient(90deg,transparent 0 135px,#506e6610 135px 136px),
+        radial-gradient(ellipse at 68% 12%,#112c34,transparent 44%),
+        #071217;
+}
+.fairy-site .world-nav a {border-radius:1px 9px;min-height:44px;}
+.fairy-site .world-nav a:is(:hover,:focus-visible) {
+    background:linear-gradient(150deg,#17424a,#0c2129 68%);color:#e5fff8;
+}
+.fairy-site .fairy-hero {
+    position:relative; isolation:isolate; min-height:min(81svh,770px);
+    padding-block:clamp(2rem,4vw,4.2rem);
+    background:radial-gradient(ellipse at 64% 38%,#1b475235,transparent 70%);
+}
+.fairy-hero::before {
+    content:""; position:absolute; z-index:-1; inset:24% 4% 12%; pointer-events:none; opacity:.5;
+    background:
+        linear-gradient(90deg,transparent,#5dffe646,transparent) 50% 20%/100% 1px,
+        linear-gradient(90deg,transparent,#ff835936,transparent) 50% 86%/100% 1px;
+    background-repeat:no-repeat;
+}
+.fairy-hero .world-kicker {color:var(--nav-teal);letter-spacing:.23em;}
+.fairy-hero .world-intro h1 {
+    font-size:clamp(2.45rem,6.45vw,5.75rem);letter-spacing:-.043em;
+    text-shadow:0 2px 0 #09232b,0 0 25px #54958a55;
+}
+.fairy-russian {
+    margin:.5em 0 .45em; color:var(--nav-red); font:800 clamp(1.05rem,2.55vw,1.52rem)/1.18 Georgia,serif;
+    letter-spacing:.19em; text-transform:uppercase;
+}
+.fairy-actions {display:flex;flex-wrap:wrap;gap:.45rem .7rem;align-items:center;margin-top:1.28rem;}
+.fairy-site .fairy-gem {
+    --facets:conic-gradient(from 25deg at 50% 50%,#a7fff033,transparent 15%,#58dbb04d 18%,transparent 33%,#01191b66 52%,transparent 67%,#96fee536 73%,transparent 92%,#a7ffee33);
+    position:relative; min-height:46px; margin:0; border-radius:2px 12px; border-color:#6ebeae;
+    background:var(--facets),linear-gradient(155deg,#24565a,#0d252c 66%,#174045);
+    box-shadow:inset 0 0 0 2px #081c23,0 0 0 1px #0e201f;
+}
+.fairy-site .fairy-gem-ruby {
+    --facets:conic-gradient(from 53deg at 50% 50%,#ffb48e66,transparent 16%,#fa706534 23%,transparent 37%,#30121976 52%,transparent 65%,#f3835e55 76%,transparent 89%,#ffb48e66);
+    border-color:#d58b68; color:#fff1df;
+    background:var(--facets),linear-gradient(155deg,#943d39,#431820 60%,#69262f);
+    box-shadow:inset 0 0 0 2px #311015,0 0 0 1px #2c1314;
+}
+.fairy-site .fairy-gem-ruby span {color:#ffd0a4;}
+.fairy-site .fairy-gem:is(:hover,:focus-visible) {border-color:#e4fffa;filter:brightness(1.12);}
+.fairy-divider {
+    display:flex; align-items:center; justify-content:center; gap:1rem;
+    width:clamp(180px,55vw,600px); margin:.6rem auto 1.8rem; color:#ddb27a;
+}
+.fairy-divider i {flex:1;height:1px;background:linear-gradient(90deg,transparent,#5ba899 75%,currentColor);}
+.fairy-divider i:last-child {transform:scaleX(-1);}
+.fairy-divider b {position:relative;width:11px;height:11px;border:1px solid currentColor;transform:rotate(45deg);background:#9e3d3d;box-shadow:0 0 17px #e8633d93;}
+.nav-album {
+    position:relative; isolation:isolate; display:grid; align-items:center; overflow:hidden;
+    width:min(calc(100% - 3.2rem),1150px); min-height:clamp(430px,51vw,680px); margin:0 auto;
+    border:2px solid #6f918e; background:#0b1c22; box-shadow:0 12px 30px #040a0fe0,0 0 0 4px #0e2028,0 0 0 5px #5c7e75;
+}
+.fairy-legacy {position:absolute;inset:0 auto auto 0;}
+.nav-scene,.nav-scene img,.nav-frame {position:absolute;inset:0;width:100%;height:100%;}
+.nav-scene {z-index:-3;}
+.nav-scene img {object-fit:cover;object-position:55% 52%;}
+.nav-album::before {
+    content:""; position:absolute; z-index:-2; inset:0;
+    background:linear-gradient(90deg,#061119fa 1%,#071019e8 28%,#09131673 54%,transparent 79%),
+        linear-gradient(0deg,#070e17ad,transparent 42%);
+}
+.nav-frame {
+    pointer-events:none; z-index:-1; inset:7px; width:auto;height:auto;
+    border:1px solid #b2d8ca58; box-shadow:inset 0 0 0 3px #0b182188;
+    background:
+        linear-gradient(135deg,#d7835c 0 9%,#8bc2b4 9% 12%,transparent 12%) 0 0/65px 65px,
+        linear-gradient(225deg,#d7835c 0 9%,#8bc2b4 9% 12%,transparent 12%) 100% 0/65px 65px,
+        linear-gradient(45deg,#d7835c 0 9%,#8bc2b4 9% 12%,transparent 12%) 0 100%/65px 65px,
+        linear-gradient(315deg,#d7835c 0 9%,#8bc2b4 9% 12%,transparent 12%) 100% 100%/65px 65px;
+    background-repeat:no-repeat;
+}
+.nav-album-content {
+    width:min(55%,580px); padding:clamp(2rem,5.8vw,5.2rem);
+    text-shadow:0 2px 7px #040a0f;
+}
+.nav-album-content .world-kicker span {color:var(--nav-red);}
+.nav-album h2 {
+    margin:.12em 0 .15em; color:#f8eddd; font:800 clamp(2.55rem,6.1vw,5.25rem)/.87 Georgia,"Times New Roman",serif;
+    letter-spacing:-.055em; text-transform:uppercase;
+    text-shadow:0 3px 1px #261315,0 0 20px #9a403660;
+}
+.nav-album-label {color:var(--nav-red);font:800 .84rem/1.5 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;}
+.nav-album-content p:last-child {max-width:37ch;margin-top:1.35rem;font-size:clamp(.97rem,1.65vw,1.16rem);}
+.fairy-about {
+    display:grid;grid-template-columns:1.65fr 1fr;gap:clamp(1.4rem,4vw,3.8rem);align-items:center;
+    width:min(calc(100% - 3.2rem),1020px);margin:clamp(2.9rem,8vw,6.8rem) auto;padding:clamp(1.3rem,4vw,3.4rem);
+    border:1px solid #477770; background:linear-gradient(135deg,#112530,#08161d 66%);
+    box-shadow:inset 0 0 0 4px #09151b;
+}
+.fairy-about h2 {margin:.3em 0;font:800 clamp(1.55rem,3.7vw,2.8rem)/1.1 var(--world-font);text-wrap:balance;}
+.fairy-about p:last-child {max-width:46ch;}
+.fairy-profile {border-inline-start:1px solid #4d8377;padding-inline-start:clamp(.9rem,3vw,2rem);}
+.fairy-handle {font-size:clamp(1rem,2vw,1.22rem);font-weight:750;}
+@media (max-width:660px) {
+    .fairy-site .fairy-hero {min-height:0;}
+    .fairy-hero .world-intro h1 {font-size:clamp(2.25rem,8.5vw,3.8rem);text-wrap:balance;}
+    .fairy-russian {letter-spacing:.14em;}
+    .fairy-actions {justify-content:center;margin-top:.95rem;}
+    .fairy-divider {margin-top:1rem;}
+    .nav-album,.fairy-about {width:calc(100% - 2rem);}
+    .nav-album {min-height:540px;align-items:end;}
+    .nav-scene img {object-position:center 25%;}
+    .nav-album::before {background:linear-gradient(0deg,#071019 5%,#071019e8 38%,#07101939 70%,transparent 100%);}
+    .nav-album-content {width:100%;padding:1.65rem 1.45rem 1.5rem;}
+    .nav-album h2 {font-size:clamp(2.6rem,10vw,4rem);}
+    .nav-album h2 br {display:none;}
+    .fairy-about {grid-template-columns:1fr;}
+    .fairy-profile {padding-inline-start:0;padding-top:.8rem;border-inline-start:0;border-top:1px solid #4d8377;}
+}
+@media (prefers-reduced-motion:no-preference) {
+    .fairy-site .fairy-gem {transition:filter .2s ease,border-color .2s ease;}
+    .nav-album:target .nav-frame {animation:nav-wake .8s ease-out both;}
+    @keyframes nav-wake {0% {box-shadow:inset 0 0 15px #8df7df8a;} 100% {box-shadow:inset 0 0 0 3px #0b182188;}}
+}
+@media (forced-colors:active) {
+    .nav-album {background:Canvas;border:1px solid CanvasText;}
+    .nav-album::before,.nav-frame,.nav-scene {display:none;}
+    .nav-album h2,.nav-album-content,.fairy-hero .world-intro h1 {text-shadow:none;}
+}
