@@ -1,11 +1,11 @@
-/* Four ruby-cut plaques in an antique metal setting. One row even on narrow phones. */
+/* Five ruby-cut plaques in an antique metal setting. One row even on narrow phones. */
 .artist-home {
     --ruby-menu-height:70px;
     --ruby-anchor-clearance:calc(var(--ruby-menu-height) + 10px);
 }
 .artist-home .site-nav {
     display:grid;
-    grid-template-columns:repeat(4,minmax(0,177px));
+    grid-template-columns:repeat(5,minmax(0,177px));
     justify-content:center;
     padding:7px max(7px,1.7vw);
     gap:clamp(5px,1.15vw,15px);
@@ -64,8 +64,8 @@
 }
 @media (max-width:640px) {
     .artist-home { --ruby-menu-height:56px; }
-    .artist-home .site-nav { grid-template-columns:repeat(4,minmax(0,1fr)); padding:5px 5px 6px; gap:4px; }
-    .artist-home .site-nav a { font-size:clamp(.79rem,3.8vw,1.04rem); letter-spacing:0; padding:2px 3px; }
+    .artist-home .site-nav { grid-template-columns:repeat(5,minmax(0,1fr)); padding:5px 5px 6px; gap:4px; }
+    .artist-home .site-nav a { font-size:clamp(.73rem,3vw,1.04rem); letter-spacing:0; padding:2px 3px; }
     .artist-home .site-nav .nav-relief { display:none; }
     .artist-home .site-nav a::before { inset:2px; background-size:5px 5px; }
 }

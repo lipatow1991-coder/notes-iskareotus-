@@ -1,0 +1,161 @@
+/* Each doorway keeps its own light, metal and typography. */
+.portal--fairy {
+    --portal-ink:#071318; --portal-mid:#0f2730; --portal-glow:#6bffeb; --portal-light:#e4fffa;
+    --portal-line:#52908a; --portal-hot:#ef855e; --portal-tint:#103036; --portal-shadow:#093036;
+    --world-font:"Trebuchet MS",system-ui,sans-serif;
+}
+.portal--shabash {
+    --portal-ink:#110b16; --portal-mid:#26182c; --portal-glow:#dfa5ff; --portal-light:#ffeaff;
+    --portal-line:#89668e; --portal-hot:#ea94c4; --portal-tint:#2b1933; --portal-shadow:#321548;
+    --world-font:Georgia,"Times New Roman",serif;
+}
+.artist-home #projects > .portal-grid {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,3vw,40px);
+    width:min(100%,1000px); max-width:none; margin-inline:auto;
+}
+.portal-card {
+    display:grid; position:relative; isolation:isolate; place-items:center; overflow:hidden;
+    width:100%; min-width:0; aspect-ratio:3/4;
+    color:var(--portal-light); background:var(--portal-ink);
+    box-shadow:0 12px 30px #030306c9; text-align:center; text-decoration:none;
+    outline-offset:4px;
+}
+.portal-card:focus-visible { outline:3px solid var(--portal-glow); }
+.portal-art {
+    position:absolute; inset:0; width:100%; height:100%; object-fit:fill; z-index:-2;
+}
+.portal-card::before {
+    content:""; position:absolute; pointer-events:none; z-index:-1; inset:7% 7% 7%;
+    background:radial-gradient(ellipse at center,#05060ad9 0%,#05060a70 48%,transparent 73%);
+}
+.portal-card::after {
+    content:""; position:absolute; pointer-events:none; inset:0; opacity:0;
+    background:linear-gradient(112deg,transparent 33%,color-mix(in srgb,var(--portal-glow) 25%,transparent) 50%,transparent 66%);
+    transform:translateX(-73%);
+}
+.portal-card-inner {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    position:relative; width:82%; min-width:0; padding-block:8%;
+}
+.portal-logo {
+    display:block; object-fit:contain; width:65%; max-width:295px; height:auto; aspect-ratio:1;
+    -webkit-mask-image:radial-gradient(ellipse closest-side,#000 87%,transparent 100%);
+    mask-image:radial-gradient(ellipse closest-side,#000 87%,transparent 100%);
+    filter:drop-shadow(0 0 15px var(--portal-shadow));
+}
+.portal--shabash .portal-logo {
+    width:74%; max-width:320px;
+    filter:brightness(1.34) contrast(1.04) drop-shadow(0 0 15px var(--portal-shadow));
+}
+.portal-number,.world-kicker {
+    font:700 clamp(.62rem,1.35vw,.8rem)/1.3 system-ui,sans-serif; text-transform:uppercase;
+    letter-spacing:.19em; color:var(--portal-glow);
+}
+.portal-number { margin-bottom:.2em; text-shadow:0 1px 5px #000; }
+.portal-name {
+    font:800 clamp(1.12rem,2.7vw,2.32rem)/1.06 var(--world-font);
+    letter-spacing:.025em; color:var(--portal-light); text-wrap:balance; text-shadow:0 2px 6px #000,0 0 20px #000;
+}
+.portal-genre {
+    margin-top:.56em; color:var(--portal-light); font:600 clamp(.72rem,1.55vw,1.04rem)/1.24 system-ui,sans-serif;
+    text-shadow:0 2px 6px #000,0 0 6px #000;
+}
+.portal-enter {
+    display:inline-flex; align-items:center; justify-content:center; gap:.62em; min-height:44px;
+    padding:.56em 1.05em; margin-top:.85em; border:1px solid var(--portal-line);
+    color:var(--portal-light); text-decoration:none; text-align:center;
+    background:linear-gradient(155deg,var(--portal-mid),var(--portal-ink) 70%,var(--portal-tint));
+    box-shadow:inset 0 0 0 2px var(--portal-ink),0 0 16px var(--portal-shadow);
+    font:750 clamp(.73rem,1.45vw,.95rem)/1.2 system-ui,sans-serif;
+}
+.portal-enter span {color:var(--portal-glow);}
+.portal-card:is(:hover,:focus-visible) .portal-enter,.portal-enter:is(:hover,:focus-visible) {
+    border-color:var(--portal-glow); background:var(--portal-mid);
+}
+.portal--fairy .portal-enter {border-radius:1px 12px;}
+.portal--shabash .portal-enter {border-radius:9px 9px 2px 2px;}
+@media (max-width:660px) {
+    .artist-home #projects > .portal-grid {grid-template-columns:1fr; width:min(100%,410px);}
+}
+@media (prefers-reduced-motion:no-preference) {
+    .portal-card {transition:box-shadow .3s ease;}
+    .portal-card:is(:hover,:focus-visible) {box-shadow:0 10px 30px #030306d9,0 0 28px var(--portal-shadow);}
+    .portal-card:is(:hover,:focus-visible)::after {animation:portal-reflection .8s ease-out both;}
+    #projects:target .portal-card {animation:portal-arrival .42s ease-out both;}
+    #projects:target .portal-card:nth-child(2) {animation-delay:.09s;}
+    @keyframes portal-reflection { 0% { opacity:0;transform:translateX(-73%); } 30% { opacity:.9; } 100% { opacity:0;transform:translateX(73%); } }
+    @keyframes portal-arrival { from {opacity:.72;translate:0 9px;} to {opacity:1;translate:0 0;} }
+}
+/* Standalone pages. No inherited player or third-party embeds. */
+.world-page,.world-page * {box-sizing:border-box;}
+.world-page {
+    margin:0; min-height:100vh; color:var(--portal-light); background:var(--portal-ink);
+    font:1rem/1.6 system-ui,sans-serif; color-scheme:dark; overflow-wrap:break-word;
+}
+.world-page a:focus-visible {outline:2px solid var(--portal-glow);outline-offset:3px;}
+.world-page [id] {scroll-margin-top:5.7rem;}
+.world-skip {position:fixed;top:.5rem;left:.5rem;translate:0 -150%;z-index:5;padding:.7rem;background:var(--portal-ink);color:var(--portal-light);}
+.world-skip:focus {translate:0;}
+.world-header {
+    position:sticky;top:0;z-index:3; border-bottom:1px solid var(--portal-line);
+    background:linear-gradient(175deg,var(--portal-mid),var(--portal-ink));
+}
+.world-nav {
+    max-width:1160px;margin:auto;padding:.45rem clamp(.55rem,3vw,2rem);display:flex;gap:.45rem;align-items:stretch;justify-content:center;flex-wrap:wrap;
+}
+.world-nav a {
+    display:grid;place-items:center;min-height:44px;padding:.23rem .65rem;border:1px solid var(--portal-line);
+    color:var(--portal-light);text-align:center;text-decoration:none;font:700 clamp(.69rem,2.65vw,.88rem)/1.15 system-ui,sans-serif;
+    background:linear-gradient(152deg,var(--portal-mid),var(--portal-ink) 65%);box-shadow:inset 0 0 0 2px var(--portal-ink);
+}
+.world-nav a:first-child {margin-right:auto;}
+.world-nav a:is([aria-current],:hover,:focus-visible) {border-color:var(--portal-glow);}
+.world-hero {
+    display:grid; column-gap:clamp(1.5rem,6vw,6rem); grid-template-columns:minmax(0,1fr) minmax(0,.84fr); align-items:center;
+    min-height:min(80svh,770px); max-width:1160px; margin:auto; padding:clamp(1.35rem,6vw,5rem);
+    background:radial-gradient(ellipse at 68% 42%,var(--portal-tint),transparent 68%);
+}
+.world-intro {position:relative;}
+.world-intro h1 {
+    margin:.1em 0; color:var(--portal-light); font:900 clamp(2.4rem,7.2vw,6.6rem)/.97 var(--world-font);
+    text-wrap:balance; text-shadow:0 2px 2px var(--portal-ink),0 0 24px var(--portal-shadow);
+}
+.world-genre {margin:.8em 0 .4em;color:var(--portal-hot);font:800 clamp(.82rem,1.8vw,1.18rem)/1.3 system-ui,sans-serif;letter-spacing:.065em;text-transform:uppercase;}
+.world-lead {max-width:32ch;margin:.4em 0;font-size:clamp(1rem,2vw,1.22rem);}
+.world-portrait {margin:0 auto;max-width:440px;}
+.world-portrait .portal-logo {width:75%;max-width:355px;}
+.world-chapter {
+    max-width:1000px; margin:clamp(1rem,3vw,2.6rem) auto; padding:clamp(1.5rem,5vw,3.8rem);
+    border:1px solid var(--portal-line); box-shadow:inset 0 0 0 5px var(--portal-ink);
+    background:linear-gradient(146deg,var(--portal-tint),var(--portal-ink) 70%);
+}
+.world-chapter h2 {margin:.22rem 0;font:800 clamp(1.8rem,4vw,2.7rem)/1.15 var(--world-font);}
+.world-chapter p:not(.world-kicker) {max-width:65ch;}
+.world-footer {
+    display:flex; flex-wrap:wrap; justify-content:center;gap:.5em 1.45em;padding:1.55rem 1rem;margin-top:3rem;
+    border-top:1px solid var(--portal-line); font-size:.88rem;
+}
+.world-footer a {color:var(--portal-light);text-underline-offset:.24em;}
+@media(max-width:1060px) {.world-chapter {margin-inline:clamp(1rem,5vw,3.5rem);}}
+@media(max-width:660px) {
+    .world-nav {gap:.26rem;flex-wrap:nowrap;}
+    .world-nav a {padding-inline:.34rem; min-width:0; text-wrap:balance;}
+    .world-nav a:first-child {margin-right:0;}
+    .world-hero {grid-template-columns:1fr;gap:1.55rem;padding-top:1.8rem;text-align:center;}
+    .world-lead {margin-inline:auto;}
+    .world-portrait {max-width:380px;}
+}
+@media(forced-colors:active) {
+    .portal-card,.world-chapter {border:1px solid CanvasText;}
+    .portal-card:focus-visible,.world-page a:focus-visible {outline-color:Highlight;}
+    .portal-card :is(.portal-name,.portal-genre),.world-intro h1 {text-shadow:none;}
+    .portal-art,.portal-card::after {display:none;}
+    .portal-logo {mask:none;filter:none;}
+}
+.portal-arrow {
+    width:.49em; height:.49em; border-top:2px solid currentColor; border-right:2px solid currentColor;
+    transform:rotate(45deg); flex:none;
+}
+.portal-arrow-down {transform:rotate(135deg);}
+/* Reserve these image boxes so the sticky menu lands at the chapter even on a cold load. */
+.artist-home :is(.album-card,.about-image) > img {height:auto;}
