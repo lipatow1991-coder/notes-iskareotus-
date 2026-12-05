@@ -70,3 +70,7 @@
     .screen-metalwork { display:none; }
     .screen-frame { border-color:CanvasText; background:Canvas; box-shadow:none; }
 }
+
+/* Use an uninterrupted still in the featured mount, just like the other posters. */
+.artist-home .featured-clip-poster { aspect-ratio:8 / 5; }
+.artist-home .featured-clip-poster img { object-position:center 49%; }
