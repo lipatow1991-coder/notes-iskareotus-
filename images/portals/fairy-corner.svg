@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">
+<defs>
+<linearGradient id="steel" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#b6d2c8"/><stop offset=".18" stop-color="#344b4d"/><stop offset=".37" stop-color="#101e27"/><stop offset=".56" stop-color="#81918a"/><stop offset=".72" stop-color="#202b35"/><stop offset="1" stop-color="#171922"/></linearGradient>
+<linearGradient id="enamel" x2="0" y2="1"><stop stop-color="#e6a079"/><stop offset=".4" stop-color="#984443"/><stop offset=".78" stop-color="#361e29"/><stop offset="1" stop-color="#754f4c"/></linearGradient>
+<radialGradient id="rivet"><stop stop-color="#d5ddc1"/><stop offset=".38" stop-color="#6f8178"/><stop offset=".72" stop-color="#13202b"/><stop offset="1" stop-color="#070d18"/></radialGradient>
+</defs>
+<path d="M2 122V3h120l-16 13H62L20 58v48Z" fill="#060d14" stroke="#718982" stroke-width="2"/>
+<path d="M5 110V6h105L98 16H57L16 57v41Z" fill="url(#steel)" stroke="#98b9ad" stroke-width=".8"/>
+<path d="M9 81V10h72l-10 7H54L17 54v17Z" fill="#15232c" stroke="#4f6c67" stroke-width=".9"/>
+<path d="M8 70V8h62m-54 9v35m1-35h35" fill="none" stroke="#70d7bc" stroke-width="1.1"/>
+<path d="M8 88V29l21-21h56L61 24h-8L24 53v8Z" fill="none" stroke="#859a8c" stroke-width=".7"/>
+<path d="M22 18h7l4 4 8-8h8l-1 7-14 14-13 13-7 1v-8l8-8-4-4v-7z" fill="#0a1823" stroke="#b48b72" stroke-width="1.1"/>
+<path d="M23 23h5l5 5 9-9h2l-1 4-20 20-4 1v-2l9-9-5-5Z" fill="url(#enamel)" stroke="#ffc3a0" stroke-width=".7"/>
+<path d="M9 97V71l6-6m82-56H71l-6 6" fill="none" stroke="#a9d0bc" stroke-width="1"/>
+<circle cx="10" cy="10" r="4.3" fill="url(#rivet)" stroke="#d4b28e" stroke-width=".65"/>
+<circle cx="9" cy="84" r="3.1" fill="url(#rivet)" stroke="#9eb0a0" stroke-width=".6"/>
+<circle cx="84" cy="9" r="3.1" fill="url(#rivet)" stroke="#9eb0a0" stroke-width=".6"/>
+</svg>

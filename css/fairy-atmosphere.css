@@ -1,0 +1,162 @@
+/* Scenic chapters and embossed metal, scoped to Fairy Tale Land. */
+.fairy-site {
+    --frame-lume:#76d9cb;
+    --frame-metal:#6a8c84;
+    --frame-dark:#0a1a23;
+    --frame-rivet:#c6a37d;
+    --corner-size:clamp(60px,10vw,141px);
+}
+.fairy-site .world-header {
+    background:linear-gradient(180deg,#1b3338,#0b1c25 65%,#08151e);
+    box-shadow:inset 0 1px #85b8a52a,0 5px 14px #040b1080;
+}
+.fairy-site .world-nav a {position:relative;overflow:hidden;}
+.fairy-site .world-nav a::before {
+    content:""; position:absolute; inset:3px; border:1px solid #6bada444;
+    border-radius:1px 6px; pointer-events:none;
+}
+.fairy-site .world-nav a:is(:hover,:focus-visible)::before {border-color:#9ef2de91;}
+.fairy-site .fairy-hero {
+    display:block; max-width:1370px; width:calc(100% - 24px); margin:12px auto 0;
+    min-height:0; padding:0; background:#0b1821;
+    box-shadow:0 12px 37px #01070bc9;
+}
+.fairy-hero-grid {
+    position:relative; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.82fr); align-items:center;
+    min-height:min(80svh,770px); max-width:1190px; margin:auto;
+    padding:clamp(2rem,4.4vw,4.8rem) clamp(2.4rem,5vw,5rem);
+    gap:clamp(1.2rem,5vw,5.25rem);
+}
+.fairy-scene,.fairy-scene img {
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none;
+}
+.fairy-scene {z-index:-3; overflow:hidden;}
+.fairy-scene img {object-position:58% center;}
+.fairy-hero::after,.fairy-about::after {
+    content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
+}
+.fairy-hero::after {
+    background:
+        linear-gradient(90deg,#050e18e6,#071722b0 38%,#06131a48 69%,#05141b67),
+        linear-gradient(0deg,#07141cfa 0%,transparent 51%,#07152323);
+}
+.fairy-site .fairy-hero::before {
+    inset:22% 0 13%; opacity:.38;
+    background:
+        linear-gradient(90deg,transparent 11%,#79d7ca6a 49%,transparent 86%) 50% 20%/100% 1px,
+        linear-gradient(90deg,transparent 20%,#ef97674a 58%,transparent 81%) 50% 90%/100% 1px;
+    background-repeat:no-repeat;
+}
+.fairy-hero .world-kicker {text-shadow:0 1px 5px #031218;}
+.fairy-russian {text-shadow:0 2px 6px #031218; letter-spacing:.14em;}
+.fairy-hero .world-lead {
+    text-shadow:0 2px 4px #041019,0 0 15px #041019;
+    color:#e4fffa;
+}
+.fairy-hero .world-portrait {box-shadow:0 0 28px #06111adb,0 0 3px #7cb4a382,0 0 42px #07c5a62e;}
+.fairy-divider {margin:clamp(1.15rem,4vw,3rem) auto;}
+.fairy-site .nav-album {
+    width:min(calc(100% - 2.4rem),1200px); border:0;
+    --frame-lume:#e08769;--frame-metal:#85635b;--frame-dark:#18131c;--frame-rivet:#e6a787;
+    box-shadow:0 12px 34px #03090fda;
+}
+.fairy-site .nav-album::before {
+    background:
+        linear-gradient(90deg,#061119fa 1%,#071019e8 28%,#09131673 56%,transparent 79%),
+        linear-gradient(0deg,#070e179b,transparent 43%);
+}
+.fairy-site .nav-album-content {width:min(60%,605px);padding-right:clamp(1.1rem,3.8vw,3.7rem);}
+.fairy-site .fairy-about {
+    position:relative; display:block; isolation:isolate; overflow:hidden;
+    width:min(calc(100% - 2.4rem),1200px); margin:0 auto clamp(2.5rem,5vw,5rem); padding:0;
+    border:0; background:#131e25; box-shadow:0 12px 38px #04090ebf;
+    --frame-lume:#e1b186;--frame-metal:#867961;--frame-dark:#1b1721;--frame-rivet:#d8aa7b;
+}
+.fairy-about-grid {
+    position:relative; min-height:390px; display:grid;
+    grid-template-columns:minmax(0,1.6fr) minmax(0,.83fr); gap:clamp(1.5rem,4vw,4.2rem); align-items:center;
+    padding:clamp(2rem,5.6vw,5.1rem);
+}
+.fairy-scene-workshop img {object-position:62% 55%;}
+.fairy-about::after {
+    background:
+        linear-gradient(90deg,#07141dec,#0c161fe0 48%,#10181785 78%,#0817196b),
+        linear-gradient(0deg,#080e16d9,transparent 76%);
+}
+.fairy-story p {max-width:57ch;margin:.95em 0; color:#e4e9e9; text-shadow:0 1px 5px #060e15;}
+.fairy-story strong {color:#fff1dc;}
+.fairy-story .world-kicker {margin-top:0; color:#f1bc8d;}
+.fairy-about h2 {max-width:19ch;color:#fff4e6;text-shadow:0 2px 7px #060e15; margin:.18em 0 .45em;}
+.fairy-about .fairy-profile {
+    padding:clamp(1rem,3vw,1.9rem); border:1px solid #a68e70; min-width:0;
+    background:linear-gradient(145deg,#172e338c,#07141af0 63%),#08141b;
+    box-shadow:inset 0 0 0 3px #111c23,inset 0 0 0 4px #9fb0943d,0 7px 21px #030b1291;
+    border-radius:1px 14px;
+}
+.fairy-profile .world-kicker {margin-top:0;}
+.fairy-site .world-footer {
+    margin-top:0;background:#08151d;border-color:#516e66;
+    background-image:linear-gradient(90deg,transparent,#79d3c32c 50%,transparent);
+}
+/* Individually tinted cast rails, rivets and carved corner catches. */
+.fairy-frame {
+    position:absolute; inset:0; z-index:1; pointer-events:none;
+    border:1px solid var(--frame-metal); box-shadow:
+        inset 0 0 0 2px var(--frame-dark), inset 0 0 0 3px color-mix(in srgb,var(--frame-lume) 38%,transparent);
+}
+.fairy-frame::before,.fairy-frame::after {content:"";position:absolute;pointer-events:none;}
+.fairy-frame::before {
+    inset:4px 0;
+    background:
+        linear-gradient(90deg,var(--frame-metal),var(--frame-dark) 29%,var(--frame-metal) 42%,var(--frame-dark) 100%) 0 0 / 8px 100%,
+        linear-gradient(270deg,var(--frame-metal),var(--frame-dark) 29%,var(--frame-metal) 42%,var(--frame-dark) 100%) 100% 0 / 8px 100%;
+    background-repeat:no-repeat;
+}
+.fairy-frame::after {
+    inset:0 4px;
+    background:
+        linear-gradient(180deg,var(--frame-metal),var(--frame-dark) 28%,var(--frame-metal) 42%,var(--frame-dark) 100%) 0 0 / 100% 8px,
+        linear-gradient(0deg,var(--frame-metal),var(--frame-dark) 28%,var(--frame-metal) 42%,var(--frame-dark) 100%) 0 100% / 100% 8px;
+    background-repeat:no-repeat;
+}
+.fairy-frame i {
+    position:absolute;z-index:2;display:block;width:var(--corner-size);aspect-ratio:1;
+    background:url("../images/portals/fairy-corner.svg") center/contain no-repeat;
+    filter:drop-shadow(0 2px 4px #03070b);
+}
+.fairy-frame--nav i {filter:sepia(.47) hue-rotate(326deg) drop-shadow(0 2px 4px #03070b);}
+.fairy-frame--workshop i {filter:sepia(.55) drop-shadow(0 2px 4px #03070b);}
+.fairy-frame i:nth-child(1) {top:0;left:0;}
+.fairy-frame i:nth-child(2) {top:0;right:0;transform:scaleX(-1);}
+.fairy-frame i:nth-child(3) {bottom:0;left:0;transform:scaleY(-1);}
+.fairy-frame i:nth-child(4) {bottom:0;right:0;transform:scale(-1);}
+.fairy-frame b {
+    position:absolute;z-index:3;left:50%;width:11px;aspect-ratio:1;transform:translateX(-50%) rotate(45deg);
+    border:1px solid var(--frame-rivet);background:radial-gradient(circle at 30% 30%,var(--frame-lume),var(--frame-dark) 74%);
+    box-shadow:0 0 0 2px var(--frame-dark),0 0 11px color-mix(in srgb,var(--frame-lume) 60%,transparent);
+}
+.fairy-frame b:nth-last-child(2) {top:1px;}
+.fairy-frame b:last-child {bottom:1px;}
+@media (max-width:680px) {
+    .fairy-site .fairy-hero {width:calc(100% - 16px);margin-top:8px;}
+    .fairy-hero-grid {grid-template-columns:1fr;min-height:0;text-align:center;padding:1.75rem .97rem 1.65rem;gap:1.5rem;}
+    .fairy-hero .world-portrait {max-width:min(100%,360px);}
+    .fairy-scene img {object-position:center;}
+    .fairy-hero::after {background:linear-gradient(0deg,#07141c 1%,#06141c58 54%,#08141dc4 87%);}
+    .fairy-site :is(.nav-album,.fairy-about) {width:calc(100% - 16px);}
+    .fairy-site .nav-album::before {background:linear-gradient(0deg,#071019 5%,#071019ef 37%,#0710193f 75%,transparent);}
+    .fairy-site .nav-album-content {width:100%;padding:1.8rem 1.25rem 1.7rem;}
+    .fairy-about-grid {grid-template-columns:1fr;padding:1.65rem 1.35rem 1.85rem;gap:1.1rem;}
+    .fairy-about::after {background:linear-gradient(0deg,#071019fb 3%,#08151ee8 49%,#08151e9e 92%);}
+}
+@media (prefers-reduced-motion:no-preference) {
+    .fairy-hero .fairy-scene img {animation:fairy-city-enter .95s ease-out both;}
+    .fairy-site :is(.nav-album,.fairy-about):target .fairy-frame b {animation:fairy-stone .62s ease-out both;}
+    @keyframes fairy-city-enter {from{opacity:.55;scale:1.025;}to{opacity:1;scale:1;}}
+    @keyframes fairy-stone {40%{box-shadow:0 0 0 2px var(--frame-dark),0 0 16px var(--frame-lume);}}
+}
+@media (forced-colors:active) {
+    .fairy-frame,.fairy-scene,.fairy-hero::before,.fairy-hero::after,.fairy-about::after,.fairy-site .nav-album::before {display:none;}
+    .fairy-site :is(.fairy-hero,.nav-album,.fairy-about,.fairy-profile) {background:Canvas;border:1px solid CanvasText;}
+    .fairy-story p,.fairy-hero .world-lead,.fairy-about h2 {text-shadow:none;}
+}
