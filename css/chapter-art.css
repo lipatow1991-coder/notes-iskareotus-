@@ -50,3 +50,40 @@
 @media (forced-colors:active) {
     .chapter-backdrop { display:none; }
 }
+
+/* The approved horizontal scene opens each chapter; a portrait extension covers its full height. */
+.chapter-continuation {
+    display:block; position:absolute; inset:0; z-index:-1;
+    overflow:hidden; pointer-events:none; background:var(--chapter-ink);
+}
+.chapter-continuation img {
+    display:block; width:100%; height:100%; object-fit:cover;
+    object-position:center var(--depth-position,52%);
+}
+.chapter-continuation::after {
+    content:""; position:absolute; inset:0;
+    background:
+        linear-gradient(180deg,#10091033,#10091062 52%,#10091052),
+        radial-gradient(ellipse at 50% 50%,#10091061,transparent 90%);
+}
+#clips.illustrated-chapter { --depth-position:68%; }
+#music.illustrated-chapter { --depth-position:48%; }
+#projects.illustrated-chapter { --depth-position:67%; }
+.chapter-backdrop {
+    -webkit-mask-image:linear-gradient(180deg,#000 38%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 38%,transparent 100%);
+}
+.chapter-backdrop::after {
+    background:radial-gradient(ellipse 66% 64% at 50% 27%,#130b10ab,transparent 96%);
+}
+.artist-home #music.illustrated-chapter .platform-strip { box-shadow:0 6px 24px #100710b0; }
+@media (max-width:640px) {
+    .chapter-continuation::after {
+        background:
+            linear-gradient(180deg,#10091040,#10091075 48%,#10091040),
+            radial-gradient(ellipse at 50% 50%,#10091048,transparent 95%);
+    }
+}
+@media (forced-colors:active) {
+    .chapter-continuation { display:none; }
+}
