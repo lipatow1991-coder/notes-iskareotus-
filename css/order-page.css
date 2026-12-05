@@ -1,0 +1,27 @@
+.commission-page .site-nav a[aria-current="page"] { color:#ffdfb9; }
+.commission-page .site-nav a[aria-current="page"]::after { transform:scaleX(1); opacity:1; }
+.commission-page #orders { padding-top:clamp(27px,5vw,71px); }
+.commission-heading {
+    width:min(100%,1080px); text-align:center;
+    padding:clamp(23px,4.5vw,58px) clamp(13px,3vw,30px);
+    border:1px solid #b884635e;
+    background:radial-gradient(ellipse at 50% 12%,#3b1a25,#1a1118 63%,#100c12);
+    isolation:isolate;
+}
+.commission-heading::before,.commission-heading::after {
+    content:""; position:absolute; width:clamp(35px,8vw,95px); aspect-ratio:1; z-index:-1;
+    background:url("../images/gothic-corner.svg") center/contain no-repeat; pointer-events:none; opacity:.87;
+}
+.commission-heading::before { top:6px; left:6px; }
+.commission-heading::after { bottom:6px; right:6px; transform:rotate(180deg); }
+.commission-logo {
+    display:block; margin:0 auto 13px; width:clamp(50px,9vw,68px); height:auto; aspect-ratio:1;
+    border-radius:50%; object-fit:cover; border:1px solid #ab7259; box-shadow:0 0 17px #da60495a;
+}
+.commission-page .commission-heading .section-title { margin:9px 0 13px; letter-spacing:.03em; text-transform:none; }
+.commission-page .commission-heading .section-title::after { animation:none; }
+.commission-lead { max-width:55ch; margin:0 auto; color:#e7d2c3; line-height:1.55; }
+.commission-heading .hero-actions { margin-top:17px; }
+.commission-heading .primary-cta { border-color:#c28274; border-radius:3px; }
+.commission-heading .secondary-cta { border-color:#a27a61; border-radius:3px; }
+.commission-page #services { scroll-margin-top:63px; }
