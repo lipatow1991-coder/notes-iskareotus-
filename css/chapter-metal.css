@@ -1,0 +1,69 @@
+/* Forged frame systems. Only decorations: no interaction and no layout changes. */
+#clips.illustrated-chapter {
+    --metal-corner:url('../images/frames/gargoyle.webp');
+    --metal-light:#c2a080; --metal-face:#664b37; --metal-black:#211612; --metal-stud:#dbc3a0;
+    --metal-etch:repeating-linear-gradient(123deg,transparent 0 7px,#e6b68d3d 8px,#191013b5 9px,transparent 10px 18px);
+    --stone:#b87845;
+}
+#music.illustrated-chapter {
+    --metal-corner:url('../images/frames/dragon.webp');
+    --metal-light:#b3aaa4; --metal-face:#57434c; --metal-black:#20171e; --metal-stud:#ffe4d5;
+    --metal-etch:repeating-linear-gradient(45deg,transparent 0 7px,#d1b3b56b 8px,#6c232f86 10px,transparent 11px 16px);
+    --stone:#b4515f;
+}
+#projects.illustrated-chapter {
+    --metal-corner:url('../images/frames/beast.webp');
+    --metal-light:#86aa9c; --metal-face:#3e5a56; --metal-black:#132521; --metal-stud:#b8d5ba;
+    --metal-etch:repeating-linear-gradient(112deg,transparent 0 5px,#9ec6b84f 6px,#151b17bb 7px,transparent 9px 16px);
+    --stone:#529184;
+}
+.chapter-metal {
+    --metal-gap:clamp(4px,1vw,17px);
+    --metal-depth:clamp(7px,1.3vw,19px);
+    --metal-cap:clamp(47px,9vw,141px);
+    position:absolute; inset:var(--metal-gap); z-index:0; pointer-events:none; user-select:none;
+}
+.chapter-metal * { pointer-events:none; }
+.metal-rail {
+    position:absolute; display:block; border:1px solid var(--metal-black);
+    background:
+        var(--metal-etch),
+        linear-gradient(var(--metal-flow,180deg),var(--metal-black) 0%,var(--metal-light) 14%,var(--metal-face) 23%,var(--metal-face) 67%,var(--metal-black) 94%);
+    box-shadow:inset 0 0 0 1px var(--metal-light),0 0 5px #090607cf;
+}
+.metal-rail-north,.metal-rail-south {
+    height:var(--metal-depth); left:calc(var(--metal-cap) * .28); right:calc(var(--metal-cap) * .28);
+}
+.metal-rail-north { top:calc(var(--metal-cap) * .075); }
+.metal-rail-south { bottom:calc(var(--metal-cap) * .075); --metal-flow:0deg; }
+.metal-rail-east,.metal-rail-west {
+    width:var(--metal-depth); top:calc(var(--metal-cap) * .38); bottom:calc(var(--metal-cap) * .38);
+}
+.metal-rail-west { left:0; --metal-flow:90deg; }
+.metal-rail-east { right:0; --metal-flow:270deg; }
+.metal-corner {
+    position:absolute; width:var(--metal-cap); aspect-ratio: .83;
+    background:var(--metal-corner) 0 0 / 100% auto no-repeat; z-index:1;
+    filter:drop-shadow(0 3px 4px #080507de);
+}
+.metal-tl { top:0; left:0; }
+.metal-tr { top:0; right:0; transform:scaleX(-1); }
+.metal-bl { bottom:0; left:0; transform:scaleY(-1); }
+.metal-br { bottom:0; right:0; transform:scale(-1); }
+.metal-keystone {
+    position:absolute; left:50%; width:clamp(10px,1.4vw,25px); aspect-ratio:1;
+    border:1px solid var(--metal-stud);
+    background:radial-gradient(circle at 37% 30%,var(--metal-stud),var(--stone) 37%,var(--metal-black) 91%);
+    box-shadow:0 0 0 2px var(--metal-black),0 0 11px #050304a3;
+    transform:translateX(-50%) rotate(45deg);
+}
+.metal-keystone-top { top:calc(var(--metal-cap) * .075); }
+.metal-keystone-bottom { bottom:calc(var(--metal-cap) * .075); }
+.artist-home .illustrated-chapter > :is(.clip-heading,.clip-grid,.chapter-heading,.worlds,.platform-strip,.album-grid,.section-title,.section-lead,.projects-grid) {
+    position:relative; z-index:1;
+}
+@media (max-width:640px) {
+    .chapter-metal { --metal-cap:clamp(43px,13vw,73px); }
+    .artist-home #projects.illustrated-chapter > .section-title { margin-inline:13px; }
+}
+@media (forced-colors:active) { .chapter-metal { display:none; } }
