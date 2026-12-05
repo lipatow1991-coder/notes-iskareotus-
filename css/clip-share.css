@@ -1,0 +1,24 @@
+/* A shared URL lands on the featured card, not on the raw video. */
+.clip-card[id^="clip-"] { scroll-margin-block-start: 63px; }
+.clip-card[id^="clip-"]:target {
+    box-shadow: inset 0 0 0 1px #e6a976, 0 0 20px #f07a4952, 0 12px 36px #08040891;
+}
+.clip-share { margin-top: 6px; min-width: 0; }
+.clip-share[hidden], .clip-share-fallback[hidden] { display: none; }
+.clip-share-button {
+    display: inline-flex; min-height: 44px; align-items: center; gap: .55em;
+    padding: 6px 11px; margin: 0; color: #f4cba7;
+    background: #25151e; border: 1px solid #9a6d58; border-radius: 3px;
+    font: 700 .88rem/1.2 Arial,sans-serif; text-align: left; cursor: pointer;
+}
+.clip-share-button svg { flex: none; }
+.clip-share-button:is(:hover, :focus-visible) { color: #ffe3c3; border-color: #e6b07f; }
+.clip-share-status { color: #f5d6b7; font: .84rem/1.4 Arial,sans-serif; }
+.clip-share-status:not(:empty) { margin-top: 7px; }
+.clip-share-fallback { display: block; min-width: 0; margin-top: 9px; color: #f5d6b7; font: .84rem/1.4 Arial,sans-serif; }
+.clip-share-fallback input {
+    display: block; width: 100%; min-width: 0; margin-top: 4px; padding: 8px;
+    border: 1px solid #ad8068; background: #150e14; color: #ffe7d0;
+    font: inherit;
+}
+.clip-share-fallback input:focus-visible { outline: 2px solid #f4c888; outline-offset: 2px; }

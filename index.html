@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/gothic-buttons.css?v=20261204">
     <link rel="stylesheet" href="css/cinema-gate.css?v=20261204">
     <link rel="stylesheet" href="css/worlds.css?v=20261205">
+    <link rel="stylesheet" href="css/clip-share.css?v=20261205">
 </head>
 <body class="artist-home">
 
@@ -79,7 +80,7 @@
             <p>От башен под красной луной до крепости над огненной пропастью.</p>
         </header>
         <div class="clip-grid">
-            <article class="clip-card clip-card-main">
+            <article class="clip-card clip-card-main" id="clip-spires" aria-labelledby="clip-title-spires">
                 <a class="clip-poster cinema-gate" data-clip-title="Шпили с горгульями" href="videos/spires.mp4" aria-label="Смотреть клип «Шпили с горгульями»">
                     <span class="gate-window" aria-hidden="true">
                         <img src="images/clips/spires.webp" alt="" width="640" height="1138" loading="lazy" decoding="async">
@@ -123,12 +124,23 @@
                 </a>
                 <div class="clip-info">
                     <p class="collection-label">Избранный клип</p>
-                    <h3>Шпили с горгульями</h3>
+                    <h3 id="clip-title-spires">Шпили с горгульями</h3>
                     <p>Человек с фонарём входит в замок. Каменные лица провожают его взглядом.</p>
                     <a class="clip-album" href="https://band.link/QFJIl" target="_blank" rel="noopener noreferrer">Альбом «Мир красной луны»</a>
+
+                    <div class="clip-share" hidden>
+                        <button class="clip-share-button" type="button" aria-describedby="clip-title-spires">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13.5a4 4 0 0 0 5.7.2l3.4-3.4a4 4 0 0 0-5.7-5.7L11.5 6.5m2.5 4a4 4 0 0 0-5.7-.2l-3.4 3.4a4 4 0 0 0 5.7 5.7l1.9-1.9"/></svg>
+                            <span>Скопировать ссылку</span>
+                        </button>
+                        <label class="clip-share-fallback" hidden>Ссылка на этот клип
+                            <input type="url" readonly spellcheck="false">
+                        </label>
+                        <div class="clip-share-status" role="status"></div>
+                    </div>
                 </div>
             </article>
-            <article class="clip-card">
+            <article class="clip-card" id="clip-ashes" aria-labelledby="clip-title-ashes">
                 <a class="clip-poster" data-clip-title="Пепел империи" href="videos/ashes.mp4" aria-label="Смотреть клип «Пепел империи»">
                     <img src="images/clips/ashes.webp" alt="" loading="lazy" decoding="async">
                     <span aria-hidden="true"><i class="clip-corner tl"></i><i class="clip-corner tr"></i><i class="clip-corner br"></i><i class="clip-corner bl"></i></span>
@@ -136,12 +148,23 @@
                     <span class="clip-time" aria-hidden="true">2:17</span>
                 </a>
                 <div class="clip-info">
-                    <h3>Пепел империи</h3>
+                    <h3 id="clip-title-ashes">Пепел империи</h3>
                     <p>Города опустели, но в чёрной воде всё ещё дрожит отражение короны.</p>
                     <a class="clip-album" href="https://band.link/BB21t" target="_blank" rel="noopener noreferrer">Альбом «Земли пропитанные болью»</a>
+
+                    <div class="clip-share" hidden>
+                        <button class="clip-share-button" type="button" aria-describedby="clip-title-ashes">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13.5a4 4 0 0 0 5.7.2l3.4-3.4a4 4 0 0 0-5.7-5.7L11.5 6.5m2.5 4a4 4 0 0 0-5.7-.2l-3.4 3.4a4 4 0 0 0 5.7 5.7l1.9-1.9"/></svg>
+                            <span>Скопировать ссылку</span>
+                        </button>
+                        <label class="clip-share-fallback" hidden>Ссылка на этот клип
+                            <input type="url" readonly spellcheck="false">
+                        </label>
+                        <div class="clip-share-status" role="status"></div>
+                    </div>
                 </div>
             </article>
-            <article class="clip-card">
+            <article class="clip-card" id="clip-legion" aria-labelledby="clip-title-legion">
                 <a class="clip-poster" data-clip-title="Я есть легион" href="videos/legion.mp4" aria-label="Смотреть клип «Я есть легион»">
                     <img src="images/clips/legion.webp" alt="" loading="lazy" decoding="async">
                     <span aria-hidden="true"><i class="clip-corner tl"></i><i class="clip-corner tr"></i><i class="clip-corner br"></i><i class="clip-corner bl"></i></span>
@@ -149,9 +172,20 @@
                     <span class="clip-time" aria-hidden="true">1:59</span>
                 </a>
                 <div class="clip-info">
-                    <h3>Я есть легион</h3>
+                    <h3 id="clip-title-legion">Я есть легион</h3>
                     <p>Войско ждёт приказа у моста. Крепость на другом берегу уже горит.</p>
                     <a class="clip-album" href="https://band.link/cI1AL" target="_blank" rel="noopener noreferrer">Альбом «Последний завет ада»</a>
+
+                    <div class="clip-share" hidden>
+                        <button class="clip-share-button" type="button" aria-describedby="clip-title-legion">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13.5a4 4 0 0 0 5.7.2l3.4-3.4a4 4 0 0 0-5.7-5.7L11.5 6.5m2.5 4a4 4 0 0 0-5.7-.2l-3.4 3.4a4 4 0 0 0 5.7 5.7l1.9-1.9"/></svg>
+                            <span>Скопировать ссылку</span>
+                        </button>
+                        <label class="clip-share-fallback" hidden>Ссылка на этот клип
+                            <input type="url" readonly spellcheck="false">
+                        </label>
+                        <div class="clip-share-status" role="status"></div>
+                    </div>
                 </div>
             </article>
         </div>
@@ -465,6 +499,7 @@
     <script src="js/lights.js?v=20261204-nocturne" defer></script>
     <script src="js/worlds.js?v=20261205" defer></script>
     <script src="js/chapters.js?v=20261204" defer></script>
+    <script src="js/clip-share.js?v=20261205" defer></script>
     <script src="js/clips.js?v=20261204-cinema"></script>
     <script src="js/script.js?v=20261204-autoplay"></script>
 </body>
