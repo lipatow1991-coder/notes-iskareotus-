@@ -1,0 +1,80 @@
+/* Four ruby-cut plaques in an antique metal setting. One row even on narrow phones. */
+.artist-home {
+    --ruby-menu-height:70px;
+    --ruby-anchor-clearance:calc(var(--ruby-menu-height) + 10px);
+}
+.artist-home .site-nav {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,177px));
+    justify-content:center;
+    padding:7px max(7px,1.7vw);
+    gap:clamp(5px,1.15vw,15px);
+    height:var(--ruby-menu-height);
+    background:linear-gradient(180deg,#291822,#100b12 72%,#0b070c);
+    border-bottom:1px solid #795044;
+}
+.artist-home .site-nav a {
+    display:flex; align-items:center; justify-content:center;
+    min-width:0; min-height:0; height:100%; gap:.55em;
+    padding:5px clamp(4px,1vw,15px); margin:0;
+    border:1px solid #ac7957; border-radius:4px;
+    background:
+        conic-gradient(from 25deg at 50% 49%, #ffa68f2a,transparent 11%,#f2577050 19%,transparent 31%,#27040daf 41%,transparent 53%,#eb42643d 70%,#2d0814bb 85%,#ffa68f2a),
+        linear-gradient(155deg,#af3d50 0%,#681326 31%,#300d19 73%,#711b31);
+    color:#ffdfbd;
+    box-shadow:inset 0 0 0 2px #32141a,inset 0 0 0 3px #ab536267,0 3px 4px #030205e8;
+    font:700 clamp(1.02rem,1.48vw,1.24rem)/1.07 Georgia,'Times New Roman',serif;
+    letter-spacing:.018em; text-align:center; text-wrap:balance; white-space:normal;
+    text-shadow:0 1px 2px #1e0711,0 2px 3px #1e0711;
+}
+.artist-home .site-nav a span { position:relative; }
+.artist-home .site-nav a::before {
+    content:""; position:absolute; inset:3px; border:1px solid #e8a1784c; border-radius:2px;
+    background:
+        linear-gradient(45deg,transparent 47%,#f6c580 49% 56%,transparent 57%) left top/8px 8px,
+        linear-gradient(135deg,transparent 47%,#f6c580 49% 56%,transparent 57%) right top/8px 8px,
+        linear-gradient(135deg,transparent 47%,#f6c580 49% 56%,transparent 57%) left bottom/8px 8px,
+        linear-gradient(45deg,transparent 47%,#f6c580 49% 56%,transparent 57%) right bottom/8px 8px;
+    background-repeat:no-repeat; pointer-events:none;
+}
+.artist-home .site-nav a::after {
+    height:2px; bottom:3px;
+    background:linear-gradient(90deg,transparent,#ffd6a2 50%,transparent);
+    box-shadow:0 0 8px #f0635e; pointer-events:none;
+}
+.artist-home .site-nav a:is([aria-current="page"],[aria-current="location"],:hover,:focus-visible) {
+    color:#fff1da; border-color:#ffd3a0;
+    box-shadow:inset 0 0 0 2px #49202a,inset 0 0 13px #fa705769,0 0 11px #e159574d;
+}
+.artist-home .site-nav a:is([aria-current="page"],[aria-current="location"]) {
+    background:
+        conic-gradient(from 25deg at 50% 49%,#ffb3a23d,transparent 13%,#fe7a8a62 20%,transparent 32%,#33091386 41%,transparent 53%,#ed657c65 70%,#350814a1 85%,#ffb3a23d),
+        linear-gradient(155deg,#b64d5d 0%,#85263d 32%,#4a162a 72%,#8d2940);
+}
+.artist-home .site-nav a:active { box-shadow:inset 0 0 0 2px #47232b,inset 0 3px 9px #240812b5; }
+.artist-home .site-nav .nav-relief {
+    position:relative; width:clamp(14px,1.65vw,22px); height:auto; flex:none;
+    color:#f6cb93; filter:drop-shadow(0 1px 1px #290811);
+}
+.artist-home main :is(section[id],.clip-card[id],#album-catalog,#services) {
+    scroll-margin-top:var(--ruby-anchor-clearance);
+}
+@media (min-width:601px) {
+    .artist-home #home.hero-section { min-height:min(748px,calc(100svh - var(--ruby-menu-height))); }
+}
+@media (max-width:640px) {
+    .artist-home { --ruby-menu-height:56px; }
+    .artist-home .site-nav { grid-template-columns:repeat(4,minmax(0,1fr)); padding:5px 5px 6px; gap:4px; }
+    .artist-home .site-nav a { font-size:clamp(.79rem,3.8vw,1.04rem); letter-spacing:0; padding:2px 3px; }
+    .artist-home .site-nav .nav-relief { display:none; }
+    .artist-home .site-nav a::before { inset:2px; background-size:5px 5px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+    .artist-home .site-nav a { transition:border-color .18s ease,box-shadow .18s ease; }
+}
+@media (forced-colors:active) {
+    .artist-home .site-nav a, .artist-home .site-nav a:is([aria-current],:hover,:focus-visible) {
+        background:Canvas; color:CanvasText; border:1px solid CanvasText; text-shadow:none;
+    }
+    .artist-home .site-nav a[aria-current] { outline:2px solid Highlight; outline-offset:-3px; }
+}
