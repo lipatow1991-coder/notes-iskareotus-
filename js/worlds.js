@@ -12,6 +12,7 @@
             buttons.forEach((seal, i) => {
                 const active = i === index;
                 seal.setAttribute("aria-pressed", String(active));
+                seal.classList.toggle("world-seal-struck", active);
                 panels[i].classList.toggle("world-reveal", active);
                 panels[i].hidden = !active;
             });
