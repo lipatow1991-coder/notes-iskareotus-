@@ -1,0 +1,113 @@
+/* Riveted portal rims with luminous enamel, not the old flat chip plates. */
+.fairy-site .neon-ring {
+    --ring-dark:#211233;--ring-mid:#643685;--ring-hot:#db96ff;--ring-soft:#ebcfff;--ring-phase:0s;
+    position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
+    min-height:57px;padding:.55rem 1.32rem;
+    background:none;box-shadow:none;border:0;border-radius:44%;
+    clip-path:none;color:#f8fcff;text-align:center;text-decoration:none;line-height:1.12;
+}
+.fairy-site .neon-ring--lime {--ring-dark:#122c12;--ring-mid:#479131;--ring-hot:#bcff55;--ring-soft:#e7ffa3;--ring-phase:-1.3s;}
+.fairy-site .neon-ring--cyan {--ring-dark:#081f31;--ring-mid:#277a86;--ring-hot:#5cfcf8;--ring-soft:#c2fff8;--ring-phase:-2.5s;}
+.fairy-site .neon-ring--pink {--ring-dark:#361028;--ring-mid:#8e306e;--ring-hot:#ff77d6;--ring-soft:#ffcaec;--ring-phase:-3.4s;}
+.fairy-site .neon-ring--mauve {--ring-dark:#221035;--ring-mid:#634498;--ring-hot:#b3a2ff;--ring-soft:#ddceff;--ring-phase:-4.7s;}
+.fairy-site.fairy-circuit .world-nav {
+    padding:.26rem .47rem .44rem;gap:.35rem;
+}
+.fairy-site.fairy-circuit .world-nav a.neon-ring {
+    clip-path:none;border-radius:44%;border:0;background:none;box-shadow:none;min-height:59px;
+    min-width:clamp(91px,11vw,151px);padding-inline:1.12rem;color:#f7ffff;
+}
+.fairy-site.fairy-circuit .world-nav a.world-brand.neon-ring {min-width:clamp(127px,15vw,184px);}
+.fairy-site.fairy-circuit .world-nav a.neon-ring::before {display:none;content:none;}
+.fairy-site .neon-ring::after,.fairy-site.fairy-circuit .world-nav a.neon-ring::after {
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:url("../images/portals/forge/tech-ring.svg") center/100% 100% no-repeat;
+    opacity:1;filter:drop-shadow(0 1px 2px #02080c);
+    animation:none;
+}
+.fairy-site .neon-ring-label,.fairy-site .neon-ring .portal-arrow {
+    position:relative;z-index:2;color:#f4fcff;
+    text-shadow:0 1px 2px #040710,0 0 3px #040710,0 0 6px #040710;
+}
+.neon-ring-pool {
+    position:absolute;inset:11px 9.1% 12px;z-index:0;pointer-events:none;overflow:hidden;
+    border-radius:45% / 49%;border:1px solid var(--ring-hot);
+    background:radial-gradient(ellipse at 50% 52%,var(--ring-dark) 18%,var(--ring-mid) 60%,var(--ring-hot) 100%);
+    box-shadow:inset 0 0 9px var(--ring-hot),0 0 9px color-mix(in srgb,var(--ring-hot) 40%,transparent);
+}
+.neon-ring-pool::before,.neon-ring-pool::after {
+    content:"";position:absolute;inset:0;pointer-events:none;
+}
+.neon-ring-pool::before {
+    inset:-10% -27%;
+    background:
+      radial-gradient(ellipse at 23% 84%,var(--ring-soft),transparent 26%),
+      radial-gradient(ellipse at 79% 15%,var(--ring-hot),transparent 28%);
+    opacity:.9;
+    transform:translateX(-14%);
+}
+.neon-ring-pool::after {
+    background:radial-gradient(ellipse at 49% 49%,#050818d8 18%,#08111bb5 46%,transparent 76%);
+}
+.fairy-site :is(.fairy-hero,.nav-album) .neon-ring:is(.portal-enter,.lore-jump),
+.fairy-site .world-footer .neon-ring {
+    padding:.57rem 1.42rem;min-height:56px;
+    background:transparent;box-shadow:none;border:0;border-radius:44%;
+}
+.fairy-site .neon-ring:is(:hover,:focus-visible,[aria-current]) .neon-ring-pool {
+    box-shadow:inset 0 0 10px var(--ring-soft),0 0 14px color-mix(in srgb,var(--ring-hot) 61%,transparent);
+}
+.fairy-site .neon-ring:focus-visible {
+    outline:2px solid #effff5;outline-offset:1px;
+}
+.fairy-site.fairy-circuit .fairy-now-playing:has(audio:not([hidden])),
+.fairy-site .fairy-spectrum.has-selection {top:72px;}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    .world-nav .neon-ring-pool::before,
+    .neon-ring:is(:hover,:focus-visible) .neon-ring-pool::before {animation:neon-enamel 5.4s var(--ring-phase) ease-in-out infinite alternate;}
+    @keyframes neon-enamel {from{transform:translateX(-14%);}to{transform:translateX(14%);}}
+}
+@media(max-width:690px) {
+    .fairy-site.fairy-circuit .world-nav {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:.25rem .22rem .35rem;gap:.11rem;}
+    .fairy-site.fairy-circuit .world-nav a.neon-ring {min-width:0;min-height:55px;padding:.33rem .17rem;line-height:1.04;font-size:clamp(.59rem,2.48vw,.86rem);white-space:normal;}
+    .fairy-site.fairy-circuit .world-nav a.world-brand.neon-ring {margin-right:0;min-width:0;}
+    .fairy-site .world-nav .neon-ring-label {max-width:84%;overflow-wrap:normal;}
+    .world-nav .neon-ring-pool {inset:9px 9% 10px;}
+    .fairy-site.fairy-circuit .fairy-now-playing:has(audio:not([hidden])),.fairy-site .fairy-spectrum.has-selection {top:65px;}
+}
+@media(forced-colors:active) {
+    .fairy-site .neon-ring::after,.fairy-site.fairy-circuit .world-nav a.neon-ring::after,.neon-ring-pool {display:none;}
+    .fairy-site .neon-ring,.fairy-site.fairy-circuit .world-nav a.neon-ring {
+        background:Canvas;border:1px solid LinkText;border-radius:4px;
+    }
+    .fairy-site .neon-ring-label {color:LinkText;text-shadow:none;}
+    .fairy-site .neon-ring:is(:focus-visible,[aria-current]) {outline:2px solid Highlight;outline-offset:-3px;}
+}
+/* Octagonal Cyrillic and Latin display shapes, with a deliberate synth slant
+   and restrained emissive highlights inspired by the supplied lettering. */
+@font-face {
+    font-family:Tektur;src:url("../fonts/fairy/tektur-cyrillic.woff2") format("woff2");
+    font-style:normal;font-weight:600 900;font-display:swap;
+    unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+    font-family:Tektur;src:url("../fonts/fairy/tektur-latin.woff2") format("woff2");
+    font-style:normal;font-weight:600 900;font-display:swap;
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+.fairy-site :is(.world-hero h1,.fairy-lore h2,.fairy-duo h3,.nav-album h2,.fairy-track-heading h2) {
+    font-family:Tektur,"Russo One",system-ui,sans-serif;font-weight:800;
+    font-style:oblique 12deg;font-synthesis:style;letter-spacing:-.024em;
+    text-shadow:0 2px 2px #051018,0 0 12px #58bfc480;
+}
+.fairy-site .world-hero h1 {
+    color:#dcffff;text-shadow:0 2px 0 #0a3442,0 3px 2px #031019,0 0 14px #45e7f6bd;
+}
+.fairy-site .nav-album h2 {color:#e3ff9b;text-shadow:0 3px 2px #10191a,0 0 15px #9eed639c;}
+.fairy-site .fairy-track-heading h2 {color:#ffe3aa;text-shadow:0 3px 2px #20100f,0 0 14px #ff9b608b;}
+.fairy-site .neon-ring .neon-ring-label {
+    font-family:Tektur,system-ui,sans-serif;font-weight:750;font-style:oblique 9deg;font-synthesis:style;
+}
+@media(forced-colors:active) {
+    .fairy-site :is(.world-hero h1,.fairy-lore h2,.fairy-duo h3,.nav-album h2,.fairy-track-heading h2) {color:CanvasText;text-shadow:none;}
+}

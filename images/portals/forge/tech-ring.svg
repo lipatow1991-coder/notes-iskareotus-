@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="103" viewBox="0 0 320 103">
+<defs>
+ <linearGradient id="shell" x2=".16" y2="1"><stop stop-color="#c3e2e9"/><stop offset=".19" stop-color="#68838f"/><stop offset=".36" stop-color="#284053"/><stop offset=".64" stop-color="#101b28"/><stop offset=".85" stop-color="#527180"/><stop offset="1" stop-color="#13212c"/></linearGradient>
+ <linearGradient id="bolt" x2=".8" y2="1"><stop stop-color="#cbe8ea"/><stop offset=".33" stop-color="#67858f"/><stop offset=".57" stop-color="#203541"/><stop offset="1" stop-color="#111820"/></linearGradient>
+ <radialGradient id="lens"><stop stop-color="#ffd2fc"/><stop offset=".30" stop-color="#ef72d0"/><stop offset=".58" stop-color="#804a99"/><stop offset=".77" stop-color="#272743"/><stop offset="1" stop-color="#121b26"/></radialGradient>
+ <path id="track" d="M17 52C20 28 57 15 91 12h138c37 2 72 17 74 40-3 21-39 38-74 39H91C54 90 19 74 17 52Z"/>
+ <g id="screw">
+  <circle r="2.45" fill="url(#bolt)" stroke="#233541" stroke-width=".65"/><path d="M-1.1-.65 1.1.65" stroke="#0c1820" stroke-width=".66"/>
+ </g>
+ <g id="ring">
+  <path d="M-13-5h3v-5h5v-3h10v3h5v5h3V5h-3v5H5v3H-5v-3h-5V5h-3Z" fill="url(#bolt)" stroke="#354a57" stroke-width=".85"/>
+  <circle r="8.6" fill="#14232f" stroke="#7f9aa7" stroke-width="1.4"/>
+  <circle r="5.65" fill="url(#lens)" stroke="#862d78" stroke-width=".8"/>
+  <path d="M-3 0h6m-3-3v6" stroke="#ffd4f5" stroke-width=".55" opacity=".71"/>
+ </g>
+</defs>
+<path d="M13 50q-7 5-7 12l11 8m7-36L13 29l-5 7 6 10m289-21 9 4 2 10m-12 25 9-3 4-12m-26 29 8 6 13-4M43 18l5-10 15-2 4 5m182 78 17 8 12-3" stroke="#283c4b" stroke-width="2.5" fill="none"/>
+<path d="M11 49 5 49 5 56h8m291-10h9v8h-9M117 12V6h29v6m30 79v6h26v-6" fill="#354d5b" stroke="#7b97a1" stroke-width=".8"/>
+<use href="#track" stroke="#07131d" stroke-width="15" fill="none"/>
+<use href="#track" stroke="url(#shell)" stroke-width="10" fill="none"/>
+<use href="#track" stroke="#9cb9c4" stroke-width="1" fill="none" stroke-dasharray="2 13"/>
+<path d="M29 51C32 35 63 21 93 20h135c34 1 62 18 63 31-1 15-31 30-63 32H93C62 82 32 67 29 51Z" stroke="#7b99a6" stroke-width="1.35" fill="none"/>
+<path d="M88 12h44m61 79h41M62 84l21 5m152-74 22 5M19 52l2-7" stroke="#13242e" stroke-width="4" fill="none"/>
+<path d="M76 16h18m103 76h21M223 15h15M39 70l9 5" stroke="#4be0e4" stroke-width="1.45" stroke-linecap="round"/>
+<path d="M104 88h15m92-75h13M58 19l12-3m201 61 10-5" stroke="#f178db" stroke-width="1.4" stroke-linecap="round"/>
+<g>
+ <use href="#screw" x="55" y="21"/><use href="#screw" x="83" y="14"/><use href="#screw" x="103" y="12"/><use href="#screw" x="156" y="12"/><use href="#screw" x="199" y="12"/><use href="#screw" x="225" y="13"/><use href="#screw" x="252" y="18"/><use href="#screw" x="282" y="31"/>
+ <use href="#screw" x="21" y="45"/><use href="#screw" x="32" y="67"/><use href="#screw" x="73" y="87"/><use href="#screw" x="106" y="91"/><use href="#screw" x="144" y="92"/><use href="#screw" x="177" y="91"/><use href="#screw" x="222" y="90"/><use href="#screw" x="260" y="84"/><use href="#screw" x="294" y="62"/>
+ <use href="#ring" transform="translate(38 32) scale(.65)"/><use href="#ring" transform="translate(282 29) scale(.79)"/><use href="#ring" transform="translate(45 76) scale(.65)"/><use href="#ring" transform="translate(271 80) scale(1.03)"/><use href="#ring" transform="translate(165 91) scale(.52)"/>
+</g>
+</svg>

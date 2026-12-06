@@ -1,0 +1,41 @@
+/* Original geometric weaving reimagined in luminous traces.
+   Intersection and motion preferences are handled by fairy-circuit.js. */
+.fairy-circuit .circuit-junction.fairy-neon-weave {
+    --loom-light:#6af5ff;--loom-cross:#ea6ec2;--loom-seed:#ffe29d;--loom-glow:#56d3e3;
+    width:min(85vw,1000px);height:clamp(76px,15vw,173px);
+    display:grid;place-items:center;position:relative;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--loom-glow) 14%,transparent),transparent 69%);
+}
+.fairy-circuit .circuit-junction.fairy-neon-weave--grove {
+    --loom-light:#ffe295;--loom-cross:#6ce2bf;--loom-seed:#f3b1e4;--loom-glow:#dba657;
+}
+.fairy-circuit .circuit-junction.fairy-neon-weave--nav {
+    --loom-light:#baff73;--loom-cross:#ff926c;--loom-seed:#a2f1ff;--loom-glow:#b19c52;
+}
+.fairy-neon-weave svg {display:block;width:100%;height:100%;overflow:visible;}
+.fairy-neon-weave .loom-bed {stroke:#3c4552;stroke-width:1.2px;}
+.fairy-neon-weave .loom-primary {stroke:var(--loom-light);stroke-width:1.3px;color:var(--loom-light);}
+.fairy-neon-weave .loom-secondary {stroke:var(--loom-cross);stroke-width:1.1px;color:var(--loom-cross);}
+.fairy-neon-weave .loom-knot {stroke:var(--loom-seed);stroke-width:1.05px;}
+.fairy-neon-weave .loom-side {stroke:var(--loom-light);stroke-width:.95px;opacity:.67;}
+.fairy-neon-weave .loom-needle {stroke:var(--loom-cross);stroke-width:.88px;opacity:.85;}
+.fairy-neon-weave .loom-seal {fill:#121523;stroke:var(--loom-seed);stroke-width:1.45px;}
+.fairy-neon-weave :is(.loom-ink,.loom-medallion) {filter:drop-shadow(0 0 4px color-mix(in srgb,var(--loom-glow) 72%,transparent));}
+.loom-wave-layer {opacity:0;filter:drop-shadow(0 0 3px var(--loom-light));}
+.loom-wave--echo {opacity:.65;}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    .fairy-neon-weave.is-energized .loom-wave-layer {opacity:1;}
+    .fairy-neon-weave.is-energized .loom-wave {animation:loom-travel 5.8s linear infinite;}
+    .fairy-neon-weave.is-energized .loom-wave--echo {animation-delay:-2.9s;}
+    .fairy-neon-weave--grove.is-energized .loom-wave {animation-duration:6.6s;}
+    .fairy-neon-weave--nav.is-energized .loom-wave {animation-duration:5.1s;}
+    @keyframes loom-travel {from{transform:translateX(0);}to{transform:translateX(1207px);}}
+}
+@media(max-width:700px) {
+    .fairy-circuit .circuit-junction.fairy-neon-weave {width:94vw;height:clamp(70px,18.4vw,110px);}
+    .fairy-neon-weave .loom-primary {stroke-width:1.25px;}
+}
+@media(forced-colors:active) {
+    .fairy-circuit .circuit-junction.fairy-neon-weave {height:28px;background:Canvas;border-bottom:1px solid CanvasText;}
+    .fairy-neon-weave svg {display:none;}
+}
