@@ -50,7 +50,7 @@
         const w = canvas.width, h = canvas.height;
         g.clearRect(0, 0, w, h);
         if (!active || !analyser) {
-            g.strokeStyle='#bc86d69a';g.lineWidth=Math.max(1,h/65);
+            g.strokeStyle='#9d868489';g.lineWidth=Math.max(1,h/65);
             g.beginPath();g.moveTo(0,h*.55);g.lineTo(w,h*.55);g.stroke();
             return;
         }
@@ -58,7 +58,7 @@
         analyser.getByteFrequencyData(spectrum);
         const bars = 36;
         const ink = g.createLinearGradient(0,h,0,0);
-        ink.addColorStop(0,'#5c297e66');ink.addColorStop(.6,'#d35ec8bb');ink.addColorStop(1,'#ffad8cde');
+        ink.addColorStop(0,'#3d303d55');ink.addColorStop(.6,'#88657b99');ink.addColorStop(1,'#d4aa78b0');
         g.fillStyle=ink;
         for (let i=0;i<bars;i++) {
             const x=i*w/bars, index=Math.min(spectrum.length-1,Math.round(2+i*1.27));
@@ -72,8 +72,8 @@
             const x=i*w/255,y=mid+(signal[i*2]-128)/128*gain;
             if(i)g.lineTo(x,y);else g.moveTo(x,y);
         }
-        g.lineWidth=Math.max(1.6,h/31);g.strokeStyle='#efd6ff';
-        g.shadowColor='#ec7dff';g.shadowBlur=h*.14;g.stroke();g.shadowBlur=0;
+        g.lineWidth=Math.max(1.6,h/31);g.strokeStyle='#e9d1b8';
+        g.shadowColor='#ac8476';g.shadowBlur=h*.055;g.stroke();g.shadowBlur=0;
     }
     function energized() {
         return Boolean(analyser && g && visible && !document.hidden && !motion.matches && !audio.paused && !audio.ended);

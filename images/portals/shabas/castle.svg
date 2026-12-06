@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="bone" x1="0" y1="0" x2=".95" y2="1"><stop stop-color="#f1dfc6"/><stop offset=".48" stop-color="#ba9e88"/><stop offset="1" stop-color="#61454a"/></linearGradient>
+  <linearGradient id="bark" x1="0" x2="1" y2="1"><stop stop-color="#9a777a"/><stop offset=".32" stop-color="#523a4c"/><stop offset=".72" stop-color="#211826"/><stop offset="1" stop-color="#141018"/></linearGradient>
+  <linearGradient id="brass" x1="0" x2=".55" y2="1"><stop stop-color="#ffdb96"/><stop offset=".45" stop-color="#b67455"/><stop offset="1" stop-color="#553645"/></linearGradient>
+  <linearGradient id="night" x1="0" x2="1" y2="1"><stop stop-color="#827181"/><stop offset=".42" stop-color="#3b2e42"/><stop offset="1" stop-color="#17121d"/></linearGradient>
+ </defs>
+ <symbol id="tree" viewBox="0 0 64 64">
+  <path d="M3 62q10-8 20-9l5-15-4-7-9-2-7-10 8 6 9 1-6-14-8-6 11 3 8 12 7 5 2-10L35 4l6 7 4 11 6-4 5-10 2 2-2 11-11 10-8 10 1 10 14 10-15-3-6 3-6-4-11 3Z" fill="url(#bark)" stroke="#a88789" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M4 17 10 20m8-12 5 5m11 17-2 19-5 8m19-37 5-6m8 21-8 3-8-2m-2 20 7-1M15 56l-5-7h-5" fill="none" stroke="#9f7f80" stroke-width="1.06" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="web" viewBox="0 0 64 64">
+  <path d="M3 3 61 8M3 3l53 23M3 3l42 40M3 3l21 51M3 3l1 58M15 4q-3 4-2 5-4-1-5 0 1 4-1 5-2-2-4 0M28 5q-4 7-5 7-6 0-7 4 1 7-5 8-3-3-8-1M42 6q-5 7-7 13-8-1-11 4 2 10-8 12-5-4-12-2M56 7q-5 9-5 17-11 0-15 10-1 9-14 14-7-6-18-6M45 43v12" fill="none" stroke="#c5b4bd" stroke-width="1.16" stroke-linecap="round"/>
+  <path d="M45 53q5 0 5 4t-5 5q-4-1-4-5t4-4Z" fill="#2a1f2c" stroke="#d6b8bc" stroke-width="1"/>
+  <path d="m42 56-5-3m4 6-4 2m11-5 6-4m-5 7 5 2" fill="none" stroke="#d6b8bc" stroke-width="1"/>
+ </symbol>
+ <symbol id="raven" viewBox="0 0 64 64">
+  <path d="M4 54 18 41q0-11 7-19 5-5 11-5l5-7q7-6 14 1l8 5-10 3-2 9q-3 13-17 17l-6 11-4-7-10 8 3-8Z" fill="url(#night)" stroke="#ad8d92" stroke-width="1.35" stroke-linejoin="round"/>
+  <path d="M24 37q4-10 18-10-3 11-18 16m6-2-3 9m9-6 1 7 7 1-8 1m12-40 2-1" fill="none" stroke="#a78795" stroke-width="1.15" stroke-linecap="round"/>
+  <circle cx="52" cy="13" r="1.45" fill="#f2bf7f"/>
+  <path d="M12 56q18-4 40-4" stroke="#a37c70" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="bones" viewBox="0 0 64 64">
+  <path d="M14 30q-4-6 2-15Q29 1 44 12q10 8 7 20l-9 5-2 9H25l-2-8Z" fill="url(#bone)" stroke="#e0c8b3" stroke-width="1.5"/>
+  <path d="M20 25q2-5 8-1 4 8-3 9-7-2-5-8Zm17-1q7-5 9 1 1 5-5 8-6-1-4-9Zm-6 9 4 0 2 7-7-1Z" fill="#241922"/>
+  <path d="M28 40v5m5-4v5m5-5v4M8 49q-4-4 0-6l4 3 39 10q4-2 6 0 3 4-1 5l-6-2L13 50q-6 5-7 1Z" stroke="#e3c5b2" stroke-width="1.1" fill="url(#bone)"/>
+  <path d="m18 57 31-12q0-4 4-3 3 0 2 4 5 0 3 3-2 2-7 0L20 60" fill="none" stroke="#ae8a80" stroke-width="2" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="gate" viewBox="0 0 64 64">
+  <path d="M5 58V20h7v-6l4-6 4 6v6h5V9l7-7 7 7v11h5v-6l4-6 4 6v6h7v38Z" fill="url(#bark)" stroke="#c3a18d" stroke-width="1.35" stroke-linejoin="round"/>
+  <path d="M21 58V43q0-13 11-19 11 6 11 19v15ZM13 25v30m38-30v30M26 55V43q0-8 6-13 6 5 6 13v12Z" stroke="#ceaa91" fill="#19141c" stroke-width="1.15"/>
+  <path d="M32 39v18M26 47h12M12 35h5m30 0h5" stroke="#c39379" fill="none" stroke-width="1.15"/>
+  <path d="M31 13h3v6h-3Z" fill="#ffcd84"/>
+ </symbol>
+ <symbol id="mushrooms" viewBox="0 0 64 64">
+  <path d="M21 28q5 15-2 25l10 1q-2-15 0-25m15 10q3 8 1 15l6 1 0-15M13 52q8 1 16 1 10 4 23 1" fill="url(#bone)" stroke="#d6ac9c" stroke-width="1.2"/>
+  <path d="M5 29Q10 12 23 12q14 1 20 17-19 8-38 0Zm31 12q4-11 12-11 9 0 12 11-12 6-24 0Z" fill="#6f435e" stroke="#c193a4" stroke-width="1.5"/>
+  <path d="M14 23 17 20m10-2 3 2m2 6 3-1m11 12 2-2m5 3 2 1" stroke="#e1b9ab" stroke-width="1.6" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="candle" viewBox="0 0 64 64">
+  <path d="M13 60q7-12 16-10V33h6v17q13 1 17 10l-15-3-5 5-5-5Z" fill="url(#bark)" stroke="#b08b7a" stroke-width="1.35"/>
+  <path d="M25 26q7-6 14 0v15l-3 1-5-2-6 2Z" fill="url(#bone)" stroke="#f8d4a6" stroke-width="1.25"/>
+  <path d="M30 28v7m6-8v12" stroke="#957166" stroke-width="1.5" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="flame" viewBox="0 0 64 64">
+  <path d="M33 3q8 10 6 17-2 7-7 7-8-2-7-9 1-5 8-15Z" fill="url(#brass)" stroke="#ffc17b" stroke-width="1.2"/>
+  <path d="M33 14q5 7 0 11-5 0-3-5Z" fill="#fff0c1"/>
+ </symbol>
+ <symbol id="cauldron" viewBox="0 0 64 64">
+  <path d="M9 28q-7-4-7 2 1 5 10 5m43-7q7-4 7 2-1 5-10 5m-36 16-3 6m34-6 3 6" fill="none" stroke="#aa897c" stroke-width="2" stroke-linecap="round"/>
+  <path d="M10 30q2 24 22 24t22-24Z" fill="url(#night)" stroke="#bd9b89" stroke-width="1.55"/>
+  <ellipse cx="32" cy="30" rx="22" ry="5" fill="#533650" stroke="#d6b19c" stroke-width="1.3"/>
+  <path d="M27 21q-7-4-1-8t2-9q12 2 5 10-4 4 0 6" fill="none" stroke="#b99baa" stroke-width="1.2" stroke-linecap="round"/>
+ </symbol>
+</svg>

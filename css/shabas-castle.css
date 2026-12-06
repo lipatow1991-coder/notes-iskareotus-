@@ -1,0 +1,183 @@
+/* One moonlit Gothic castle, with separate rooms and stone paths between them. */
+.shabas-world {
+    --castle-brass:#bc9172;--castle-ivory:#f6e5d2;
+    --witch-rail:clamp(11px,2vw,29px);--witch-corner:clamp(65px,13.6vw,172px);
+    background:radial-gradient(ellipse at 48% 14%,#2d2131,transparent 55%),#100c17;
+}
+.shabas-world #world {--scene-art:url("../images/portals/shabas/castle-gates.webp");--scene-position:61% center;--scene-shade:linear-gradient(90deg,#130e1fd8,#180e2766 47%,#130d1e20 78%),linear-gradient(0deg,#150e1caf,transparent 55%);}
+.shabas-world #about-world {--scene-art:url("../images/portals/shabas/castle-orchard.webp");--scene-position:55% center;--scene-shade:linear-gradient(90deg,#160f1fae,#1d11213b 59%,#170e2042);}
+.shabas-world #sumrachny-koven {--scene-art:url("../images/portals/shabas/castle-hall.webp");--scene-position:57% center;--scene-shade:linear-gradient(90deg,#160f18b3,#29172344 55%,#1c102345),linear-gradient(0deg,#170f1da9,transparent 60%);}
+.shabas-world #world-media {--scene-art:url("../images/portals/shabas/castle-archive.webp");--scene-position:59% center;--scene-shade:linear-gradient(100deg,#140d1bae,#21172c55 62%,#15121c4d);}
+.shabas-world :is(#world,#about-world,#sumrachny-koven,#world-media) {
+    --scene-ink:#19121e;width:min(calc(100% - 2rem),1330px);max-width:1330px;
+}
+.shabas-world .world-header {
+    background:linear-gradient(180deg,#3b2c35,#1c141e 27%,#15101a 81%,#6e4b4d 93%,#1d141d);
+    border-bottom:1px solid #b78d71;box-shadow:0 8px 28px #0b0813bb;
+}
+.shabas-world .world-nav {padding:.34rem .5rem .48rem;gap:clamp(.24rem,1.4vw,.87rem);}
+.shabas-world .world-nav a {
+    --castle-rim:#b88a76;display:flex;align-items:center;justify-content:center;gap:.4rem;
+    color:#f6e7db;font:700 clamp(.72rem,1.28vw,1rem)/1.12 Georgia,serif;
+    white-space:nowrap;min-height:47px;padding:.31rem clamp(.61rem,1.54vw,1.12rem);
+    clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 28%,100% 72%,calc(100% - 10px) 100%,10px 100%,0 72%,0 28%);
+    border:0;background:linear-gradient(152deg,#d4a37e,#61434f 24%,#2b202d 52%,#986955);
+    text-shadow:0 2px 3px #100b10;
+}
+.shabas-world .world-nav a:nth-child(2){--castle-rim:#bf9a83;}
+.shabas-world .world-nav a:nth-child(3){--castle-rim:#afa2ac;}
+.shabas-world .world-nav a:nth-child(4){--castle-rim:#c68c7e;}
+.shabas-world .world-nav a:nth-child(5){--castle-rim:#bda5ab;}
+.shabas-world .world-nav a::before {
+    border:1px solid var(--castle-rim);inset:4px;border-radius:3px;
+    background:linear-gradient(155deg,#41303d,#1a131c 58%,#392432);
+    box-shadow:inset 0 0 0 2px #180f19;
+}
+.shabas-world .world-nav a::after {
+    background:radial-gradient(circle,#d4ae84 0 1.3px,transparent 2px) left center/4px 4px no-repeat,radial-gradient(circle,#d4ae84 0 1.3px,transparent 2px) right center/4px 4px no-repeat;
+    inset:0 5px;filter:none;opacity:.85;animation:none;
+}
+.shabas-world .world-nav a:is(:hover,[aria-current],:focus-visible)::before {
+    background:radial-gradient(ellipse at 50% 100%,#69473d,#291d2a 78%);
+    box-shadow:inset 0 0 0 1px #ddad84,inset 0 -3px #b1846828;
+}
+.shabas-world .world-nav a:focus-visible::before {border:2px solid #fff2d1;}
+.castle-nav-art,.castle-button-art {display:block;width:1.6rem;height:1.6rem;overflow:visible;flex:none;}
+.shabas-world .portal-enter:has(.castle-button-art) {
+    display:inline-flex;align-items:center;gap:.52rem;min-height:44px;
+    color:#f9e6cf;background:linear-gradient(150deg,#59404c,#211623 64%,#493034);
+    border:3px double #bd967a;border-radius:13px 3px;text-shadow:0 1px 3px #120b14;
+    box-shadow:0 4px 10px #130c17aa,inset 0 0 0 2px #1d1422;
+}
+.shabas-world .portal-enter:has(.castle-button-art):is(:hover,:focus-visible) {border-color:#ffe0ac;background:#563944;}
+.witch-hero :is(h1,.witch-hero-line),.witch-content h2,.shabas-world .koven-heading h2 {
+    color:var(--castle-ivory);text-shadow:0 3px 3px #100915,0 0 15px #190c1be0;
+}
+.shabas-world .witch-hero .world-portrait {box-shadow:0 0 0 1px #a7897670,0 12px 30px #140d17c5;}
+.witch-about .witch-story,.witch-sound-note,.witch-album-intro {
+    border-left-color:#a77c69;background:linear-gradient(120deg,#211622e9,#271a26c9);
+}
+.witch-frame {
+    --witch-edge:#ae8a77;border-color:#b08e7b;
+    box-shadow:inset 0 0 0 var(--witch-rail) #271c23,inset 0 0 0 calc(var(--witch-rail) + 1px) #a98576,inset 0 0 30px #21152190,0 6px 16px #0c0710bb;
+}
+.witch-violet {--witch-edge:#8d7589;}
+.witch-ruby-frame {--witch-edge:#ad8176;}
+.witch-blue-frame {--witch-edge:#958295;}
+.witch-frame::before {
+    background:
+     linear-gradient(90deg,#876c70,#382a38 12%,#17121b 28%,#54434f 49%,#271d2a 65%,#68525b 78%,#211720) left/var(--witch-rail) 100% no-repeat,
+     linear-gradient(270deg,#876c70,#382a38 12%,#17121b 28%,#54434f 49%,#271d2a 65%,#68525b 78%,#211720) right/var(--witch-rail) 100% no-repeat;
+}
+.witch-frame::after {
+    background:
+     repeating-linear-gradient(102deg,transparent 0 37px,#b99b8a46 37px 39px,#130f18 39px 42px,transparent 42px 79px) top/100% 46% no-repeat,
+     repeating-linear-gradient(78deg,transparent 0 37px,#b99b8a44 37px 39px,#130f18 39px 42px,transparent 42px 79px) bottom/100% 46% no-repeat;
+    /* Keep the repetition on the rail, never over the artwork. */
+    mask:linear-gradient(#000 0 var(--witch-rail),transparent var(--witch-rail) calc(100% - var(--witch-rail)),#000 calc(100% - var(--witch-rail)));
+}
+.witch-frame i {opacity:.73;filter:grayscale(.79) sepia(.15) drop-shadow(0 3px 4px #08060c);}
+.witch-frame b {
+    border-color:#977b75;background:radial-gradient(circle at 33% 30%,#e1b49b,#805f6a 47%,#302032 74%);
+    box-shadow:0 0 0 3px #201820,0 3px 9px #140b17;
+}
+.castle-corner,.castle-candle {
+    position:absolute;display:block;z-index:4;pointer-events:none;
+    filter:drop-shadow(0 3px 3px #0d0810);
+}
+.castle-corner {width:clamp(44px,7.2vw,111px);height:auto;overflow:visible;}
+.castle-corner--a {right:3px;top:1px;}
+.castle-corner--b {left:3px;bottom:1px;width:clamp(37px,6.1vw,92px);}
+.castle-corner--a:has(use[href$="#web"]) {scale:-1 1;}
+.castle-corner:has(use[href$="#web"]) {transform-origin:5% 7%;}
+.castle-candle {right:1%;bottom:0;width:clamp(43px,6vw,83px);aspect-ratio:1;}
+.castle-candle > svg {position:absolute;inset:0;width:100%;height:100%;}
+.castle-flame {transform-origin:50% 41%;filter:drop-shadow(0 0 6px #f4ab627e) drop-shadow(0 0 13px #d187524f);}
+.castle-passage {
+    height:clamp(85px,12vw,161px);width:min(77vw,728px);
+    margin:auto;position:relative;pointer-events:none;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 51%,#4933488c,transparent 70%);
+}
+.castle-paving {position:absolute;left:50%;width:78%;height:100%;translate:-50% 0;}
+.castle-paving-shadow {fill:#100a13;stroke:#17111c;stroke-width:15px;}
+.castle-passage--2 .castle-paving {scale:-1 1;}
+.castle-passage--3 .castle-paving {filter:hue-rotate(13deg) saturate(.68);}
+.castle-passage-art {position:absolute;width:clamp(64px,11vw,167px);height:auto;bottom:-7%;filter:drop-shadow(0 3px 4px #130916);}
+.castle-passage-art--a {left:7%;bottom:2%;}
+.castle-passage-art--b {right:7%;bottom:5%;scale:-1 1;}
+.castle-passage-art--c {left:24%;width:clamp(42px,7vw,94px);bottom:-4%;}
+.castle-passage--2 .castle-passage-art--a {width:clamp(55px,8vw,117px);left:14%;}
+.castle-passage--2 .castle-passage-art--c {left:4%;bottom:-3%;}
+.castle-fog {
+    position:absolute;inset:27% 10% 11%;opacity:.61;
+    background:radial-gradient(ellipse at 48% 58%,#c9b4c527,transparent 64%);
+}
+.witch-dossier,.witch-poster,.witch-wave {
+    --cut:#b18e85;--gem:#5f434b;border-color:#b29383;
+    background:linear-gradient(140deg,#4b333f,#211726 65%,#342331);
+    box-shadow:inset 0 0 0 3px #19111a,0 6px 15px #100a16b8;
+}
+.witch-dossier:nth-child(2),.witch-poster:nth-child(3n+2){--cut:#ae889c;--gem:#543b4a;}
+.witch-dossier:nth-child(3),.witch-poster:nth-child(3n){--cut:#9e8c9d;--gem:#4c4156;}
+.witch-dossier .world-kicker {color:#e0b7a4;}
+.witch-poster :is(a[data-track],a[download]) {
+    border:3px double var(--cut);color:#f7e5d4;background:linear-gradient(150deg,var(--gem),#201623 78%);
+}
+.witch-poster:has([data-track][aria-current]) {box-shadow:0 0 17px #ae847741;}
+.witch-wave-screen {
+    background:radial-gradient(ellipse at 42% 84%,#574053,#251a29 74%);
+    border:1px solid #947582;box-shadow:inset 0 0 10px #170f1b;
+}
+.shabas-world #deck-play {
+    background:linear-gradient(155deg,#73504d,#2d1e2b 75%);border-color:#d6ab89;
+    box-shadow:inset 0 0 0 2px #35202a;
+}
+.shabas-world #deck-position {accent-color:#d2aa90;}
+.witch-wave-label {display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;justify-content:initial;gap:.14rem .45rem;}
+.witch-wave-label .witch-brew-state {position:relative;display:block;align-self:center;grid-row:span 2;width:clamp(34px,4.2vw,56px);}
+.witch-brew-state .witch-charm {width:100%;height:auto;display:block;}
+.witch-steam {position:absolute;inset:-8px 20% 50%;opacity:0;}
+.witch-steam i {
+    position:absolute;bottom:0;left:37%;width:7px;height:7px;border-radius:100%;
+    background:radial-gradient(circle,#eedbe9,#b694af 44%,transparent 74%);
+}
+.witch-steam i:nth-child(2){left:55%;--steam-offset:-.76s;}
+.witch-steam i:nth-child(3){left:26%;--steam-offset:-1.52s;}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    .witch-awake .castle-corner:has(use[href$="#web"]){animation:castle-web 6.4s ease-in-out infinite alternate;}
+    .witch-awake .castle-corner--b:has(use[href$="#web"]){animation-delay:-2.2s;}
+    .witch-awake .castle-flame {animation:castle-flicker 2.7s ease-in-out infinite;}
+    .witch-awake .witch-violet .castle-flame {animation-delay:-.95s;}
+    .witch-awake .witch-ruby-frame .castle-flame {animation-delay:-1.55s;}
+    .witch-awake .witch-blue-frame .castle-flame {animation-delay:-2.15s;}
+    .castle-passage.has-mist .castle-fog {animation:castle-fog 9s linear infinite alternate;}
+    .witch-awake .witch-wave:has(#deck-play.is-playing) .witch-steam{opacity:.8;}
+    .witch-awake .witch-wave:has(#deck-play.is-playing) .witch-steam i{animation:castle-steam 2.3s var(--steam-offset,0s) linear infinite;}
+    @keyframes castle-web {from{transform:rotate(-2.2deg) scaleY(.98);}to{transform:rotate(3.1deg) scaleY(1.025);}}
+    @keyframes castle-flicker {0%,100%{opacity:.85;transform:scale(.94,1) rotate(-2deg);}25%{opacity:1;transform:scale(1,.94) rotate(2deg);}56%{opacity:.76;transform:scale(.83,1.05) rotate(-.9deg);}76%{opacity:.98;transform:scale(.97,.98) rotate(1.6deg);}}
+    @keyframes castle-fog {from{transform:translateX(-8%);}to{transform:translateX(8%);}}
+    @keyframes castle-steam {0%{opacity:0;transform:translateY(0) scale(.4);}30%{opacity:.8;}100%{opacity:0;transform:translate(6px,-24px) scale(1.6);}}
+}
+@media(max-width:760px) {
+    .shabas-world #world {--scene-art:url("../images/portals/shabas/castle-gates-mobile.webp");}
+    .shabas-world #about-world {--scene-art:url("../images/portals/shabas/castle-orchard-mobile.webp");}
+    .shabas-world #sumrachny-koven {--scene-art:url("../images/portals/shabas/castle-hall-mobile.webp");}
+    .shabas-world #world-media {--scene-art:url("../images/portals/shabas/castle-archive-mobile.webp");}
+    .shabas-world :is(#world,#about-world,#sumrachny-koven,#world-media) {--scene-shade:linear-gradient(180deg,#130d1caa,#160f2090 57%,#1a132197);}
+    .shabas-world .world-nav a {flex-direction:column;gap:.05rem;padding:.24rem .37rem;font-size:clamp(.58rem,2.56vw,.79rem);}
+    .castle-nav-art {width:1.14rem;height:1.14rem;}
+    .castle-corner {width:clamp(31px,9vw,50px);}
+    .castle-corner--b {width:clamp(28px,8vw,46px);}
+    .shabas-world .world-nav a:first-child {margin-right:0;}
+}
+@media(forced-colors:active) {
+    .castle-corner,.castle-candle,.castle-paving,.castle-passage-art,.castle-fog,.castle-nav-art,.castle-button-art,.witch-brew-state {display:none!important;}
+    .castle-passage {height:28px;}
+    .shabas-world .world-nav a,.shabas-world .portal-enter:has(.castle-button-art),.witch-poster :is(a[data-track],a[download]) {
+       color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none;clip-path:none;text-shadow:none;
+    }
+    .witch-wave-label {display:flex;flex-direction:column;}
+}
+.witch-dossier {--witch-accent:#bda299;}
+.witch-dossier.witch-ruby {--witch-accent:#ba909f;}
+.witch-dossier.witch-blue {--witch-accent:#9f95a7;}
