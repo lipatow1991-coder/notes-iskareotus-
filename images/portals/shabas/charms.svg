@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="iron" x2=".85" y2="1"><stop stop-color="#775999"/><stop offset=".46" stop-color="#2b1c3b"/><stop offset="1" stop-color="#160e24"/></linearGradient>
+    <linearGradient id="amber" x2=".2" y2="1"><stop stop-color="#fff1a2"/><stop offset=".54" stop-color="#fba64b"/><stop offset="1" stop-color="#d34c39"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#cfffe9"/><stop offset=".28" stop-color="#68dec2"/><stop offset=".67" stop-color="#5153a8"/><stop offset="1" stop-color="#9f56d8"/></linearGradient>
+    <linearGradient id="wine" x2=".7" y2="1"><stop stop-color="#e983c0"/><stop offset=".48" stop-color="#963666"/><stop offset="1" stop-color="#37213e"/></linearGradient>
+  </defs>
+  <symbol id="house" viewBox="0 0 64 64">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 31 16 55l35 2-3-28-7-6-12-1Z" fill="url(#wine)" stroke="#f493ce" stroke-width="1.45"/>
+      <path d="M5 33q14-2 17-20 2-10 13-8l13 1-6 5-10-1q-1 5 6 9 10 3 15 14l6 3q-19 5-32-2-13 9-22-1Z" fill="url(#iron)" stroke="#cba2f5" stroke-width="1.7"/>
+      <path d="M25 25q8 4 16 3m3-18q7-1 8 3m-27 1-4 4 4 2m18 12 3-1" fill="none" stroke="#e0abe6" stroke-width="1.2"/>
+      <path d="M26 55l1-13q5-7 10-1l1 15M21 41l-1 5 4 1m17-4q3-6 6 0v5l-6-1Z" fill="url(#amber)" stroke="#ffdd8d" stroke-width="1.1"/>
+      <path d="M32 43v11m13-11v4M10 57q10-5 20 0m14 1q8-4 13 0" fill="none" stroke="#f2a9de" stroke-width="1.35"/>
+    </g>
+  </symbol>
+  <symbol id="lantern" viewBox="0 0 64 64">
+    <g stroke-linejoin="round">
+      <path d="M7 55Q20 53 20 42q-1-7 8-10m-10 29 8-5m-8-10L8 41m44 13q-10 2-13-10m13 12 6-7" stroke="#b58ccb" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M29 24V13h12v11l3 4-6 16h-8l-5-16Z" fill="url(#iron)" stroke="#bc91df" stroke-width="1.5"/>
+      <path d="M28 27h14l-4 10h-7Z" fill="url(#amber)" stroke="#ffdf91" stroke-width="1.1"/>
+      <path d="M35 2q2 4-2 8-3 6 3 6 5-3 2-8Z" fill="url(#amber)" stroke="#ffeac2" stroke-width="1.2"/>
+      <path d="m25 47 10 5 10-5m-10-8v17" stroke="#d8a4dd" stroke-width="1.5" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="grimoire" viewBox="0 0 64 64">
+    <g stroke-linejoin="round">
+      <path d="M6 16q12-7 26 1 12-8 26-1v33q-13-5-26 4-14-9-26-4Z" fill="#2b182b" stroke="#e6adcc" stroke-width="1.7"/>
+      <path d="M10 15q10-5 22 3 11-8 22-3v29q-11-3-22 5-11-8-22-5Z" fill="url(#wine)" stroke="#ffc1bd" stroke-width="1.4"/>
+      <path d="M32 18v31m-16-9q6-1 11 4m11-3q5-4 10-4m-10-8q5-4 11-4m-12-4q5-4 11-4" stroke="#ffceb6" fill="none" stroke-width="1.35"/>
+      <path d="M25 20q-12 1-10 10 3 7 13 5-8-6-3-15Z" fill="url(#amber)" stroke="#ffe3a3" stroke-width="1.1"/>
+      <path d="M18 45v13l3-3 4 2V46" fill="#8c508c" stroke="#e49ad1" stroke-width="1.15"/>
+    </g>
+  </symbol>
+  <symbol id="jar" viewBox="0 0 64 64">
+    <g stroke-linejoin="round">
+      <path d="M23 11q9-3 19 0v9H23Zm-1 9h21v4q10 6 10 13v16q-2 7-20 7-18 0-21-7V37q1-7 10-13Z" fill="url(#iron)" stroke="#c99dec" stroke-width="1.6"/>
+      <path d="M15 43q15-5 35 0v9q-3 5-17 5-14 0-18-5Z" fill="url(#glass)" opacity=".64"/>
+      <path d="m21 50 1-13 6-6 5 6 1 12-6 6Zm9 1 5-19 6-7 4 9-3 16-7 6Z" fill="url(#glass)" stroke="#bcffe9" stroke-width="1.15"/>
+      <path d="M25 17q8 3 16 0m-20 4q12 5 25 1l5 2-3 5M18 34l-2 7m29-4 3-2" stroke="#f6c58d" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <path d="m7 29 2-4 2 4-2 4ZM52 18l2-4 2 4-2 4Z" fill="#f4d1ff"/>
+    </g>
+  </symbol>
+  <symbol id="brew" viewBox="0 0 64 64">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 35q-9-3-8 3 1 6 12 4m39-7q9-2 8 4-1 5-11 3M19 51l-4 7m30-7 5 7" stroke="#b49adf" stroke-width="2.5" fill="none"/>
+      <path d="M10 35q0 21 22 21t22-21Z" fill="url(#iron)" stroke="#bc94ed" stroke-width="1.6"/>
+      <ellipse cx="32" cy="35" rx="22" ry="5.5" fill="#294648" stroke="#d7ffca" stroke-width="1.55"/>
+      <path d="M15 35q8-5 13 0t19-1" stroke="#a2f986" stroke-width="2" fill="none"/>
+      <path d="M31 28q-9-4-1-10 8-4 4-7-2-2-5-3Q43 3 42 13q0 4-7 9-4 3-4 6Z" fill="url(#glass)" stroke="#d6abff" stroke-width="1.25"/>
+      <path d="M23 44q8 5 15 1m-7 7 2-2 2 2M21 24l1-2 1 2m24-7 1-3 1 3" fill="none" stroke="#dbb2ff" stroke-width="1.65"/>
+    </g>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 64 64">
+    <path d="M39 8a24 24 0 1 0 17 32Q30 54 29 29 29 17 39 8Z" fill="url(#glass)" stroke="#e7d0ff" stroke-width="1.8"/>
+    <path d="m44 23 3-7 3 7 7 3-7 2-3 8-3-8-7-2Zm-1 28 2-4 1.5 4 4.5 1.5-4.5 1.5-1.5 4-2-4-4-1.5Z" fill="url(#amber)"/>
+    <path d="M16 36q2 9 11 12" stroke="#e7d0ff" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>

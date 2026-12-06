@@ -1,0 +1,103 @@
+/* Drawn charms are part of the interface and ironwork, not a gallery of references. */
+.witch-nav-charm,.witch-action-charm,.witch-frame-charm,.witch-charm {
+    display:block;flex:none;overflow:visible;pointer-events:none;
+}
+.shabas-world .world-nav a {
+    display:flex;align-items:center;justify-content:center;gap:.38rem;
+    font:700 clamp(.73rem,1.3vw,.99rem)/1.1 Georgia,"Times New Roman",serif;
+    min-height:47px;white-space:nowrap;padding-inline:clamp(.6rem,1.5vw,1.2rem);
+    clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 28%,100% 73%,calc(100% - 9px) 100%,9px 100%,0 73%,0 28%);
+}
+.shabas-world .world-nav a::before {
+    border-style:double;border-width:3px;inset:4px;box-shadow:inset 0 0 12px var(--metal);
+}
+.shabas-world .world-nav a::after {
+    inset:2px 12%;background:
+        radial-gradient(circle,var(--jewel) 0 1.7px,transparent 2.4px) left center/5px 5px no-repeat,
+        radial-gradient(circle,var(--jewel) 0 1.7px,transparent 2.4px) right center/5px 5px no-repeat,
+        linear-gradient(90deg,transparent,var(--jewel),transparent) center top/62% 1px no-repeat,
+        linear-gradient(90deg,transparent,var(--jewel),transparent) center bottom/62% 1px no-repeat;
+}
+.witch-nav-charm {width:1.75rem;height:1.75rem;filter:drop-shadow(0 0 5px var(--jewel));}
+.witch-action-charm {width:1.72rem;height:1.72rem;filter:drop-shadow(0 0 6px #e8a3eb73);}
+.shabas-world .portal-enter:has(.witch-action-charm) {
+    display:inline-flex;min-height:44px;align-items:center;gap:.52rem;
+    border:3px double #c990d1;border-radius:12px 3px 12px 3px;
+    background:linear-gradient(155deg,#4b2d59,#17101e 65%,#442337);
+    box-shadow:inset 0 0 0 1px #130c1c,0 0 13px #db80d245;
+}
+.shabas-world .portal-enter:has(.witch-action-charm):is(:hover,:focus-visible) {border-color:#ffdcfa;box-shadow:0 0 17px #e381d580;}
+.witch-frame-charm {
+    position:absolute;z-index:3;width:clamp(36px,6.5vw,102px);height:auto;color:var(--witch-edge);
+    filter:drop-shadow(0 2px 2px #08040e) drop-shadow(0 0 8px color-mix(in srgb,currentColor 55%,transparent));
+}
+.witch-frame-charm--top {right:calc(var(--witch-rail)*.16);top:calc(var(--witch-rail)*.02);}
+.witch-frame-charm--bottom {left:calc(var(--witch-rail)*.16);bottom:calc(var(--witch-rail)*.02);width:clamp(30px,5vw,76px);}
+.witch-frame-mark {opacity:.55;}
+.witch-link {
+    width:min(76vw,640px);height:clamp(68px,8vw,116px);
+    background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--current) 15%,transparent),transparent 54%);
+}
+.witch-link--gate {--current:#deb1ff;}
+.witch-link--mirror {--current:#ffb875;}
+.witch-link--thorn {--current:#a2f6d5;}
+.witch-wire-base {stroke:#3b293b;stroke-width:8px;}
+.witch-wire-core {stroke-width:1.7px;}
+.witch-link .witch-wire-etch {stroke:var(--current);stroke-width:1.15px;opacity:.58;}
+.witch-clasp {
+    position:relative;display:grid;place-items:center;
+    width:clamp(48px,6vw,78px);aspect-ratio:1;
+    border-radius:24% 42% 24% 42%;border:3px ridge var(--current);
+    background:radial-gradient(ellipse,var(--socket),#160f1e 75%);box-shadow:0 0 0 3px #180e21,0 0 16px var(--socket);
+    transform:rotate(9deg);
+}
+.witch-clasp .witch-charm {
+    width:86%;height:auto;transform:rotate(-9deg);
+    filter:drop-shadow(0 0 7px color-mix(in srgb,var(--current) 55%,transparent));
+}
+.witch-wave-label {
+    position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);
+    align-content:center;justify-content:initial;gap:.14rem .45rem;
+}
+.witch-wave-label .witch-brew-state {
+    position:relative;display:block;align-self:center;grid-row:span 2;width:clamp(34px,4.2vw,56px);
+}
+.witch-brew-state .witch-charm {width:100%;height:auto;}
+.witch-wave-label strong {min-width:0;}
+.witch-steam {position:absolute;pointer-events:none;inset:-10px 19% 37%;opacity:0;}
+.witch-steam i {
+    position:absolute;bottom:0;left:39%;width:7px;height:7px;
+    background:radial-gradient(circle,#f0ceff 4%,#cb79ed 49%,transparent 72%);border-radius:50%;
+    filter:drop-shadow(0 0 6px #d584ff);
+}
+.witch-steam i:nth-child(2){left:56%;}
+.witch-steam i:nth-child(3){left:29%;}
+.witch-wave:has(#deck-play.is-playing) .witch-brew-state {
+    filter:drop-shadow(0 0 6px #98ffadbb);
+}
+.witch-track-actions a {border-style:double;border-width:3px;}
+.witch-track-actions a[download] {border-color:#cfa381;}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    .witch-awake .witch-wave:has(#deck-play.is-playing) .witch-steam {opacity:1;}
+    .witch-awake .witch-wave:has(#deck-play.is-playing) .witch-steam i {animation:brew-ember 2.25s ease-out infinite;}
+    .witch-awake .witch-steam i:nth-child(2){animation-delay:-.76s!important;}
+    .witch-awake .witch-steam i:nth-child(3){animation-delay:-1.55s!important;}
+    @keyframes brew-ember {0%{opacity:0;transform:translate(0,1px) scale(.5);}25%{opacity:1;}100%{opacity:0;transform:translate(6px,-27px) scale(1.5);}}
+}
+@media(max-width:760px) {
+    .shabas-world .world-nav a {gap:.09rem;flex-direction:column;padding:.25rem .38rem;font-size:clamp(.58rem,2.6vw,.78rem);}
+    .witch-nav-charm {width:1.16rem;height:1.16rem;}
+    .witch-frame-charm {width:clamp(29px,8.4vw,54px);}
+    .witch-frame-charm--bottom {width:clamp(27px,6.4vw,46px);}
+    .witch-link {width:79vw;}
+    .witch-wire-base {stroke-width:6px;}
+}
+@media(max-width:350px) {
+   .shabas-world .world-nav a {padding-inline:.32rem;}
+}
+@media(forced-colors:active) {
+    .witch-nav-charm,.witch-action-charm,.witch-frame-charm,.witch-brew-state,.witch-clasp {display:none!important;}
+    .shabas-world .world-nav a {clip-path:none;}
+    .witch-wave-label {display:flex;flex-direction:column;}
+    .shabas-world .portal-enter:has(.witch-action-charm) {background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none;}
+}
