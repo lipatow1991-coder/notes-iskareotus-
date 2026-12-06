@@ -1,0 +1,44 @@
+/* Distinct cast-bronze lintels between the five homepage chapters. */
+.artist-home .chapter-reliquary {
+    position:relative;isolation:isolate;display:grid;align-items:center;
+    width:min(calc(100% - 2rem),930px);aspect-ratio:1200/210;
+    margin:clamp(.6rem,1.8vw,1.6rem) auto;
+    pointer-events:none;
+}
+.artist-home .chapter-reliquary::before {
+    content:"";position:absolute;inset:-17% 0;
+    background:radial-gradient(ellipse,#4e2a244f,transparent 66%);
+    z-index:-1;
+}
+.artist-home .chapter-reliquary img {
+    position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;
+    filter:drop-shadow(0 7px 10px #0a060bd9);
+}
+.chapter-reliquary--gate {--reliquary-art:url("../images/dividers/gate.webp");}
+.chapter-reliquary--rose {--reliquary-art:url("../images/dividers/rose.webp");}
+.chapter-reliquary--seal {--reliquary-art:url("../images/dividers/seal.webp");}
+.chapter-reliquary--portals {--reliquary-art:url("../images/dividers/portals.webp");}
+@supports (animation-timeline:view()) and (mask-image:url("")) {
+    @media(prefers-reduced-motion:no-preference) and (forced-colors:none) {
+        .chapter-reliquary::after {
+            content:"";position:absolute;inset:0;pointer-events:none;
+            mask:var(--reliquary-art) center/contain no-repeat;
+            background:linear-gradient(106deg,transparent 38%,#ffdc9b16 45%,#fff0ce79 50%,#ffc48320 55%,transparent 62%) -135% center / 55% 100% no-repeat;
+            animation:lintel-glint linear both;
+            animation-timeline:view();
+            animation-range:entry 80% cover 56%;
+        }
+        @keyframes lintel-glint {to{background-position:237% center;}}
+    }
+}
+@media(max-width:690px) {
+    .artist-home .chapter-reliquary {
+        width:calc(100% - 1.1rem);aspect-ratio:auto;height:clamp(49px,20vw,108px);
+        margin:.4rem auto;
+    }
+    .artist-home .chapter-reliquary img {filter:drop-shadow(0 4px 5px #0a060bdf);}
+}
+@media(forced-colors:active) {
+    .artist-home .chapter-reliquary {height:12px;aspect-ratio:auto;border-bottom:1px solid CanvasText;}
+    .chapter-reliquary :is(img),.chapter-reliquary::before,.chapter-reliquary::after {display:none;}
+}

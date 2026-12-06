@@ -1,0 +1,42 @@
+/* Original, unmodified Stig (OFL). The narrow, pointed shapes are reserved
+   for chapter names and short buttons, not long text or native controls. */
+@font-face {
+    font-family:Stig;src:url("../fonts/isk/Stig.otf") format("opentype");
+    font-style:normal;font-weight:400;font-display:swap;
+}
+.isk-reliquary.artist-home {--iron-type:Stig,Georgia,serif;}
+.isk-reliquary.artist-home :is(#artistTitle,.section-title,#clipsTitle,#worldsTitle,.clip-info h3,#clipDialogTitle,#modalTitle,.world-copy h3,.album-card h3,.commission-hero h1,.commission-heading h2,.commission-heading h1) {
+    font-family:var(--iron-type);font-weight:400;font-style:normal;font-synthesis:none;
+    color:#f6d7a9;letter-spacing:.04em;
+    text-shadow:0 2px 1px #10070f,0 0 7px #231420,0 0 17px #7e382c69;
+}
+.isk-reliquary.artist-home #artistTitle {
+    font-size:clamp(2.42rem,6.55vw,7.05rem);
+    line-height:1.08;
+    letter-spacing:.105em;
+    text-wrap:balance;
+}
+.isk-reliquary.artist-home :is(.section-title,#clipsTitle) {font-size:clamp(2.18rem,5vw,4.7rem);line-height:1.1;}
+.isk-reliquary.artist-home :is(.clip-info h3,.clip-poster + div h3,[id^="clip-title-"],.album-card h3,#worldsTitle,#clipDialogTitle,#modalTitle) {font-size:clamp(1.44rem,2.8vw,2.3rem);line-height:1.12;}
+.isk-reliquary.artist-home .site-nav a > span,
+.isk-reliquary.artist-home .gothic-cta-ink,
+.isk-reliquary.artist-home .commission-hero :is(.primary-cta,.secondary-cta) {
+    font-family:var(--iron-type);font-weight:400;font-style:normal;font-synthesis:none;
+    letter-spacing:.047em;line-height:1.14;
+}
+.isk-reliquary.artist-home .site-nav a > span {
+    font-size:clamp(.93rem,1.3vw,1.26rem);
+}
+.isk-reliquary.artist-home .gothic-cta-ink {
+    font-size:clamp(1rem,1.6vw,1.44rem);
+    -webkit-text-stroke:.7px #240d13;paint-order:stroke fill;
+}
+@media(max-width:690px) {
+    .isk-reliquary.artist-home .site-nav a > span {font-size:clamp(.67rem,2.85vw,.96rem);letter-spacing:.035em;}
+    .isk-reliquary.artist-home #artistTitle {font-size:clamp(2.42rem,10.05vw,4.15rem);letter-spacing:.085em;}
+}
+@media(forced-colors:active) {
+    .isk-reliquary.artist-home :is(#artistTitle,.section-title,#clipsTitle,#worldsTitle,.clip-info h3,#clipDialogTitle,#modalTitle,.world-copy h3,.album-card h3,.commission-hero h1,.commission-heading h2,.gothic-cta-ink) {
+        color:CanvasText;text-shadow:none;-webkit-text-stroke:0;
+    }
+}
