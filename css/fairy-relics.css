@@ -1,0 +1,96 @@
+/* These sockets are deliberately thicker than the previous forge rails. */
+.fairy-relics {
+    --relic-gauge:clamp(15px,2.4vw,35px);
+    --relic-duct:clamp(3px,.5vw,7px);
+    --relic-corner:clamp(85px,16.8vw,214px);
+    --relic-bed:#070d13;
+    --relic-arc:#596a72;
+}
+.fairy-relics .relic-birch {
+    --relic-art:url("../images/portals/relics/birch.webp");
+    --relic-light:#9bfff9;--relic-wire:#2eaaae;--relic-bloom:#309992;
+}
+.fairy-relics .relic-terem {
+    --relic-art:url("../images/portals/relics/terem.webp");
+    --relic-light:#ffcd7e;--relic-wire:#bc7b40;--relic-bloom:#9e6437;
+}
+.fairy-relics .relic-fern {
+    --relic-art:url("../images/portals/relics/fern.webp");
+    --relic-light:#defe8c;--relic-wire:#76b23c;--relic-bloom:#66952c;
+}
+.fairy-relics .relic-bridge {
+    --relic-art:url("../images/portals/relics/bridge.webp");
+    --relic-light:#ffb078;--relic-wire:#c35639;--relic-bloom:#b34f31;
+}
+.fairy-relics .fairy-frame.relic-frame {
+    border:1px solid #819196;
+    box-shadow:
+        inset 0 0 0 calc(var(--relic-gauge) + 1px) #101b21,
+        inset 0 0 0 calc(var(--relic-gauge) + 2px) color-mix(in srgb,var(--relic-wire) 70%,#31434d),
+        inset 0 0 32px #06090fce,0 8px 23px #020509e0;
+}
+.fairy-relics .relic-frame::before {
+    background:
+        repeating-linear-gradient(180deg,#0000 0 82px,#0b141c 82px 90px,#596e77 90px 93px,#0b141c 93px 97px,#0000 97px 126px) left top / var(--relic-gauge) 100%,
+        repeating-linear-gradient(180deg,#0000 0 82px,#0b141c 82px 90px,#596e77 90px 93px,#0b141c 93px 97px,#0000 97px 126px) right top / var(--relic-gauge) 100%,
+        linear-gradient(90deg,#a3adb0,#445661 11%,#1a232d 26%,#0a1119 40%,var(--relic-wire) 43%,var(--relic-light) 49%,var(--relic-wire) 55%,#111a24 60%,#526571 77%,#283742 91%,#0d141d) left top / var(--relic-gauge) 100%,
+        linear-gradient(270deg,#a3adb0,#445661 11%,#1a232d 26%,#0a1119 40%,var(--relic-wire) 43%,var(--relic-light) 49%,var(--relic-wire) 55%,#111a24 60%,#526571 77%,#283742 91%,#0d141d) right top / var(--relic-gauge) 100%;
+    background-repeat:no-repeat;
+}
+.fairy-relics .relic-frame::after {
+    background:
+        url("../images/portals/forge/woven-steel.svg") center 3px / 45px 10px repeat-x,
+        url("../images/portals/forge/woven-steel.svg") center calc(100% - 3px) / 45px 10px repeat-x,
+        linear-gradient(180deg,#8a9ba1,#263540 24%,#121b25 40%,var(--relic-wire) 46%,var(--relic-light) 52%,var(--relic-wire) 60%,#101923 66%,#495d6a 80%,#131e28) left top / 100% var(--relic-gauge) no-repeat,
+        linear-gradient(0deg,#8a9ba1,#263540 24%,#121b25 40%,var(--relic-wire) 46%,var(--relic-light) 52%,var(--relic-wire) 60%,#101923 66%,#495d6a 80%,#131e28) left bottom / 100% var(--relic-gauge) no-repeat;
+}
+.fairy-relics .fairy-frame.relic-frame i {
+    width:var(--relic-corner);aspect-ratio:1;
+    background-image:var(--relic-art);
+    filter:drop-shadow(0 3px 5px #030608) drop-shadow(0 0 5px color-mix(in srgb,var(--relic-bloom) 66%,transparent));
+}
+.fairy-relics .relic-frame b {
+    width:clamp(14px,2.3vw,30px);border:3px ridge #889ba4;
+    background:radial-gradient(circle at 38% 32%,#f8f6dd,var(--relic-light) 30%,var(--relic-wire) 62%,#091822 85%);
+    box-shadow:0 0 0 3px #18242c,0 0 9px 2px var(--relic-bloom);
+}
+.fairy-relics .relic-frame b:nth-last-of-type(2) {top:calc(var(--relic-gauge) * .07);}
+.fairy-relics .relic-frame b:last-of-type {bottom:calc(var(--relic-gauge) * .07);}
+.relic-bus {
+    position:absolute;z-index:1;display:block;width:var(--relic-gauge);height:72px;top:calc(50% - 36px);
+    background:linear-gradient(90deg,#36474f,#839393 12%,#1b252e 20%,var(--relic-wire) 31% 36%,#131f23 42% 54%,var(--relic-wire) 59% 64%,#293841 68%,#758589 87%,#293741);
+    border:1px solid #0b141c;box-shadow:0 3px 4px #05090ddf,0 -1px #798b8e;
+    clip-path:polygon(30% 0,70% 0,100% 14%,100% 86%,70% 100%,30% 100%,0 86%,0 14%);
+}
+.relic-bus-left {left:0;}
+.relic-bus-right {right:0;}
+.fairy-relics .fairy-track-deck {padding-inline:clamp(1.3rem,4vw,3.3rem);}
+@media(max-width:680px) {
+    .fairy-relics {--relic-gauge:14px;--relic-corner:clamp(69px,21vw,104px);}
+    .fairy-relics .relic-frame::after {background-size:37px 6px,37px 6px,100% var(--relic-gauge),100% var(--relic-gauge);}
+    .fairy-relics .relic-frame::before {opacity:.9;}
+    .fairy-relics .relic-bus {height:45px;top:calc(50% - 22px);}
+    .fairy-relics .fairy-track-deck {padding-inline:1.03rem;}
+    .fairy-relics :is(.fairy-lore-inner,.nav-album-layout) {padding-top:1.8rem;}
+}
+@media(prefers-reduced-motion:no-preference) {
+    .fairy-relics main > section:target > .relic-frame {animation:relic-response .55s ease-out both;}
+    @keyframes relic-response {28% {filter:brightness(1.23);} }
+}
+@media(forced-colors:active) {
+    .fairy-relics .relic-frame {display:none;}
+}
+/* Birches, roofs and bridge arches stay upright. Bottom corners are matching mounts, not flipped scenery. */
+.fairy-relics .fairy-frame.relic-frame i:nth-child(n+3) {
+    width:clamp(58px,10vw,135px);
+    background-image:url("../images/portals/forge/cast-corner.svg");
+}
+.fairy-relics .relic-terem i:nth-child(n+3) {filter:sepia(.46) drop-shadow(0 3px 4px #020608);}
+.fairy-relics .relic-fern i:nth-child(n+3) {filter:sepia(.33) hue-rotate(30deg) drop-shadow(0 3px 4px #020608);}
+.fairy-relics .relic-bridge i:nth-child(n+3) {filter:sepia(.37) hue-rotate(327deg) drop-shadow(0 3px 4px #020608);}
+@media(max-width:680px) {
+    /* Keep captions and left-aligned prose clear of the thick relief at each corner. */
+    .fairy-relics :is(.fairy-lore-inner,.nav-album-layout) {padding-inline:clamp(2.15rem,9vw,2.55rem);}
+    .fairy-relics .fairy-track-heading {margin-inline:.84rem;}
+    .fairy-relics .fairy-track-deck {padding-top:1.95rem;}
+}
