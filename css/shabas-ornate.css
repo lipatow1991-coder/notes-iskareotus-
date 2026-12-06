@@ -2,7 +2,7 @@
    retain their proportions even across a tall chapter. No painted center. */
 .shabas-world {
     --ornate-edge:clamp(78px,13.4vw,172px);
-    --ornate-safe:clamp(4.55rem,8.7vw,8rem);
+    --ornate-safe:clamp(4.55rem,10.25vw,9.2rem);
 }
 .shabas-world #world {--ornate-art:url("../images/portals/shabas/ornate-gates.webp");}
 .shabas-world #about-world {--ornate-art:url("../images/portals/shabas/ornate-orchard.webp");}
@@ -53,4 +53,8 @@
 }
 @media(forced-colors:active) {
     .shabas-world .witch-frame {display:none;}
+}
+/* Text and controls always sit in front of ornament, even at inset corners. */
+.shabas-world :is(.witch-hero-inner,.witch-content,.koven-heading,.koven-layout) {
+    position:relative;z-index:2;
 }
