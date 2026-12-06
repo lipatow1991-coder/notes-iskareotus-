@@ -1,0 +1,76 @@
+/* Put the scene on the chapter itself. Its coverage no longer depends on a
+   negatively stacked picture or on the position of a decorative overlay. */
+.fairy-site #world,.fairy-site #about-world,.fairy-site #temnaya-nav,.fairy-site #nav-tracks,
+.shabas-world #world,.shabas-world #about-world,.shabas-world #sumrachny-koven,.shabas-world #world-media {
+    background:var(--scene-shade),var(--scene-art) var(--scene-position,center)/cover no-repeat var(--scene-ink,#0b121c);
+}
+.fairy-site #world {
+    --scene-art:url("../images/portals/fairy-city.webp");--scene-position:57% center;
+    --scene-shade:linear-gradient(90deg,#05111fcd,#0615226b 45%,#10253511 70%,#1025353b),linear-gradient(0deg,#060e1799,transparent 58%);
+}
+.fairy-site #about-world {
+    --scene-art:url("../images/portals/fairy-workshop.webp");--scene-position:56% center;
+    --scene-shade:linear-gradient(108deg,#100d16b8,#15161943 58%,#120c1833);
+}
+.fairy-site #temnaya-nav {
+    --scene-art:url("../images/portals/temnaya-nav-scene.webp");--scene-position:55% center;
+    --scene-shade:linear-gradient(90deg,#071019d9,#0710196e 52%,#0a111d20);
+}
+.fairy-site #nav-tracks {
+    --scene-art:url("../images/portals/fairy-bridge.webp");--scene-position:56% center;
+    --scene-shade:linear-gradient(110deg,#170d16a1,#09141d40 55%,#130d173b);
+}
+.shabas-world #world {
+    --scene-art:url("../images/portals/shabas/eclipse.webp");--scene-position:63% center;
+    --scene-shade:linear-gradient(90deg,#0d0916cf,#120a1a62 45%,#0e07183b 72%,#0b06184f),linear-gradient(0deg,#0b061abf,transparent 49%);
+    --scene-ink:#12091e;
+}
+.shabas-world #about-world {
+    --scene-art:url("../images/portals/shabas/parlor.webp");--scene-position:61% center;
+    --scene-shade:linear-gradient(105deg,#150c1cb5,#170c1c55 62%,#21122833);
+    --scene-ink:#201125;
+}
+.shabas-world #sumrachny-koven {
+    --scene-art:url("../images/portals/shabas/red-nave.webp");--scene-position:61% center;
+    --scene-shade:linear-gradient(90deg,#170b18ae,#1f08115c 51%,#230d1730),linear-gradient(0deg,#130911a3,transparent 70%);
+    --scene-ink:#1d0a11;
+}
+.shabas-world #world-media {
+    --scene-art:url("../images/portals/shabas/moon-archive.webp");--scene-position:61% center;
+    --scene-shade:linear-gradient(100deg,#110e28a8,#110b235f 65%,#13142457);
+    --scene-ink:#141126;
+}
+.fairy-site :is(#world,#about-world)::after,.fairy-site #temnaya-nav::before,
+.shabas-world :is(#world,#about-world,#sumrachny-koven)::before {display:none;}
+.fairy-site :is(.fairy-track-heading,.nav-album-content,.fairy-lore-head) {
+    text-shadow:0 2px 3px #020508,0 0 12px #020508,0 0 28px #020508;
+}
+/* Tall chapters retain a readable establishing shot up top, with art
+   continuing behind the entire card grid instead of ending in a flat band. */
+@media(min-width:761px) and (forced-colors:none) {
+    .fairy-site #about-world::after,.fairy-site #nav-tracks::after,
+    .shabas-world #about-world::before,.shabas-world #world-media::before {
+        content:"";display:block;position:absolute;inset:0 0 auto;z-index:-1;
+        height:min(62vw,880px);pointer-events:none;
+        background:var(--scene-shade),var(--scene-art) var(--scene-position,center)/cover no-repeat;
+        mask-image:linear-gradient(#000 42%,transparent);
+    }
+}
+@media(max-width:760px) {
+    .fairy-site #world {--scene-art:url("../images/portals/fairy-city-mobile.webp");--scene-position:center;}
+    .fairy-site #about-world {--scene-art:url("../images/portals/fairy-workshop-mobile.webp");}
+    .fairy-site #temnaya-nav {--scene-art:url("../images/portals/temnaya-nav-scene-mobile.webp");}
+    .fairy-site #nav-tracks {--scene-art:url("../images/portals/fairy-bridge-mobile.webp");}
+    .shabas-world #world {--scene-art:url("../images/portals/shabas/eclipse-mobile.webp");}
+    .shabas-world #about-world {--scene-art:url("../images/portals/shabas/parlor-mobile.webp");}
+    .shabas-world #sumrachny-koven {--scene-art:url("../images/portals/shabas/red-nave-mobile.webp");}
+    .shabas-world #world-media {--scene-art:url("../images/portals/shabas/moon-archive-mobile.webp");}
+    .fairy-site :is(#world,#about-world,#temnaya-nav,#nav-tracks),.shabas-world :is(#world,#about-world,#sumrachny-koven,#world-media) {
+        --scene-shade:linear-gradient(180deg,#0a0a15a6,#090d1880 48%,#100c19ad);
+    }
+}
+@media(forced-colors:active) {
+    .fairy-site :is(#world,#about-world,#temnaya-nav,#nav-tracks),.shabas-world :is(#world,#about-world,#sumrachny-koven,#world-media) {
+        background:Canvas;border:1px solid CanvasText;box-shadow:none;
+    }
+}

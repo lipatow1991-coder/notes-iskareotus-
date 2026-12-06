@@ -1,5 +1,5 @@
 (() => {
-    const section = document.querySelector('#sumrachny-koven');
+    const section = document.querySelector('#world-media');
     const deck = document.querySelector('#fairy-deck');
     if (!section || !deck) return;
     const audio = deck.querySelector('audio');
