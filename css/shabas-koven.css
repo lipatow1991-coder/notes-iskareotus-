@@ -1,0 +1,70 @@
+/* Fog violet, dark steel, and a warm edge sampled from the album sleeve. */
+.shabas-koven .world-nav a {border-radius:7px 7px 2px 2px;}
+.shabas-koven .koven-album {
+    --koven-metal:#957b9c;
+    --koven-ink:#0e0a15;
+    --koven-violet:#e4b3fc;
+    max-width:1140px;
+    padding:clamp(1.2rem,5vw,3.8rem);
+    background:
+        radial-gradient(ellipse at 20% 10%,#3a224d 0%,transparent 55%),
+        radial-gradient(ellipse at 100% 90%,#45293555 0%,transparent 50%),
+        #110e18;
+    border:1px solid var(--koven-metal);
+    box-shadow:inset 0 0 0 3px #100c14,inset 0 0 0 4px #c2a2c92e,0 15px 32px #08050dc7;
+}
+.koven-heading {margin-bottom:clamp(1.15rem,3vw,2rem);}
+.koven-heading h2 {
+    color:#ffeffc;
+    font-size:clamp(2rem,6vw,4.35rem);line-height:1.03;
+    text-wrap:balance;text-shadow:0 2px #160a1b,0 0 21px #a16ece69;
+}
+.koven-album .koven-summary {color:#f3c5ed;}
+.koven-summary span {display:inline-block;margin:0 .38rem;color:#c39ae1;font-size:.62em;}
+.koven-layout {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.96fr);
+    gap:clamp(1.1rem,4vw,3.2rem);align-items:start;
+}
+.koven-cover {margin:0;padding:6px;border:1px solid #a583a9;position:relative;background:#160d1c;}
+.koven-cover::before {
+    content:"";position:absolute;inset:3px;border:1px solid #a277a855;pointer-events:none;
+    box-shadow:0 0 18px #a54eef4d;
+}
+.koven-cover img {display:block;width:100%;height:auto;}
+.koven-cover figcaption {
+    text-align:center;padding:.55rem .3rem .35rem;
+    font:700 .7rem/1.2 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;
+    color:#e3bedf;
+}
+.koven-tracklist h3 {
+    margin:0 0 .45rem;
+    color:#ffeaff;font:800 clamp(1.2rem,3vw,1.68rem)/1.14 var(--world-font);
+}
+.koven-tracklist ol {margin:0;padding:0;list-style:none;}
+.koven-tracklist li {
+    display:grid;grid-template-columns:2ch minmax(0,1fr) 4ch;gap:clamp(.48rem,2vw,.85rem);
+    align-items:baseline;padding:.54rem .62rem;
+    border-top:1px solid #a58caa34;
+    color:#fbf0fc;background:#180f20a6;
+    line-height:1.32;
+}
+.koven-tracklist li:nth-child(even) {background:#21152a9c;}
+.koven-tracklist li:last-child {border-bottom:1px solid #a58caa34;}
+.koven-no,.koven-tracklist time {font-variant-numeric:tabular-nums;color:#d8bde5;font-size:.8rem;}
+.koven-tracklist time {text-align:right;}
+.koven-track-title {min-width:0;}
+@media(max-width:720px) {
+    .shabas-koven .koven-album {margin-inline:1rem;}
+    .koven-layout {grid-template-columns:1fr;}
+    .koven-cover {max-width:420px;width:100%;margin-inline:auto;}
+    .koven-heading h2 {font-size:clamp(1.82rem,8vw,3.6rem);}
+}
+@media(max-width:390px) {
+    .shabas-koven .world-nav a {min-width:0;padding-inline:.23rem;font-size:.65rem;}
+}
+@media(forced-colors:active) {
+    .koven-cover::before {display:none;}
+    .koven-heading h2 {color:CanvasText;text-shadow:none;}
+    .koven-tracklist li,.koven-tracklist li:nth-child(even) {background:Canvas;color:CanvasText;border-color:CanvasText;}
+    .koven-tracklist time,.koven-no,.koven-cover figcaption {color:CanvasText;}
+}
