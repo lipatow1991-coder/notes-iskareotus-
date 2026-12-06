@@ -19,6 +19,8 @@
   <link rel="stylesheet" href="css/fairy-land.css?v=20261205-nav">
   <link rel="stylesheet" href="css/fairy-atmosphere.css?v=20261205">
   <link rel="stylesheet" href="css/fairy-album-cover.css?v=20261206">
+  <link rel="stylesheet" href="css/fairy-audio.css?v=20261206">
+  <script src="js/fairy-audio.js?v=20261206" defer></script>
 </head>
 <body class="world-page portal--fairy fairy-site">
   <a class="world-skip" href="#world">Перейти к содержанию</a>
@@ -27,6 +29,7 @@
       <a class="world-brand" href="./#projects">Другие миры</a>
       <a href="#world">Главная</a>
       <a href="#temnaya-nav">Альбом</a>
+      <a href="#nav-tracks">Треки</a>
       <a href="#about-world">О проекте</a>
     </nav>
   </header>
@@ -68,6 +71,7 @@
         <h2 id="nav-title">Тёмная <br>навь</h2>
         <p class="nav-album-label">Альбом FAIRY TALE LAND</p>
         <p>«Тёмная навь» показывает ночную сторону «Сказочного края». За последним освещённым теремом дорога ведёт к воротам в лесу. По эту сторону всё подчиняется схемам и проводам. По другую действуют правила старых сказок.</p>
+        <a class="portal-enter fairy-gem fairy-gem-ruby" href="#nav-tracks">Слушать и скачать <span aria-hidden="true" class="portal-arrow portal-arrow-down"></span></a>
       </div>
       <figure class="nav-album-cover">
         <img src="images/portals/temnaya-nav-cover-480.webp"
@@ -77,6 +81,63 @@
         <figcaption>Обложка альбома</figcaption>
       </figure>
       </div>
+    </section>
+    <div class="fairy-divider" aria-hidden="true"><i></i><b></b><i></i></div>
+    <section class="fairy-track-deck" id="nav-tracks" aria-labelledby="nav-tracks-title">
+      <header class="fairy-track-heading">
+        <p class="world-kicker">«Тёмная навь»</p>
+        <h2 id="nav-tracks-title">Слушать и скачать</h2>
+        <p>Выбери трек для прослушивания или скачай его в MP3.</p>
+      </header>
+      <div class="fairy-now-playing">
+        <p id="fairy-playback-status" role="status" aria-live="polite"></p>
+        <audio id="fairy-album-audio" controls preload="none" aria-label="Плеер альбома «Тёмная навь»" hidden></audio>
+      </div>
+      <ul class="fairy-track-list">
+        <li class="nav-track">
+          <div class="nav-track-name"><strong>Тёмная навь</strong><span>5:57</span></div>
+          <a class="portal-enter fairy-gem nav-track-play" data-track="Тёмная навь" href="music/temnaya-nav/temnaya-nav.mp3" aria-label="Слушать: Тёмная навь">Слушать</a>
+          <a class="portal-enter fairy-gem fairy-gem-ruby nav-track-download" href="music/temnaya-nav/temnaya-nav.mp3" download="Тёмная навь.mp3" aria-label="Скачать MP3: Тёмная навь">Скачать</a>
+        </li>
+        <li class="nav-track">
+          <div class="nav-track-name"><strong>Чёрнобог</strong><span>5:33</span></div>
+          <a class="portal-enter fairy-gem nav-track-play" data-track="Чёрнобог" href="music/temnaya-nav/chernobog.mp3" aria-label="Слушать: Чёрнобог">Слушать</a>
+          <a class="portal-enter fairy-gem fairy-gem-ruby nav-track-download" href="music/temnaya-nav/chernobog.mp3" download="Чёрнобог.mp3" aria-label="Скачать MP3: Чёрнобог">Скачать</a>
+        </li>
+        <li class="nav-track">
+          <div class="nav-track-name"><strong>Мара</strong><span>4:42</span></div>
+          <a class="portal-enter fairy-gem nav-track-play" data-track="Мара" href="music/temnaya-nav/mara.mp3" aria-label="Слушать: Мара">Слушать</a>
+          <a class="portal-enter fairy-gem fairy-gem-ruby nav-track-download" href="music/temnaya-nav/mara.mp3" download="Мара.mp3" aria-label="Скачать MP3: Мара">Скачать</a>
+        </li>
+        <li class="nav-track">
+          <div class="nav-track-name"><strong>Яга Виевна</strong><span>5:29</span></div>
+          <a class="portal-enter fairy-gem nav-track-play" data-track="Яга Виевна" href="music/temnaya-nav/yaga-vievna.mp3" aria-label="Слушать: Яга Виевна">Слушать</a>
+          <a class="portal-enter fairy-gem fairy-gem-ruby nav-track-download" href="music/temnaya-nav/yaga-vievna.mp3" download="Яга Виевна.mp3" aria-label="Скачать MP3: Яга Виевна">Скачать</a>
+        </li>
+        <li class="nav-track">
+          <div class="nav-track-name"><strong>Кощей Бесмертный</strong><span>5:44</span></div>
+          <a class="portal-enter fairy-gem nav-track-play" data-track="Кощей Бесмертный" href="music/temnaya-nav/koshchey-besmertny.mp3" aria-label="Слушать: Кощей Бесмертный">Слушать</a>
+          <a class="portal-enter fairy-gem fairy-gem-ruby nav-track-download" href="music/temnaya-nav/koshchey-besmertny.mp3" download="Кощей Бесмертный.mp3" aria-label="Скачать MP3: Кощей Бесмертный">Скачать</a>
+        </li>
+        <li class="nav-track">
+          <div class="nav-track-name"><strong>Змей Горыныч</strong><span>5:24</span></div>
+          <a class="portal-enter fairy-gem nav-track-play" data-track="Змей Горыныч" href="music/temnaya-nav/zmey-gorynych.mp3" aria-label="Слушать: Змей Горыныч">Слушать</a>
+          <a class="portal-enter fairy-gem fairy-gem-ruby nav-track-download" href="music/temnaya-nav/zmey-gorynych.mp3" download="Змей Горыныч.mp3" aria-label="Скачать MP3: Змей Горыныч">Скачать</a>
+        </li>
+        <li class="nav-track">
+          <div class="nav-track-name"><strong>Вий</strong><span>5:19</span></div>
+          <a class="portal-enter fairy-gem nav-track-play" data-track="Вий" href="music/temnaya-nav/viy.mp3" aria-label="Слушать: Вий">Слушать</a>
+          <a class="portal-enter fairy-gem fairy-gem-ruby nav-track-download" href="music/temnaya-nav/viy.mp3" download="Вий.mp3" aria-label="Скачать MP3: Вий">Скачать</a>
+        </li>
+        <li class="nav-track">
+          <div class="nav-track-name"><strong>Река Смородина</strong><span>5:57</span></div>
+          <a class="portal-enter fairy-gem nav-track-play" data-track="Река Смородина" href="music/temnaya-nav/reka-smorodina.mp3" aria-label="Слушать: Река Смородина">Слушать</a>
+          <a class="portal-enter fairy-gem fairy-gem-ruby nav-track-download" href="music/temnaya-nav/reka-smorodina.mp3" download="Река Смородина.mp3" aria-label="Скачать MP3: Река Смородина">Скачать</a>
+        </li>
+        <li class="nav-track nav-track-unavailable">
+          <div class="nav-track-name"><strong>Камень Алатыр</strong><span>Аудио пока недоступно</span></div>
+        </li>
+      </ul>
     </section>
     <div class="fairy-divider" aria-hidden="true"><i></i><b></b><i></i></div>
     <section class="fairy-about" id="about-world" aria-labelledby="about-world-title">
