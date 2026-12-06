@@ -1,0 +1,99 @@
+/* Locally hosted OFL fonts. No change to the artist seal or body copy. */
+@font-face {
+    font-family:Ponomar;
+    src:url("../fonts/shabas/ponomar-cyrillic.woff2") format("woff2");
+    font-style:normal;font-weight:400;font-display:swap;
+    unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+    font-family:Ponomar;
+    src:url("../fonts/shabas/ponomar-latin.woff2") format("woff2");
+    font-style:normal;font-weight:400;font-display:swap;
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+    font-family:UnifrakturMaguntia;
+    src:url("../fonts/shabas/unifraktur-maguntia.woff2") format("woff2");
+    font-style:normal;font-weight:400;font-display:swap;
+}
+.shabas-world {
+    --manuscript:"Ponomar",Georgia,"Times New Roman",serif;
+    --blackletter:"UnifrakturMaguntia",Georgia,"Times New Roman",serif;
+}
+.shabas-world .witch-hero h1 {
+    font-family:var(--blackletter);font-weight:400;font-synthesis:none;
+    font-size:clamp(2.4rem,6.3vw,6.6rem);line-height:1.08;letter-spacing:-.018em;
+    color:#f4e1ce;text-shadow:0 2px 2px #100814,0 0 8px #2b1539,0 0 17px #a171af87;
+}
+.shabas-world :is(.witch-hero-line,.witch-content h2,.koven-heading h2,.witch-dossier h3,.witch-sound-note h3,.witch-album-intro h3) {
+    font-family:var(--manuscript);font-weight:400;font-synthesis:none;
+    color:#ffebd7;letter-spacing:0;text-shadow:0 3px 3px #150b1b,0 0 10px #482741;
+}
+.shabas-world :is(.witch-content h2,.koven-heading h2) {
+    font-size:clamp(2.25rem,5.9vw,4.7rem);line-height:1.07;
+}
+.shabas-world .witch-hero-line {font-size:clamp(1.12rem,2.15vw,1.73rem);line-height:1.16;}
+.shabas-world :is(.witch-content h2,.koven-heading h2)::first-letter {
+    color:#ffe5bd;
+    text-shadow:0 2px 2px #1d0e1e,0 0 11px #a475ae82;
+    font-size:1.1em;
+}
+.shabas-world .world-nav a.potion-link,
+.shabas-world .world-footer .potion-link,
+.shabas-world .potion-link .potion-label {
+    font-family:var(--manuscript);font-weight:400;font-synthesis:none;
+}
+.shabas-world .world-nav a.potion-link,
+.shabas-world .world-footer .potion-link {font-size:clamp(1rem,1.43vw,1.2rem);line-height:1.06;}
+.shabas-world .potion-link .potion-label {font-size:1.1em;line-height:1.1;}
+.shabas-world .world-footer .potion-label {font-size:.93em;}
+@media(max-width:760px) {
+    .shabas-world .world-nav a.potion-link {font-size:clamp(.72rem,3vw,1rem);}
+    .shabas-world .world-nav .potion-link > span:not(.potion-liquid) {line-height:1.06;}
+    .shabas-world .witch-hero h1 {font-size:clamp(2.21rem,10.2vw,3.75rem);white-space:nowrap;}
+    .shabas-world :is(.witch-content h2,.koven-heading h2) {font-size:clamp(1.9rem,7.3vw,3rem);line-height:1.12;}
+}
+@media(forced-colors:active) {
+    .shabas-world :is(.witch-hero h1,.witch-hero-line,.witch-content h2,.koven-heading h2,.witch-dossier h3,.witch-sound-note h3,.witch-album-intro h3) {
+        color:CanvasText;text-shadow:none;
+    }
+    .shabas-world :is(.witch-content h2,.koven-heading h2)::first-letter {color:CanvasText;text-shadow:none;}
+}
+/* Between halls: wrought silver, old metal and iridescent stone.
+   Existing visibility-aware mist hook is retained for these passages. */
+.shabas-world .grimoire-bridge {
+    --glimmer:#9d62cb;position:relative;isolation:isolate;
+    width:min(86vw,820px);height:clamp(80px,14.5vw,168px);
+    display:grid;place-items:center;overflow:visible;
+    background:radial-gradient(ellipse at 50% 54%,color-mix(in srgb,var(--glimmer) 22%,transparent),transparent 71%);
+}
+.shabas-world .grimoire-bridge.castle-passage--2 {--glimmer:#b18bd0;}
+.shabas-world .grimoire-bridge.castle-passage--3 {--glimmer:#7dacc8;}
+.grimoire-bridge-art {
+    position:relative;z-index:1;display:block;
+    max-width:100%;width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none;
+    filter:drop-shadow(0 5px 8px #090610) drop-shadow(0 0 3px #a080b18c);
+}
+.grimoire-bridge-spark {
+    position:absolute;z-index:2;inset:15% 11%;opacity:.33;
+    background:
+        radial-gradient(circle at 13% 35%,#ffddfe 0 1px,#d7a0f55e 2px,transparent 6px),
+        radial-gradient(circle at 82% 62%,#d6e6ff 0 1px,#bc91e773 2px,transparent 7px),
+        radial-gradient(ellipse at 50% 29%,#f1e4ff49,transparent 5%);
+    pointer-events:none;
+}
+.grimoire-bridge .castle-fog {inset:13% 2% 6%;opacity:.65;}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    .grimoire-bridge.has-mist .grimoire-bridge-spark {animation:grimoire-sheen 5.8s ease-in-out infinite alternate;}
+    .grimoire-bridge.castle-passage--2 .grimoire-bridge-spark {animation-delay:-1.5s;}
+    .grimoire-bridge.castle-passage--3 .grimoire-bridge-spark {animation-delay:-3s;}
+    @keyframes grimoire-sheen {0%,100% {opacity:.23;} 58% {opacity:.86;}}
+}
+@media(forced-colors:active) {
+    .grimoire-bridge-art,.grimoire-bridge-spark {display:none;}
+    .shabas-world .grimoire-bridge {height:28px;border-bottom:1px solid CanvasText;background:Canvas;}
+}
+/* Typeset the wordmark to its actual column instead of the viewport;
+   the decorative blackletter capitals are wider than Georgia. */
+.shabas-world .witch-hero .world-intro {container-type:inline-size;}
+.shabas-world .witch-hero h1 {font-size:clamp(1.82rem,16.1cqi,5.85rem);white-space:nowrap;}
