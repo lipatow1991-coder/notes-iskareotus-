@@ -88,3 +88,61 @@
     .fairy-circuit .world-nav a:is(:focus-visible,[aria-current]) {outline:2px solid Highlight;outline-offset:-3px;}
     .circuit-junction {height:28px;}
 }
+
+/* The chip packages stay dark; each socket keeps its own colored current. */
+@media (forced-colors:none) {
+    .fairy-circuit .world-nav a {
+        --chip-ink:#9bf7e9;--chip-metal:#2a625e;--chip-phase:0s;
+        color:#effbf7;
+        background:linear-gradient(156deg,var(--chip-ink),var(--chip-metal) 22%,#101e2b 48%,var(--chip-metal) 76%,var(--chip-ink));
+    }
+    .fairy-circuit .world-nav .world-brand {
+        --chip-ink:#d1a2ff;--chip-metal:#68478a;--chip-phase:-2.15s;
+    }
+    .fairy-circuit .world-nav a[href="#world"] {
+        --chip-ink:#89ffff;--chip-metal:#2e7786;--chip-phase:-.42s;
+    }
+    .fairy-circuit .world-nav a[href="#about-world"] {
+        --chip-ink:#ffd18a;--chip-metal:#875f36;--chip-phase:-3.55s;
+    }
+    .fairy-circuit .world-nav a[href="#temnaya-nav"] {
+        --chip-ink:#ccfa77;--chip-metal:#597436;--chip-phase:-1.45s;
+    }
+    .fairy-circuit .world-nav a[href="#nav-tracks"] {
+        --chip-ink:#ff8d9c;--chip-metal:#864758;--chip-phase:-4.35s;
+    }
+    .fairy-circuit .world-nav a::before {
+        border-color:color-mix(in srgb,var(--chip-ink) 66%,#303a42);
+        background:
+            radial-gradient(circle at 11% 89%,var(--chip-ink) 0 2%,transparent 5%),
+            linear-gradient(160deg,#253541,#0a1420 65%,color-mix(in srgb,var(--chip-metal) 55%,#111b26));
+        box-shadow:inset 0 0 0 2px #0a1420,inset 0 0 8px color-mix(in srgb,var(--chip-ink) 43%,transparent);
+    }
+    .fairy-circuit .world-nav a::after {
+        background:
+            repeating-linear-gradient(90deg,var(--chip-ink) 0 2px,#151b28 2px 4px,transparent 4px 6px) 0 0 / 100% 4px no-repeat,
+            repeating-linear-gradient(90deg,var(--chip-ink) 0 2px,#151b28 2px 4px,transparent 4px 6px) 0 100% / 100% 4px no-repeat;
+        filter:drop-shadow(0 0 3px var(--chip-ink));
+        opacity:.84;
+    }
+    .fairy-circuit .world-nav a:is(:hover,:focus-visible,[aria-current]) {
+        color:#fff;background:linear-gradient(148deg,#eafff3,var(--chip-ink) 27%,var(--chip-metal) 62%,var(--chip-ink) 90%);
+    }
+    .fairy-circuit .world-nav a:is(:hover,:focus-visible,[aria-current])::before {
+        border-color:var(--chip-ink);
+        background:radial-gradient(ellipse at 50% 108%,var(--chip-metal),#091320 81%);
+        box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--chip-ink) 35%,#14212b),inset 0 0 12px color-mix(in srgb,var(--chip-ink) 60%,transparent);
+    }
+    .fairy-circuit .world-nav a:focus-visible::before {
+        border:2px solid #fff;box-shadow:inset 0 0 0 2px var(--chip-metal),inset 0 0 10px var(--chip-ink);
+    }
+}
+@media (forced-colors:none) and (prefers-reduced-motion:no-preference) {
+    .fairy-circuit .world-nav a::after {animation:chip-pulse 6s ease-in-out var(--chip-phase) infinite;}
+    .fairy-circuit .world-nav a:is(:hover,:focus-visible,[aria-current])::after {animation-play-state:paused;opacity:1;}
+    @keyframes chip-pulse {
+        0%,100% {opacity:.6;filter:drop-shadow(0 0 1px var(--chip-ink));}
+        42% {opacity:1;filter:drop-shadow(0 0 5px var(--chip-ink));}
+        67% {opacity:.76;filter:drop-shadow(0 0 2px var(--chip-ink));}
+    }
+}
