@@ -1,0 +1,141 @@
+@font-face {
+    font-family:"Russo One";src:url("../fonts/fairy-forge/RussoOne.woff") format("woff");
+    font-style:normal;font-weight:400;font-display:swap;
+}
+@font-face {
+    font-family:"Golos Text";src:url("../fonts/fairy-forge/GolosText.woff") format("woff");
+    font-style:normal;font-weight:400 900;font-display:swap;
+}
+.fairy-forge {
+    --font-panel:"Russo One","Golos Text",system-ui,sans-serif;
+    --font-reading:"Golos Text",system-ui,sans-serif;
+    --world-font:var(--font-panel);
+    --forge-rail:clamp(11px,1.8vw,24px);
+    --iron-edge:#83969a;
+    --iron-dark:#0a141d;
+    --iron-shadow:#01060c;
+    font-family:var(--font-reading);
+}
+.fairy-forge :is(.world-nav a,.portal-enter) {font-family:var(--font-panel);font-weight:400;letter-spacing:.005em;}
+.fairy-forge .world-header {
+    border-bottom:4px ridge #576970;
+    background:linear-gradient(180deg,#35434b,#182731 36%,#0c1620 63%,#26343d);
+}
+.fairy-forge .world-nav a {
+    border:1px solid #8b9d9e;border-radius:0 9px 0 4px;
+    box-shadow:inset 0 0 0 2px #080f18,inset 0 3px #9ebab52b,0 3px #04090e;
+}
+.fairy-forge .world-nav a::before {border-radius:0 6px;}
+.fairy-forge :is(.world-hero h1,.nav-album h2,.fairy-track-heading h2,.fairy-lore h2,.fairy-duo h3,.lore-card h4) {
+    font-family:var(--font-panel);font-weight:400;
+    font-synthesis:none;
+}
+.fairy-forge .world-kicker {font-family:var(--font-reading);font-weight:800;}
+.fairy-forge .world-hero h1 {
+    font-size:clamp(2.25rem,6.4vw,5.45rem);letter-spacing:-.037em;
+    color:#e9f4f5;text-shadow:0 2px #151e29,2px 3px #15434e,0 0 19px #8ff8ff41;
+}
+.fairy-forge .fairy-russian {font:400 clamp(1rem,2.7vw,1.6rem)/1.15 var(--font-panel);letter-spacing:.07em;}
+.fairy-forge .nav-album h2 {font-size:clamp(2.4rem,5.8vw,5rem);letter-spacing:-.035em;}
+.fairy-forge .fairy-lore h2 {font-size:clamp(1.7rem,4.3vw,3.4rem);letter-spacing:-.02em;}
+.fairy-forge .lore-card h3 {font-family:var(--font-panel);font-weight:400;}
+.fairy-forge .lore-journey-title {margin-top:1.35em;font-size:clamp(1.34rem,2.8vw,1.8rem);}
+.fairy-forge .fairy-lore-head p:not(.world-kicker),.fairy-forge .fairy-lore-outro {max-width:72ch;}
+.fairy-forge .lore-card p + p {margin-top:.8em;}
+.fairy-forge .fairy-realms .lore-card p {max-width:35ch;}
+.fairy-forge .fairy-realms .lore-card strong {color:#fff;}
+.fairy-forge .fairy-realms .lore-card {align-content:start;}
+.fairy-forge .fairy-hero-grid {padding-inline:clamp(2.1rem,5.5vw,5.8rem);}
+.fairy-forge .fairy-lore {margin-bottom:0;}
+/* Cast slab, cut-back lip, recessed wiring and inlaid lozenge rail. */
+.fairy-forge .fairy-frame {
+    --forge-woven:url("../images/portals/forge/woven-steel.svg");
+    --forge-horizontal:
+        linear-gradient(180deg,#65787b 0%,#293941 12%,#101a24 28%,#6b858b 31%,#24343f 41%,#0f1921 58%,#4f666d 72%,#9faeaa 76%,#3c4c54 82%,#0d171f 98%);
+    --forge-vertical:
+        linear-gradient(90deg,#65787b 0%,#293941 12%,#101a24 28%,#6b858b 31%,#24343f 41%,#0f1921 58%,#4f666d 72%,#9faeaa 76%,#3c4c54 82%,#0d171f 98%);
+    border:1px solid var(--iron-edge);
+    box-shadow:inset 0 0 0 calc(var(--forge-rail) + 2px) #07131a,
+               inset 0 0 0 calc(var(--forge-rail) + 3px) color-mix(in srgb,var(--frame-lume) 46%,transparent),
+               0 7px 18px #000b,0 0 11px #52778035;
+}
+.fairy-forge .fairy-frame::before {
+    inset:0;
+    background:
+        linear-gradient(#0000,var(--frame-lume),#0000) 6px 0/2px 100%,
+        linear-gradient(#0000,var(--frame-lume),#0000) calc(100% - 6px) 0/2px 100%,
+        var(--forge-vertical) 0 0/var(--forge-rail) 100%,
+        var(--forge-vertical) 100% 0/var(--forge-rail) 100%;
+    background-repeat:no-repeat;
+}
+.fairy-forge .fairy-frame::after {
+    inset:0;
+    background:
+        var(--forge-woven) 0 2px/42px min(60%,11px) repeat-x,
+        var(--forge-woven) 0 calc(100% - 2px)/42px min(60%,11px) repeat-x,
+        linear-gradient(90deg,#0000,var(--frame-lume),#0000) 0 5px/100% 2px no-repeat,
+        linear-gradient(90deg,#0000,var(--frame-lume),#0000) 0 calc(100% - 5px)/100% 2px no-repeat,
+        var(--forge-horizontal) 0 0/100% var(--forge-rail) no-repeat,
+        var(--forge-horizontal) 0 100%/100% var(--forge-rail) no-repeat;
+}
+.fairy-forge .fairy-frame i {
+    width:clamp(58px,11vw,164px);
+    background-image:url("../images/portals/forge/cast-corner.svg");
+    filter:drop-shadow(1px 3px 3px #030609) drop-shadow(0 0 4px #72c7c83c);
+}
+.fairy-forge .fairy-frame--nav i {filter:sepia(.3) hue-rotate(343deg) drop-shadow(1px 3px 3px #030609);}
+.fairy-forge .fairy-frame--workshop i {filter:sepia(.23) drop-shadow(1px 3px 3px #030609);}
+.fairy-forge .fairy-frame b {
+    width:clamp(10px,1.4vw,19px);border:2px ridge #b1c5bd;
+    box-shadow:0 0 0 2px #0e1e29,0 0 10px var(--frame-lume);
+}
+.fairy-forge .fairy-frame b:nth-last-child(2) {top:calc(var(--forge-rail) * .18);}
+.fairy-forge .fairy-frame b:last-child {bottom:calc(var(--forge-rail) * .18);}
+.fairy-forge .fairy-divider {width:clamp(130px,61vw,760px);gap:.65rem;}
+.fairy-forge .fairy-divider i {height:6px;background:linear-gradient(0deg,#101c24,#6d8284 33%,#1d3440 65%,#45595b);}
+.fairy-forge .fairy-divider b {border:2px ridge #c4a178;box-shadow:0 0 0 2px #152735,0 0 12px #ebb46b8a;}
+/* The smaller mounts echo the same hardware without cutting into the art. */
+.fairy-forge :is(.lore-card,.nav-track,.nav-album-cover,.fairy-lore-profile,.fairy-now-playing:has(audio:not([hidden]))) {
+    border-style:solid;border-radius:1px 12px 1px 1px;
+    border-width:2px 4px 4px 2px;
+    border-right-color:#3c515b;border-bottom-color:#263740;
+    box-shadow:inset 0 0 0 2px #0b141c,inset 0 0 0 3px #5c777f5e,0 5px 13px #02080d8a;
+}
+.fairy-forge .lore-card,.fairy-forge .nav-track {
+    background-image:
+        url("../images/portals/forge/woven-steel.svg"),
+        radial-gradient(ellipse at 100% 0,#3653618b,transparent 60%),
+        linear-gradient(145deg,#142632,#0a151e 72%,#192a35);
+    background-position:right 5px top 3px,0 0,0 0;
+    background-size:48px 14px,100% 100%,100% 100%;
+    background-repeat:no-repeat;
+}
+.fairy-forge .nav-track {padding:8px 6px 6px;}
+.fairy-forge .world-portrait {
+    outline:2px solid #8ca5a7;outline-offset:2px;
+    box-shadow:0 0 0 6px #192a33,0 0 0 7px #07101a,0 0 22px #7bfbfc65;
+}
+.fairy-forge .fairy-now-playing:has(audio:not([hidden])) {top:65px;}
+.fairy-forge .fairy-lore-profile {background-color:#10202b;}
+@media(max-width:680px) {
+    .fairy-forge .fairy-hero-grid {padding:1.7rem 1.2rem;}
+    .fairy-forge .world-hero h1 {font-size:clamp(1.82rem,8.5vw,3.35rem);}
+    .fairy-forge .nav-album h2 {font-size:clamp(2rem,9.1vw,3.65rem);}
+    .fairy-forge :is(.fairy-lore-inner,.nav-album-layout) {padding-inline:1.35rem;}
+    .fairy-forge .fairy-track-deck {padding-inline:1.02rem;}
+    .fairy-forge .fairy-frame::after {background-size:37px 7px,37px 7px,100% 1px,100% 1px,100% var(--forge-rail),100% var(--forge-rail);}
+    .fairy-forge .nav-track .portal-enter {font-size:.68rem; padding-inline:.26rem;}
+    .fairy-forge .fairy-realms .lore-card {grid-template-columns:34px minmax(0,1fr);align-items:start;}
+}
+@media (max-width:350px) {
+    .fairy-forge .world-nav a {font-family:var(--font-reading);font-weight:800;font-size:.65rem;}
+    .fairy-forge .nav-track .portal-enter {font-family:var(--font-reading);font-weight:700;}
+    .fairy-forge .nav-track {padding-inline:4px;}
+}
+@media(forced-colors:active) {
+    .fairy-forge .fairy-frame {display:none;}
+    .fairy-forge :is(.lore-card,.nav-track,.nav-album-cover,.fairy-lore-profile,.world-nav a) {
+        background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none;
+    }
+    .fairy-forge :is(.world-hero h1,.nav-album h2,.fairy-track-heading h2,.lore-card strong) {color:CanvasText;text-shadow:none;}
+}
