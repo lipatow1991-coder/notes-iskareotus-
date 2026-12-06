@@ -1,0 +1,90 @@
+/* Current runs along a shared ribbon at the top, then through three different junctions. */
+.fairy-circuit .world-header {
+    --ribbon:#7aaba9;
+    background:
+        repeating-linear-gradient(90deg,#0a151c00 0 26px,#6ea8ab38 26px 28px,#0b141e00 28px 38px) bottom 2px left / 100% 6px no-repeat,
+        linear-gradient(180deg,#344953,#1d303a 28%,#0b1720 72%,#154148 76%,#0b151b 79%,#657a78 88%,#1c262f 92%);
+    border-bottom:2px solid #7c9693;
+}
+.fairy-circuit .world-header::after {
+    content:""; position:absolute; inset:auto 0 2px; height:2px; pointer-events:none;
+    background:linear-gradient(90deg,#1c5758,#74ddd0 25%,#315e62 41%,#b0ece0 63%,#234f57);
+    box-shadow:0 0 5px #52c9bb6e;
+}
+.fairy-circuit .world-nav {
+    position:relative; padding-block:.4rem .54rem; gap:clamp(.28rem,1vw,.8rem);
+}
+.fairy-circuit .world-nav a {
+    border:0; border-radius:0; min-height:48px; position:relative; isolation:isolate;
+    padding:.41rem .87rem .47rem; box-shadow:none; 
+    background:linear-gradient(154deg,#899d9a,#2f4751 38%,#0d1720 63%,#678278);
+    clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);
+}
+.fairy-circuit .world-nav a::before {
+    content:"";position:absolute;z-index:-1;pointer-events:none;inset:5px;
+    border:1px solid #82a19d;border-radius:0; 
+    background:
+        radial-gradient(circle at 15% 89%,#72bfb1 0 2%,transparent 4%),
+        linear-gradient(160deg,#233844,#0c1721 74%,#162f33);
+    box-shadow:inset 0 0 0 2px #101c23,inset 0 -2px #d5ffed24;
+    clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px);
+}
+.fairy-circuit .world-nav a::after {
+    content:"";position:absolute;pointer-events:none;inset:0 16%;
+    background:
+        repeating-linear-gradient(90deg,#d9bb79 0 2px,#17272e 2px 4px,transparent 4px 6px) 0 0 / 100% 4px no-repeat,
+        repeating-linear-gradient(90deg,#d9bb79 0 2px,#17272e 2px 4px,transparent 4px 6px) 0 100% / 100% 4px no-repeat;
+    opacity:.88;
+}
+.fairy-circuit .world-nav a:is(:hover,:focus-visible,[aria-current]) {color:#eafff5;background:#89dec8;}
+.fairy-circuit .world-nav a:is(:hover,:focus-visible,[aria-current])::before {
+    border-color:#b3fbe1;background:radial-gradient(ellipse at 50% 100%,#245a5a,#10222d 80%);
+}
+.fairy-circuit .world-nav a:focus-visible::before {box-shadow:inset 0 0 0 2px #bdffe5;}
+.fairy-circuit .fairy-now-playing:has(audio:not([hidden])) {top:69px;}
+.circuit-junction {
+    --wire-a:#68e3ef;--wire-b:#ffc27b;--node:#b2f3e5;
+    display:grid;place-items:center;
+    position:relative;pointer-events:none;isolation:isolate;
+    width:min(75vw,580px);height:clamp(62px,8.6vw,108px);margin:0 auto;
+}
+.circuit-grove {--wire-a:#edaa81;--wire-b:#c4f57a;--node:#dffff3;}
+.circuit-ember {--wire-a:#a7ef62;--wire-b:#fd906b;--node:#ffb895;}
+.circuit-junction svg {display:block;width:100%;height:100%;overflow:visible;}
+.circuit-junction path {vector-effect:non-scaling-stroke;}
+.circuit-junction .wire-jacket {stroke:#263843;stroke-width:9px;}
+.circuit-junction .wire-core {stroke:var(--wire-a);stroke-width:3px;opacity:.72;}
+.circuit-junction .wire-1 {stroke:var(--wire-b);}
+.circuit-junction .wire-2 {stroke:var(--node);stroke-width:2px;opacity:.78;}
+.circuit-junction .junction-pins {stroke:#b6af87;stroke-width:2px;fill:none;}
+.circuit-junction .junction-shell {stroke:#91a9a6;stroke-width:1.5px;fill:#172933;}
+.circuit-junction .junction-etch {stroke:var(--node);stroke-width:1.2px;fill:none;}
+.circuit-junction .junction-contact {fill:var(--wire-b);}
+.circuit-junction .wire-impulse {opacity:0;stroke:var(--wire-a);stroke-width:3.65px;stroke-dasharray:8 92;}
+.circuit-junction .impulse-1 {stroke:var(--wire-b);}
+.circuit-junction .impulse-2 {stroke:#f4fff1;stroke-width:2.15px;}
+@media(prefers-reduced-motion:no-preference) {
+    .circuit-junction.is-energized .wire-impulse {
+        opacity:1;animation:circuit-current 2.6s linear infinite;
+        filter:drop-shadow(0 0 3px currentColor);
+    }
+    .circuit-junction.is-energized .impulse-1 {animation-delay:-1.02s;}
+    .circuit-junction.is-energized .impulse-2 {animation-delay:-1.72s;}
+    @keyframes circuit-current {from{stroke-dashoffset:100;}to{stroke-dashoffset:0;}}
+}
+@media(max-width:680px) {
+    .fairy-circuit .world-nav {padding-block:4px 6px;gap:.27rem;}
+    .fairy-circuit .world-nav a {padding-inline:.45rem;min-height:45px;}
+    .fairy-circuit .fairy-now-playing:has(audio:not([hidden])) {top:61px;}
+    .circuit-junction .wire-jacket {stroke-width:6px;}
+    .circuit-junction .wire-core {stroke-width:2px;}
+}
+@media(max-width:355px) {
+    .fairy-circuit .world-nav a {padding-inline:.36rem;}
+}
+@media(forced-colors:active) {
+    .fairy-circuit .world-header::after,.circuit-junction svg,.fairy-circuit .world-nav a::before,.fairy-circuit .world-nav a::after {display:none;}
+    .fairy-circuit .world-nav a {color:CanvasText;background:Canvas;border:1px solid CanvasText;clip-path:none;}
+    .fairy-circuit .world-nav a:is(:focus-visible,[aria-current]) {outline:2px solid Highlight;outline-offset:-3px;}
+    .circuit-junction {height:28px;}
+}
