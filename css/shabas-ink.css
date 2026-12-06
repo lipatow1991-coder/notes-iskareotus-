@@ -1,0 +1,86 @@
+/* Black engraved keyline, solid warm red and bright violet against dark ink.
+   The illuminated font is reserved for display; paragraphs get genuinely bold text. */
+.shabas-world {
+    --ink-outline:#060407;--ink-red:#ff858e;--ink-violet:#e3b4ff;
+    --ink-red-copy:#ffb7bf;--ink-violet-copy:#ead0ff;--ink-card:#150b1b;
+}
+.shabas-world .witch-hero h1,
+.shabas-world :is(.witch-content h2,.koven-heading h2,.witch-dossier h3,.witch-sound-note h3,.witch-album-intro h3),
+.shabas-world .witch-hero-line {
+    font-weight:700;font-synthesis:weight;paint-order:stroke fill;
+    -webkit-text-stroke:var(--ink-edge,clamp(2px,.58vw,6px)) var(--ink-outline);
+    color:var(--ink-red);
+    text-shadow:0 2px 1px #000,0 4px 6px #000,0 0 12px #08050a;
+}
+.shabas-world .witch-hero h1 {
+    --ink-edge:clamp(2.7px,.73vw,8px);
+    font-size:clamp(1.79rem,15.3cqi,5.68rem);
+    text-shadow:0 3px 1px #020104,0 6px 5px #060308,0 0 12px #0d0611;
+}
+.shabas-world .witch-hero h1 span:first-child {color:var(--ink-violet);}
+.shabas-world .witch-hero-line,.shabas-world .koven-heading h2,.shabas-world .witch-gallery h2 {
+    color:var(--ink-violet);
+}
+.shabas-world :is(.witch-hero-line,.witch-dossier h3,.witch-sound-note h3,.witch-album-intro h3) {
+    --ink-edge:clamp(1.25px,.26vw,2.8px);
+}
+.shabas-world :is(.witch-content h2,.koven-heading h2)::first-letter {color:var(--ink-violet);text-shadow:inherit;}
+.shabas-world :is(.koven-heading h2,.witch-gallery h2)::first-letter {color:var(--ink-red);}
+.shabas-world :is(.witch-dossier.witch-ruby h3,.witch-sound-note h3) {color:var(--ink-violet);}
+.shabas-world .witch-section :is(.world-kicker,.koven-summary) {
+    color:var(--ink-violet-copy);font-weight:800;text-shadow:0 1px 2px black,0 0 4px black;
+}
+.shabas-world .world-nav a.potion-link > span:not(.potion-liquid),
+.shabas-world .potion-link .potion-label {
+    color:var(--ink-red-copy);font-weight:700;font-synthesis:weight;paint-order:stroke fill;
+    -webkit-text-stroke:1.45px var(--ink-outline);
+    text-shadow:0 1px 1px #000,0 0 3px #030204,0 0 5px #030204;
+}
+.shabas-world .world-nav a.potion-link:nth-child(odd) > span:not(.potion-liquid),
+.shabas-world a:is(.potion-violet,.potion-blue) .potion-label {color:var(--ink-violet-copy);}
+.shabas-world .potion-liquid::after {
+    background:radial-gradient(ellipse at 50% 51%,#0e0713e8 10%,#100713bc 43%,transparent 76%),
+      radial-gradient(ellipse at 50% 12%,#fff9ef31,transparent 31%);
+}
+.shabas-world .witch-hero .world-lead,
+.shabas-world .witch-content .witch-story,
+.shabas-world .witch-dossier p:last-child,
+.shabas-world .witch-sound-note p,
+.shabas-world .witch-album-intro p {
+    color:var(--ink-red-copy);font-weight:700;line-height:1.62;
+    text-shadow:0 1px #050306,0 0 3px #050306;
+}
+.shabas-world .witch-hero .world-lead {
+    padding:.72rem .86rem;border-left:2px solid #ad657c;
+    background:linear-gradient(120deg,#120b17f5,#1b1024f2);border-radius:0 6px 6px 0;
+}
+.shabas-world .witch-content .witch-story {
+    background:linear-gradient(127deg,#100a16f7,#201129f4);
+    padding:.7em .9em;border-left:2px solid #a9719e;
+}
+.shabas-world .witch-dossier,
+.shabas-world .witch-sound-note,
+.shabas-world .witch-album-intro {
+    background:linear-gradient(132deg,#231327f5,#130b19fa 63%,#1e1125f7);
+}
+.shabas-world .witch-content .witch-story:nth-of-type(3),
+.shabas-world .witch-dossier.witch-ruby p:last-child,
+.shabas-world .witch-sound-note p,
+.shabas-world .witch-album-intro p {color:var(--ink-violet-copy);}
+@media(max-width:760px) {
+    .shabas-world .world-nav a.potion-link > span:not(.potion-liquid) {-webkit-text-stroke:1.15px var(--ink-outline);}
+    .shabas-world .witch-hero .world-lead {padding:.64rem .67rem;font-size:.95rem;}
+}
+@media(forced-colors:active) {
+    .shabas-world .witch-hero h1,
+    .shabas-world .witch-hero h1 span:first-child,
+    .shabas-world :is(.witch-content h2,.koven-heading h2,.witch-dossier h3,.witch-sound-note h3,.witch-album-intro h3,.witch-hero-line),
+    .shabas-world :is(.witch-content h2,.koven-heading h2)::first-letter,
+    .shabas-world .world-nav a.potion-link > span:not(.potion-liquid),
+    .shabas-world .potion-link .potion-label,
+    .shabas-world .witch-section :is(.world-kicker,.koven-summary),
+    .shabas-world .witch-hero .world-lead,.shabas-world .witch-content .witch-story,
+    .shabas-world .witch-dossier p:last-child,.shabas-world .witch-sound-note p,.shabas-world .witch-album-intro p {
+        color:CanvasText;text-shadow:none;-webkit-text-stroke:0;background:Canvas;
+    }
+}
