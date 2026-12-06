@@ -1,0 +1,146 @@
+/* A thorn wreath around a glass well of potion. Its liquid is decorative:
+   lettering and focus rings remain independent of the animated layers. */
+.shabas-world {
+    --potion-header-clearance:76px;
+}
+.shabas-world .world-nav {
+    gap:clamp(.22rem,1.05vw,.7rem);
+    padding:.27rem clamp(.25rem,1.3vw,.95rem) .35rem;
+}
+.shabas-world .potion-link {
+    --brew-dark:#231034;--brew-mid:#7041ac;--brew-bright:#ec78ff;--brew-glint:#f9ddff;
+    --potion-delay:0s;
+    position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
+    text-decoration:none;min-width:0;min-height:62px;
+    border:0;border-radius:36%;background:none;color:#fff7f4;text-align:center;
+    box-shadow:none;text-shadow:0 1px 2px #100a15,0 0 4px #140916,0 0 8px #130c13;
+    clip-path:none;
+}
+.shabas-world .potion-green {--brew-dark:#152815;--brew-mid:#3b7c29;--brew-bright:#a6fa42;--brew-glint:#dcff9e;--potion-delay:-.8s;}
+.shabas-world .potion-blue {--brew-dark:#102b31;--brew-mid:#287f87;--brew-bright:#57f7cf;--brew-glint:#b2ffe9;--potion-delay:-1.65s;}
+.shabas-world .potion-amber {--brew-dark:#342210;--brew-mid:#97742a;--brew-bright:#f9e33e;--brew-glint:#fff6a6;--potion-delay:-2.5s;}
+.shabas-world .potion-pink {--brew-dark:#3c112b;--brew-mid:#973256;--brew-bright:#ff6697;--brew-glint:#ffd0db;--potion-delay:-3.25s;}
+.shabas-world .world-nav .potion-link {
+    min-width:clamp(104px,10.4vw,152px);padding:.54rem clamp(.8rem,1.6vw,1.45rem);
+    font:700 clamp(.79rem,1.25vw,1.02rem)/1.02 Georgia,"Times New Roman",serif;
+    gap:.28rem;
+}
+.shabas-world .world-nav .world-brand {min-width:clamp(130px,14vw,179px);}
+.shabas-world :is(.witch-actions,.witch-album-intro) a.potion-link,
+.shabas-world .world-footer .potion-link {min-height:58px;padding:.6rem 1.4rem;gap:.4rem;}
+.shabas-world .world-footer .potion-link {font:700 .86rem/1.15 Georgia,serif;min-width:126px;}
+.shabas-world .world-footer {gap:.32rem .8rem;}
+.shabas-world .potion-link::before,.shabas-world .world-nav a.potion-link::before {content:none;}
+.shabas-world .potion-link::after,.shabas-world .world-nav a.potion-link::after {
+    content:"";position:absolute;inset:0;z-index:3;
+    border:0;border-radius:0;opacity:1;animation:none;pointer-events:none;
+    background:url("../images/portals/shabas/thorn-ring.svg") center/100% 100% no-repeat;
+    filter:drop-shadow(0 1px 1px #100713) drop-shadow(0 0 2px #bc334649);
+}
+.shabas-world .potion-link > :is(.castle-nav-art,.castle-button-art,.portal-arrow,span:not(.potion-liquid)) {
+    z-index:2;position:relative;pointer-events:none;
+}
+.shabas-world .potion-link :is(.castle-nav-art,.castle-button-art) {width:1.15rem;height:1.15rem;}
+.potion-liquid {
+    position:absolute;z-index:0;inset:10px 8.2% 11px;overflow:hidden;pointer-events:none;
+    border-radius:42% / 49%;border:1px solid var(--brew-mid);
+    transform:translateZ(0);
+    background:
+      radial-gradient(ellipse at 38% 144%,var(--brew-bright),var(--brew-mid) 48%,transparent 80%),
+      linear-gradient(166deg,var(--brew-mid) -30%,var(--brew-dark) 57%,var(--brew-mid));
+    box-shadow:inset 0 1px 4px #170e18d9,inset 0 -1px 2px var(--brew-glint),0 0 9px color-mix(in srgb,var(--brew-bright) 33%,transparent);
+}
+.potion-liquid::before,.potion-liquid::after {content:"";position:absolute;inset:0;pointer-events:none;}
+.potion-liquid::before {
+    inset:21% -24% -29%;
+    border-radius:39% 58% 37% 52% / 26% 41% 27% 39%;
+    border-top:2px solid var(--brew-glint);
+    background:radial-gradient(ellipse at 60% 15%,var(--brew-bright),var(--brew-mid) 38%,transparent 77%);
+    opacity:.77;transform:translate(-9%,21%) rotate(-4deg);
+}
+.potion-liquid::after {
+    z-index:1;background:
+        radial-gradient(ellipse at 50% 48%,#110b18ad 8%,#100a16a3 40%,transparent 74%),
+        radial-gradient(ellipse at 51% 12%,#fff9ef50,transparent 29%);
+}
+.potion-liquid i {
+    position:absolute;bottom:12%;left:22%;display:block;
+    width:.35rem;height:.35rem;border:1px solid var(--brew-glint);border-radius:50%;
+    background:radial-gradient(circle at 34% 26%,#fff8,transparent 66%);
+    opacity:.77;box-shadow:0 0 4px var(--brew-bright);
+}
+.potion-liquid i:nth-child(2){left:74%;bottom:26%;width:.45rem;height:.45rem;--rise-shift:-1.4s;}
+.potion-liquid i:nth-child(3){left:84%;bottom:9%;width:.26rem;height:.26rem;--rise-shift:-2.6s;}
+.shabas-world .potion-link:is(:hover,[aria-current],:focus-visible) .potion-liquid {
+    border-color:var(--brew-glint);box-shadow:inset 0 0 6px var(--brew-bright),0 0 10px color-mix(in srgb,var(--brew-bright) 49%,transparent);
+}
+.shabas-world .potion-link:focus-visible {outline:2px solid #fff6d2;outline-offset:1px;}
+.shabas-world .potion-link:active .potion-liquid::before {border-top-width:3px;opacity:.98;}
+.shabas-world .witch-wave.has-selection {top:var(--potion-header-clearance);}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none) {
+    .witch-awake .world-nav .potion-liquid::before,.witch-awake .world-nav .potion-liquid i,
+    .witch-awake .potion-link:is(:hover,:focus-visible) .potion-liquid::before,
+    .witch-awake .potion-link:is(:hover,:focus-visible) .potion-liquid i {
+        animation-duration:5.3s;animation-delay:var(--potion-delay);animation-iteration-count:infinite;
+    }
+    .witch-awake .world-nav .potion-liquid::before,.witch-awake .potion-link:is(:hover,:focus-visible) .potion-liquid::before {
+        animation-name:potion-simmer;animation-timing-function:ease-in-out;
+    }
+    .witch-awake .world-nav .potion-liquid i,.witch-awake .potion-link:is(:hover,:focus-visible) .potion-liquid i {
+        animation-name:potion-rise;animation-timing-function:linear;
+        animation-delay:calc(var(--potion-delay) + var(--rise-shift,0s));
+    }
+    @keyframes potion-simmer {
+        0%,100%{transform:translate(-9%,21%) rotate(-4deg);}
+        50%{transform:translate(6%,14%) rotate(4deg);}
+    }
+    @keyframes potion-rise {
+        0%{transform:translate(0,0) scale(.5);opacity:0;}
+        20%,60%{opacity:.82;}
+        100%{transform:translate(4px,-29px) scale(1.1);opacity:0;}
+    }
+}
+@media(max-width:760px) {
+    .shabas-world {--potion-header-clearance:65px;}
+    .shabas-world .world-nav {
+        display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:.17rem .2rem .25rem;gap:.15rem;
+    }
+    .shabas-world .world-nav .potion-link {
+        width:100%;min-width:0;min-height:56px;gap:.04rem;
+        padding:.34rem .1rem;font-size:clamp(.58rem,2.48vw,.85rem);white-space:normal;
+        overflow-wrap:normal;
+    }
+    .shabas-world .world-nav .potion-link > span:not(.potion-liquid) {max-width:84%;line-height:1.02;}
+    .shabas-world .world-nav .potion-link .castle-nav-art {width:.94rem;height:.94rem;}
+    .shabas-world .world-nav .potion-liquid {inset:7px 9% 9px;}
+    .shabas-world :is(.witch-actions,.witch-album-intro) a.potion-link {padding-inline:1.05rem;}
+    .shabas-world .world-footer .potion-link {min-height:48px;}
+}
+@media(forced-colors:active) {
+    .shabas-world .potion-link::after,.shabas-world .world-nav a.potion-link::after,.shabas-world .potion-liquid {display:none;}
+    .shabas-world .potion-link {color:LinkText;background:Canvas;border:1px solid LinkText;border-radius:5px;text-shadow:none;}
+    .shabas-world .potion-link:is(:focus-visible,[aria-current]) {outline:2px solid Highlight;outline-offset:1px;}
+}
+
+.shabas-world .portal-enter.potion-link:has(.castle-button-art),
+.shabas-world .portal-enter.potion-link:has(.castle-button-art):is(:hover,:focus-visible) {
+    background:transparent;border:0;border-radius:36%;box-shadow:none;color:#fff7f4;
+}
+@media(forced-colors:active) {
+    .shabas-world .portal-enter.potion-link:has(.castle-button-art) {
+        background:Canvas;color:LinkText;border:1px solid LinkText;
+    }
+}
+/* Replace the old cut-metal plates rather than drawing a wreath over them. */
+.shabas-world .world-nav a.potion-link {
+    border:0;border-radius:36%;background:none;box-shadow:none;clip-path:none;
+    color:#fff9f4;
+}
+.shabas-world .potion-link > :is(.castle-nav-art,.castle-button-art,.portal-arrow,span:not(.potion-liquid)) {
+    z-index:4;
+}
+@media(forced-colors:active) {
+    .shabas-world .world-nav a.potion-link {
+        color:LinkText;background:Canvas;border:1px solid LinkText;border-radius:5px;
+    }
+}

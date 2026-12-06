@@ -24,16 +24,17 @@
   <script src="js/shabas-castle.js?v=1" defer></script>
   <link rel="stylesheet" href="css/shabas-castle.css?v=1">
   <link rel="stylesheet" href="css/shabas-ornate.css?v=2">
+  <link rel="stylesheet" href="css/shabas-potions.css?v=1">
 </head>
 <body class="world-page portal--shabash shabas-koven shabas-world">
   <a class="world-skip" href="#world">Перейти к содержанию</a>
   <header class="world-header">
     <nav class="world-nav" aria-label="Навигация S-HABAS-H">
-      <a class="world-brand" href="./#projects"><svg class="castle-nav-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#gate"/></svg><span>Другие миры</span></a>
-      <a href="#world"><svg class="castle-nav-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#tree"/></svg><span>Главная</span></a>
-      <a href="#about-world"><svg class="castle-nav-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#web"/></svg><span>О мире</span></a>
-      <a href="#sumrachny-koven"><svg class="castle-nav-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#bones"/></svg><span>Альбом</span></a>
-      <a href="#world-media"><svg class="castle-nav-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#raven"/></svg><span>Треки</span></a>
+      <a class="potion-link potion-violet world-brand" href="./#projects"><span class="potion-liquid" aria-hidden="true"><i></i><i></i><i></i></span><svg class="castle-nav-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#gate"/></svg><span>Другие миры</span></a>
+      <a class="potion-link potion-green" href="#world"><span class="potion-liquid" aria-hidden="true"><i></i><i></i><i></i></span><svg class="castle-nav-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#tree"/></svg><span>Главная</span></a>
+      <a class="potion-link potion-blue" href="#about-world"><span class="potion-liquid" aria-hidden="true"><i></i><i></i><i></i></span><svg class="castle-nav-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#web"/></svg><span>О мире</span></a>
+      <a class="potion-link potion-amber" href="#sumrachny-koven"><span class="potion-liquid" aria-hidden="true"><i></i><i></i><i></i></span><svg class="castle-nav-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#bones"/></svg><span>Альбом</span></a>
+      <a class="potion-link potion-pink" href="#world-media"><span class="potion-liquid" aria-hidden="true"><i></i><i></i><i></i></span><svg class="castle-nav-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#raven"/></svg><span>Треки</span></a>
     </nav>
   </header>
   <main>
@@ -46,8 +47,8 @@
           <p class="witch-hero-line">Здесь боятся не темноты. Здесь боятся рассвета.</p>
           <p class="world-lead">Ночью в замке играют, смеются и принимают молодых ведьм в ковен. Утром за ворота лучше не выходить.</p>
           <div class="witch-actions">
-            <a class="portal-enter" href="#about-world"><svg class="castle-button-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#tree"/></svg>Войти в мир <span aria-hidden="true" class="portal-arrow portal-arrow-down"></span></a>
-            <a class="portal-enter witch-album-action" href="#sumrachny-koven"><svg class="castle-button-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#bones"/></svg>Сумречный ковен <span aria-hidden="true" class="portal-arrow"></span></a>
+            <a class="portal-enter potion-link potion-blue" href="#about-world"><span class="potion-liquid" aria-hidden="true"><i></i><i></i><i></i></span><svg class="castle-button-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#tree"/></svg><span class="potion-label">Войти в мир </span><span aria-hidden="true" class="portal-arrow portal-arrow-down"></span></a>
+            <a class="portal-enter witch-album-action potion-link potion-amber" href="#sumrachny-koven"><span class="potion-liquid" aria-hidden="true"><i></i><i></i><i></i></span><svg class="castle-button-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#bones"/></svg><span class="potion-label">Сумречный ковен </span><span aria-hidden="true" class="portal-arrow"></span></a>
           </div>
         </div>
         <figure class="portal-card world-portrait">
@@ -126,7 +127,7 @@
         <div class="witch-album-intro">
           <h3>Первое посвящение под тёмной луной</h3>
           <p>«Сумречный ковен» рассказывает о первом посвящении молодых ведьм и о мире, где всё наоборот. В этих десяти треках монстры пугают друг друга рассказами о людях, ночной шабаш звучит как праздник, а рассвет приносит не облегчение, а опасность.</p>
-          <a class="portal-enter witch-album-action" href="#world-media"><svg class="castle-button-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#raven"/></svg>Слушать «Сумречный ковен» <span aria-hidden="true" class="portal-arrow portal-arrow-down"></span></a>
+          <a class="portal-enter witch-album-action potion-link potion-pink" href="#world-media"><span class="potion-liquid" aria-hidden="true"><i></i><i></i><i></i></span><svg class="castle-button-art" width="64" height="64" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><use href="images/portals/shabas/castle.svg#raven"/></svg><span class="potion-label">Слушать «Сумречный ковен» </span><span aria-hidden="true" class="portal-arrow portal-arrow-down"></span></a>
         </div>
       </div>
     </section>
@@ -224,9 +225,9 @@
     </section>
   </main>
   <footer class="world-footer">
-    <a href="./">NOTES ISKAREOTUS</a>
-    <a href="./#projects">Другие миры</a>
-    <a href="fairy-tale-land.html">FAIRY TALE LAND</a>
+    <a class="potion-link potion-amber" href="./"><span class="potion-liquid" aria-hidden="true"><i></i><i></i><i></i></span><span class="potion-label">NOTES ISKAREOTUS</span></a>
+    <a class="potion-link potion-violet" href="./#projects"><span class="potion-liquid" aria-hidden="true"><i></i><i></i><i></i></span><span class="potion-label">Другие миры</span></a>
+    <a class="potion-link potion-green" href="fairy-tale-land.html"><span class="potion-liquid" aria-hidden="true"><i></i><i></i><i></i></span><span class="potion-label">FAIRY TALE LAND</span></a>
   </footer>
 </body>
 </html>
