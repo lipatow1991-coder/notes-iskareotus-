@@ -1,0 +1,109 @@
+/* Dark Nav: acid and ice ink, armored cuts and full-height cover panels. */
+.fairy-comic {
+    --neon-ice:#91f4ff; --neon-acid:#c9fa69; --neon-red:#ff826f;
+    background:radial-gradient(ellipse at 67% 22%,#112b39,transparent 53%),#080e16;
+}
+.fairy-comic .world-header {
+    background:linear-gradient(130deg,#162734,#0a141e 48%,#141e28);
+    border-bottom-color:#80bac470;
+}
+.fairy-comic .world-nav a {
+    background:linear-gradient(153deg,#20313d,#0e1a24 50%,#1b2835); border-color:#63919a;
+}
+.fairy-comic .fairy-hero {--frame-lume:#a1f5ff;--frame-metal:#769da8;}
+.fairy-comic-scene {
+    position:absolute;z-index:-3;inset:0;pointer-events:none;
+    background:url("../images/portals/nav-tracks/temnaya-nav-scene.webp") 53% 57%/cover no-repeat;
+}
+.fairy-comic .fairy-hero::after {
+    background:linear-gradient(90deg,#050d18f2 5%,#0411218e 45%,#09162148 62%,#110a17a6),
+        linear-gradient(0deg,#070f19ee 0%,transparent 48%,#070f1980);
+}
+.fairy-comic .fairy-hero h1 {text-shadow:2px 0 #0d343e,0 0 20px #79faff4d;}
+.fairy-comic .fairy-russian {color:var(--neon-acid);}
+.fairy-comic .fairy-hero .world-portrait {box-shadow:0 0 0 1px #7cd2de8b,0 0 28px #03111bea,0 0 22px #16849ec6;}
+.fairy-comic .nav-album--cover {--frame-metal:#617d80;--frame-lume:#bbf776;}
+.fairy-comic .nav-album h2 {color:#eaffce;text-shadow:0 2px #26381d,0 0 20px #aaff4745;}
+.fairy-comic .nav-album-cover {border-color:#9eca6d;box-shadow:0 0 0 2px #182231,0 0 18px #9be95d33;}
+.fairy-comic .nav-album-cover figcaption {color:#d4fda6;}
+.fairy-comic .fairy-about {--frame-lume:#b6ea99;--frame-metal:#70908e;}
+.fairy-comic .fairy-about::after {background:linear-gradient(90deg,#08151ef7,#0b1820db 53%,#11151f6e),linear-gradient(0deg,#0a131eea,transparent 76%);}
+.fairy-comic .fairy-track-deck {
+    position:relative; isolation:isolate; padding:clamp(1.2rem,4vw,3.15rem);
+    --frame-metal:#5e8d9a;--frame-lume:#a1f6ff;--frame-dark:#0c1723;
+    background:
+        repeating-linear-gradient(135deg,#2d46571f 0 1px,transparent 1px 7px) 100% 0 / 48% 210px no-repeat,
+        radial-gradient(ellipse at 50% 0%,#244050 0%,transparent 64%),#09131e;
+}
+.fairy-comic .fairy-track-heading h2 {text-transform:uppercase;color:#edfdff;letter-spacing:.025em;}
+.fairy-comic .fairy-track-heading .world-kicker {color:var(--neon-acid);}
+.fairy-comic .fairy-track-list {
+    grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.7rem,2.25vw,1.75rem);
+}
+.fairy-comic .nav-track {
+    --card-hue:#a1f5ff;
+    position:relative; display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:center;
+    background:linear-gradient(154deg,#132230,#080e17 72%,#162530); border-radius:0 10px;
+    border-color:color-mix(in srgb,var(--card-hue) 53%,#172334);
+    border-top:2px solid var(--card-hue);
+    padding:5px; gap:.4rem;
+}
+.fairy-comic .nav-track--fire {--card-hue:#ff836e;}
+.fairy-comic .nav-track--acid {--card-hue:#c9f65c;}
+.fairy-comic .nav-track--violet {--card-hue:#e4a6ff;}
+.fairy-comic .nav-track--white {--card-hue:#dbeaff;}
+.nav-track-portrait {
+    width:100%; grid-column:1/-1; position:relative; overflow:hidden; isolation:isolate;
+    aspect-ratio:9/16; background:radial-gradient(ellipse,#33505a,#0a1420 70%);
+}
+.nav-track-portrait::after {
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+    box-shadow:inset 0 0 0 1px #7799ac88,inset 0 -18px 35px #04101a88;
+}
+.nav-track-portrait img {display:block;width:100%;height:100%;object-fit:contain;}
+.nav-track-portrait-square .nav-track-portrait {
+    background:linear-gradient(165deg,#301c24,#121a27 45%,#572d2799),#0b1a22;
+}
+.nav-track-portrait-square img {object-fit:contain;}
+.fairy-comic .nav-track-name {grid-column:1/-1;padding:.21rem .35rem .08rem;min-height:2.7rem;}
+.fairy-comic .nav-track-name strong {color:#eef8ff;}
+.fairy-comic .nav-track-name span {color:var(--card-hue);}
+.fairy-comic .nav-track .nav-track-play {
+    border-color:color-mix(in srgb,var(--card-hue) 70%,#31434c); border-radius:0 8px;
+    background:linear-gradient(145deg,color-mix(in srgb,var(--card-hue) 21%,#10212d),#101b27);
+}
+.fairy-comic .nav-track .nav-track-download {
+    background:linear-gradient(145deg,#1e2e3d,#101b27);border-color:#7e9ba8;border-radius:0 8px;
+    color:#e1eff6;
+}
+.comic-play-icon {width:0;height:0;border:5px solid transparent;border-left:7px solid var(--card-hue);border-right:0;}
+.comic-download-icon {
+    display:inline-block;width:.52em;height:.52em;border:solid #bfe7ef;
+    border-width:0 2px 2px 0;transform:translateY(-.08em) rotate(45deg);
+}
+.fairy-comic .fairy-now-playing {border-color:#8dbcc9;z-index:4;}
+.fairy-comic .nav-track:has([aria-current=true]) {
+    box-shadow:0 0 0 1px var(--card-hue),0 0 17px color-mix(in srgb,var(--card-hue) 34%,transparent);
+}
+.fairy-comic .nav-track:has([aria-current=true]) [aria-current] {color:#fff; outline:1px solid var(--card-hue);outline-offset:1px;}
+@media(max-width:680px) {
+    .fairy-comic .fairy-track-deck {padding:.95rem .7rem;}
+    .fairy-comic .fairy-track-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:.56rem;}
+    .fairy-comic .nav-track-name {padding-inline:.14rem;min-height:2.72rem;}
+    .fairy-comic .nav-track a {font-size:.7rem;padding-inline:.32rem;gap:.22rem;}
+    .fairy-comic .nav-track {gap:.25rem;}
+    .fairy-comic .fairy-hero::after {background:linear-gradient(180deg,#080f1bd4,#08162486 59%,#101223b2);}
+}
+@media(prefers-reduced-motion:no-preference) {
+    .fairy-comic .nav-track {transition:box-shadow .24s ease,border-color .24s ease;}
+    .fairy-comic .nav-track:is(:hover,:focus-within) {box-shadow:0 0 17px color-mix(in srgb,var(--card-hue) 24%,transparent);}
+}
+@media(forced-colors:active) {
+    .fairy-comic-scene,.nav-track-portrait::after {display:none;}
+    .fairy-comic :is(.fairy-track-deck,.nav-track,.nav-track a,.fairy-now-playing) {background:Canvas;color:CanvasText;border-color:CanvasText;}
+    .fairy-comic .nav-track:has([aria-current=true]) {outline:2px solid Highlight;box-shadow:none;}
+}
+/* Keep the artwork lettering out from under the live title on portrait screens. */
+@media(max-width:680px) {
+    .fairy-comic-scene {background-size:auto 144%;background-position:50% 100%;}
+}
