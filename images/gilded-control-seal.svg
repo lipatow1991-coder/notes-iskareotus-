@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84">
+ <defs>
+  <linearGradient id="gilt" x2=".6" y2="1"><stop stop-color="#fff0b6"/><stop offset=".24" stop-color="#c59051"/><stop offset=".46" stop-color="#61412b"/><stop offset=".63" stop-color="#c28749"/><stop offset=".78" stop-color="#f9d591"/><stop offset="1" stop-color="#48301f"/></linearGradient>
+  <path id="petal" d="M42 30q-7-5-7-11 0-5 7-11 7 6 7 11 0 6-7 11Z"/>
+ </defs>
+ <path d="M42 4l8 5 7-1 4 6 7 2 2 7 6 4 0 7 5 8-5 8v7l-6 4-2 7-7 2-4 6-7-1-8 5-8-5-7 1-4-6-7-2-2-7-6-4v-7l-5-8 5-8v-7l6-4 2-7 7-2 4-6 7 1Z" fill="none" stroke="#2d1b13" stroke-width="4"/>
+ <circle cx="42" cy="42" r="32" fill="none" stroke="url(#gilt)" stroke-width="8"/>
+ <circle cx="42" cy="42" r="27.5" fill="none" stroke="#d3a267" stroke-width="1.5"/>
+ <circle cx="42" cy="42" r="35.3" fill="none" stroke="#e0b572" stroke-width="1.1"/>
+ <g transform="translate(42 42) scale(1.18) translate(-42 -42)" fill="#72502f" stroke="url(#gilt)" stroke-width="1.3">
+  <use href="#petal"/><use href="#petal" transform="rotate(90 42 42)"/><use href="#petal" transform="rotate(180 42 42)"/><use href="#petal" transform="rotate(270 42 42)"/>
+ </g>
+</svg>

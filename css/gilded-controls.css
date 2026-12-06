@@ -1,0 +1,73 @@
+/* Gothic settings fitted over controls, without replacing native actions.
+   The unclipped openings retain the original gem colours and text. */
+.isk-reliquary {
+    --isk-brass-rim:url("../images/gilded-control-arch.webp");
+    --isk-patina-rim:url("../images/gilded-control-laurel.webp");
+    --isk-seal-rim:url("../images/gilded-control-seal.svg");
+}
+.isk-reliquary :is(button:not(.track-item),a[data-gem],.site-nav a,.world-catalog,
+    .clip-album,.about-platform,.footer-links a,.portal-card .portal-enter,.back,.nav-link,
+    header nav a:not(.brand):not(.nav-brand),header > a:not(.brand):not(.nav-brand),.actions a,.links a) {
+    --control-frame:var(--isk-brass-rim);
+    --control-frame-width:clamp(9px,1.05vw,14px) clamp(11px,1.4vw,20px);
+    border-style:solid;border-width:1px;
+    border-image-source:var(--control-frame);
+    border-image-slice:32% 18%;
+    border-image-width:var(--control-frame-width);
+    border-image-outset:0;
+    border-image-repeat:stretch;
+    background-clip:padding-box;
+}
+.isk-reliquary :is([data-gem="emerald"],[data-gem="sapphire"].clip-album,.footer-links a:nth-child(3),.footer-links a:nth-child(4),.about-platform,.portal-card .portal-enter) {
+    --control-frame:var(--isk-patina-rim);
+}
+.isk-reliquary a[data-gem="emerald"] {--control-frame:var(--isk-patina-rim);}
+.isk-reliquary :is(.site-nav a,.world-catalog,.clip-album,.about-platform,.footer-links a,.portal-card .portal-enter,.back,.nav-link) {
+    text-decoration:none;
+}
+.isk-reliquary :is(.world-catalog,.clip-album,.about-platform,.footer-links a,.portal-card .portal-enter,.back,.nav-link,
+    header nav a:not(.brand):not(.nav-brand),header > a:not(.brand):not(.nav-brand)):not([data-gem]) {
+    background:linear-gradient(151deg,#443027,#271a22 44%,#22151c 74%,#372526);
+    color:#ffead5;text-shadow:0 1px 3px #0b0810;
+    padding:.50em .97em;
+}
+.isk-reliquary :is(.clip-album,.about-platform,.footer-links a,.world-catalog,.back,.nav-link):not([hidden]) {
+    align-items:center;min-height:31px;
+}
+.isk-reliquary .site-nav a {
+    --control-frame-width:clamp(7px,1.05vw,13px) clamp(9px,1.5vw,20px);
+}
+.isk-reliquary .portal-card .portal-enter {--control-frame-width:10px 16px;}
+.isk-reliquary .world-seal {--control-frame-width:13px 18px;}
+.isk-reliquary :is(.clip-play,.close-btn,dialog form button) {
+    border:1px solid transparent;
+    border-image:var(--isk-seal-rim) 25% / 9px stretch;
+    border-radius:50%;
+}
+.isk-reliquary button.track-item {
+    border:1px solid #836444;
+    border-image:var(--isk-brass-rim) 32% 18% / 8px 13px stretch;
+    background:linear-gradient(115deg,#281923,#160f17 55%,#2a1921);
+    color:#f7dfc3;
+}
+.isk-reliquary button.track-item:is(:hover,.active) {
+    background:linear-gradient(118deg,#64313a,#281824 70%,#4c2a30);
+    color:#fff0d8;
+}
+.isk-reliquary :is(button,a[data-gem],.site-nav a,.world-catalog,.clip-album,.about-platform,.footer-links a,.back,.nav-link):focus-visible {
+    outline:2px solid #ffe5b5;outline-offset:2px;
+}
+@media (max-width:690px) {
+    .isk-reliquary :is(button:not(.track-item),a[data-gem],.world-catalog,.clip-album,.about-platform,.footer-links a,.back,.nav-link) {--control-frame-width:8px 11px;}
+    .isk-reliquary .site-nav a {--control-frame-width:7px 10px;}
+}
+@media (forced-colors:active) {
+    .isk-reliquary :is(button,a[data-gem],.site-nav a,.world-catalog,.clip-album,.about-platform,.footer-links a,.portal-card .portal-enter,.back,.nav-link,header nav a,header > a,.actions a,.links a,.clip-play) {
+        border-image:none;background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none!important;text-shadow:none;
+    }
+    .isk-reliquary :is(button,a[data-gem],.site-nav a,.world-catalog,.clip-album,.about-platform,.footer-links a,.back,.nav-link):focus-visible {outline:2px solid Highlight;}
+}
+/* Use the patinated frame for platform, contact and other-world shortcuts. */
+.isk-reliquary :is(a[data-gem="emerald"],.about-platform,.portal-card .portal-enter,.footer-links a:nth-child(n+3)) {
+    --control-frame:var(--isk-patina-rim) !important;
+}
