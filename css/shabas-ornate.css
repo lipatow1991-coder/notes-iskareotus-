@@ -1,0 +1,56 @@
+/* Four transparent reliefs, sliced at the corners so gates, bones and lanterns
+   retain their proportions even across a tall chapter. No painted center. */
+.shabas-world {
+    --ornate-edge:clamp(78px,13.4vw,172px);
+    --ornate-safe:clamp(4.55rem,8.7vw,8rem);
+}
+.shabas-world #world {--ornate-art:url("../images/portals/shabas/ornate-gates.webp");}
+.shabas-world #about-world {--ornate-art:url("../images/portals/shabas/ornate-orchard.webp");}
+.shabas-world #sumrachny-koven {--ornate-art:url("../images/portals/shabas/ornate-bones.webp");}
+.shabas-world #world-media {--ornate-art:url("../images/portals/shabas/ornate-lace.webp");}
+.shabas-world .witch-frame {
+    border:1px solid transparent;
+    border-image-source:var(--ornate-art);
+    border-image-slice:26%;
+    border-image-width:var(--ornate-edge);
+    border-image-outset:0;
+    border-image-repeat:stretch round;
+    box-shadow:inset 0 0 40px #140b18b9;
+    filter:drop-shadow(0 3px 7px #100911be);
+}
+.shabas-world .witch-frame::before,.shabas-world .witch-frame::after,
+.shabas-world .witch-frame > :is(i,b),.shabas-world .castle-corner:not(:has(use[href$="#web"])) {display:none;}
+.shabas-world .witch-frame .castle-corner:has(use[href$="#web"]) {
+    opacity:.52;width:clamp(35px,6.4vw,82px);
+}
+.shabas-world #world-media .castle-corner--b {bottom:auto;top:2.1%;}
+.shabas-world .witch-frame .castle-candle {right:5%;bottom:0;}
+.shabas-world :is(.witch-hero-inner,.witch-content,#sumrachny-koven) {
+    padding-inline:var(--ornate-safe);
+}
+.shabas-world :is(.witch-hero-inner,.witch-content,#sumrachny-koven) {
+    padding-block-start:clamp(3rem,6vw,5.7rem);
+    padding-block-end:clamp(3.15rem,6vw,5.9rem);
+}
+/* Keep the original album art and posters intact while echoing the main rims. */
+.shabas-world :is(.koven-cover,.witch-poster) {
+    border-color:#ab8274;
+    box-shadow:inset 0 0 0 2px #201524,inset 0 0 0 3px #aa7f716e,0 5px 15px #130c17bd;
+}
+.shabas-world .koven-cover::before {
+    border:1px solid #b7837959;inset:2px;
+}
+@media(max-width:760px) {
+    .shabas-world {--ornate-edge:clamp(46px,13.5vw,87px);--ornate-safe:clamp(2.8rem,11.5vw,5.1rem);}
+    .shabas-world :is(.witch-hero-inner,.witch-content,#sumrachny-koven) {
+        padding-block-start:clamp(2.55rem,10vw,4rem);
+        padding-block-end:clamp(2.95rem,12vw,4.45rem);
+    }
+    .shabas-world .witch-frame .castle-candle {right:5%;bottom:0;width:36px;}
+    .shabas-world .witch-poster figcaption {flex-wrap:wrap;}
+    .shabas-world .witch-poster figcaption .witch-track-time {width:100%;margin-inline-start:0;}
+    .shabas-world .witch-track-actions a {padding-inline:.2rem;}
+}
+@media(forced-colors:active) {
+    .shabas-world .witch-frame {display:none;}
+}
