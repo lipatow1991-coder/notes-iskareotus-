@@ -1,0 +1,79 @@
+.community-stage {
+    --community-brass:#c3966b;
+    padding:clamp(46px,6vw,91px) clamp(10px,2.9vw,40px) clamp(60px,7vw,106px);
+    border-top:1px solid #856047;
+    background:
+      radial-gradient(ellipse at 55% 30%,#4424365c,transparent 63%),
+      linear-gradient(180deg,#110c17bd,#170f1bc7),
+      url("../images/chapters/discography-deep.webp") center / cover no-repeat;
+}
+.community-heading {margin:0 auto 1.8rem;max-width:65ch;padding:0 .6rem;text-align:center;color:#f4e7d8;}
+.community-heading .section-title {margin:.22em 0 .32em;}
+.community-heading p:last-child {font-size:clamp(1rem,1.6vw,1.15rem);text-shadow:0 2px 4px #100810;}
+.community-grid {
+    display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:stretch;
+    gap:clamp(16px,2vw,32px);width:min(100%,1120px);margin-inline:auto;
+}
+.community-card {
+    position:relative;isolation:isolate;
+    min-width:0;padding:clamp(15px,3vw,37px);
+    scroll-margin-top:clamp(75px,9vw,105px);border:1px solid #b889653e;
+    border-radius:4px;background:radial-gradient(ellipse at 83% 2%,#60364b99,transparent 66%),linear-gradient(135deg,#281826fa,#120d16ed 65%,#211525);
+    color:#f3e9e0;box-shadow:0 6px 30px #08060ad0,inset 0 0 0 3px #150e15,inset 0 0 0 4px #87644b8f;
+}
+.community-card::before,.community-card::after {
+    content:"";position:absolute;width:clamp(36px,7vw,82px);aspect-ratio:1;
+    background:url("../images/gothic-corner.svg") center/contain no-repeat;pointer-events:none;opacity:.95;
+}
+.community-card::before {top:4px;left:4px;}
+.community-card::after {bottom:4px;right:4px;transform:rotate(180deg);}
+.community-card--support {background:radial-gradient(ellipse at 93% 4%,#6c462cbd,transparent 63%),linear-gradient(140deg,#331e1f,#130d16 72%,#301c26);}
+.community-seal {display:block;width:clamp(54px,7.4vw,86px);height:auto;margin:0 0 .76rem;filter:drop-shadow(0 4px 5px #0a060b);}
+.community-card .collection-label {color:#e6bc97;}
+.community-card h3 {font:700 clamp(1.62rem,3.2vw,2.64rem)/1.12 "Grenze Gotisch",Georgia,serif;color:#ffdfb9;margin:.25em 0 .52em;text-wrap:balance;}
+.community-card > p {margin:.2rem 0 1.15rem;line-height:1.55;}
+.community-card form {display:grid;gap:.48rem;}
+.community-card :is(label,textarea,select) {font-family:system-ui,sans-serif;}
+.community-card label {display:flex;gap:.5rem;justify-content:space-between;font-size:.92rem;color:#ffebd8;font-weight:700;}
+.community-card .community-count {font-weight:500;color:#dec8cf;font-variant-numeric:tabular-nums;}
+.community-card :is(textarea,select) {
+    display:block;box-sizing:border-box;width:100%;min-width:0;
+    border:1px solid #99738b;padding:.68rem .76rem;color:#fff4ef;background:#170e1b;
+    border-radius:4px;font-size:1rem;line-height:1.46;color-scheme:dark;
+}
+.community-card select {margin-bottom:.38rem;min-height:44px;}
+.community-card textarea {resize:vertical;min-height:130px;}
+.community-card :is(textarea,select):focus-visible,.community-hero-links a:focus-visible {
+    outline:2px solid #edbf92;outline-offset:2px;
+}
+.community-card textarea::placeholder {color:#c3a7bb;}
+.community-card .community-note {font:400 .89rem/1.5 system-ui,sans-serif;color:#e7d1c8;margin:.25rem 0 .54rem;}
+.community-actions {display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-top:.2rem;}
+.community-actions :is(a,button) {max-width:100%;min-height:46px;justify-content:center;white-space:normal;text-align:center;}
+.community-actions [hidden] {display:none !important;}
+.community-status {font:550 .86rem/1.4 system-ui,sans-serif;color:#f5d7b8;margin:.24rem 0 0;}
+.community-status:empty {display:none;}
+.community-support-box {
+    margin:.9rem 0 1rem;padding:clamp(12px,2vw,22px);
+    border:1px solid #ae815a8c;border-radius:6px;
+    background:linear-gradient(151deg,#422b20ba,#1d1312df 55%,#261721);
+}
+.community-support-box p {line-height:1.55;margin:.76rem 0 1rem;}
+.community-support-mark {color:#ebb679;display:flex;align-items:center;gap:.55rem;font-size:.82rem;}
+.community-support-mark::before,.community-support-mark::after {content:"";height:1px;background:linear-gradient(90deg,#a77a53,transparent);flex:1;}
+.community-support-mark::before {transform:scaleX(-1);}
+.community-hero-links {
+    display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem .9rem;
+    margin:.72rem 0 .52rem;padding:0 .3rem;
+}
+.community-hero-links a {color:#ffd5ad;font:680 .87rem/1.4 system-ui,sans-serif;text-underline-offset:.24em;}
+@media(max-width:720px) {
+    .community-grid {grid-template-columns:1fr;}
+    .community-stage {background-image:radial-gradient(ellipse at 50% 21%,#44243661,transparent 65%),linear-gradient(180deg,#110c17b8,#170f1bc7),url("../images/chapters/discography-mobile.webp");}
+}
+@media(forced-colors:active) {
+    .community-stage,.community-card,.community-card :is(textarea,select),.community-support-box {background:Canvas;color:CanvasText;box-shadow:none;border:1px solid CanvasText;}
+    .community-card::before,.community-card::after,.community-seal {display:none;}
+    .community-card :is(label,h3,.collection-label,.community-note,.community-status,.community-count),.community-heading {color:CanvasText;}
+    .community-hero-links a {color:LinkText;}
+}

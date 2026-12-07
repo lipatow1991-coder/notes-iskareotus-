@@ -44,6 +44,8 @@
 <link rel="stylesheet" href="css/site-scenery.css?v=1">
 <link rel="stylesheet" href="css/cover-reliquaries.css?v=1">
 <link rel="stylesheet" href="css/album-beast-frames.css?v=1">
+<link rel="stylesheet" href="css/community.css?v=1">
+<script src="js/community.js?v=1" defer></script>
 </head>
 <body class="isk-reliquary artist-home">
 
@@ -89,6 +91,9 @@
             <div class="hero-actions">
                 <a class="primary-cta gothic-cta" href="#music" data-gem="amber"><span class="gothic-cta-ink">Все альбомы</span></a>
                 <a class="secondary-cta gothic-cta" href="#clips" data-gem="sapphire"><span class="gothic-cta-ink">Смотреть клипы</span></a>
+            </div>
+            <div class="community-hero-links" aria-label="Связаться с автором">
+                <a href="#feedback">Оставить отзыв</a><a href="#support-project">Поддержать проект</a>
             </div>
             <button id="musicBtn" class="music-btn hero-sound" type="button" aria-pressed="false" data-gem="amethyst">🔊 Включить фон</button>
         </div>
@@ -460,10 +465,59 @@
 
 
 
+    <div class="community-stage">
+        <div class="community-heading">
+            <p class="collection-label">NOTES ISKAREOTUS / Слушателям</p>
+            <h2 class="section-title" id="community-title">Голос слушателей</h2>
+            <p>Есть мысль после трека или идея для следующего релиза? Напиши автору.</p>
+        </div>
+        <div class="community-grid">
+            <section id="feedback" class="community-card community-card--feedback" aria-labelledby="feedback-title">
+                <svg class="community-seal" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true" focusable="false"><use href="images/community-seals.svg#quill"/></svg>
+                <p class="collection-label">Письмо автору</p>
+                <h3 id="feedback-title">Отзывы и пожелания</h3>
+                <p>Расскажи, какой трек зацепил, предложи идею для клипа или напиши, что улучшить на сайте.</p>
+                <form id="artist-feedback" action="https://t.me/Wechernihuter" method="get" target="_blank" rel="noopener noreferrer">
+                    <label for="feedback-topic">Тема</label>
+                    <select id="feedback-topic">
+                        <option>Отзыв о музыке</option>
+                        <option>Идея для трека или клипа</option>
+                        <option>Пожелание по сайту</option>
+                        <option>Другое</option>
+                    </select>
+                    <label for="feedback-message">Твоё сообщение <span id="feedback-count" class="community-count" aria-hidden="true">0 / 600</span></label>
+                    <textarea id="feedback-message" name="text" rows="5" required maxlength="600" aria-describedby="feedback-hint" placeholder="Хочу рассказать…"></textarea>
+                    <p id="feedback-hint" class="community-note">До 600 символов. Откроется черновик в Telegram. Отправишь его сам; на сайте отзыв не публикуется.</p>
+                    <div class="community-actions">
+                        <button type="submit" class="primary-cta" data-gem="amethyst">Открыть черновик в Telegram</button>
+                        <button type="button" id="feedback-copy" class="secondary-cta" data-gem="onyx" hidden>Скопировать текст</button>
+                    </div>
+                    <p class="community-status" id="feedback-status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+            <section id="support-project" class="community-card community-card--support" aria-labelledby="support-title">
+                <svg class="community-seal" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true" focusable="false"><use href="images/community-seals.svg#flame"/></svg>
+                <p class="collection-label">Добровольная поддержка</p>
+                <h3 id="support-title">Поддержать проект</h3>
+                <p>Если музыка NOTES ISKAREOTUS тебе близка, можешь поддержать работу над новыми треками, клипами и сайтом.</p>
+                <div class="community-support-box">
+                    <div class="community-support-mark" aria-hidden="true"><span>◆</span></div>
+                    <p>Чтобы узнать, как сделать перевод, напиши автору. Сайт не принимает платежи и не запрашивает данные твоей карты.</p>
+                    <div class="community-actions">
+                        <a id="support-contact" class="primary-cta" data-gem="amber" href="https://t.me/Wechernihuter" target="_blank" rel="noopener noreferrer">Спросить о поддержке</a>
+                    </div>
+                </div>
+                <p class="community-note">Поделиться любимым треком или клипом с другом тоже помогает проекту.</p>
+            </section>
+        </div>
+    </div>
+
     </main>
     <footer class="artist-footer">
         <div class="footer-links" aria-label="Разделы сайта и соцсети">
             <a href="#about">О проекте</a>
+            <a href="#feedback">Отзывы</a>
+            <a href="#support-project">Поддержать проект</a>
             <a href="#projects">Другие миры</a>
             <a href="https://vk.com/notesiskareotus" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
             <a href="https://t.me/Wechernihuter" target="_blank" rel="noopener noreferrer">Telegram</a>
