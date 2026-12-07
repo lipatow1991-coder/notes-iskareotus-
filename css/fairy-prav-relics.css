@@ -1,0 +1,71 @@
+/* Each poster is framed as a different artifact of Prav. */
+.prav-track--gate {--prav-relic:url("../images/portals/prav/relic-gate.svg");--relic-metal:#e2c882;--relic-gem:#9cfff1;--relic-shade:#224749;}
+.prav-track--forge {--prav-relic:url("../images/portals/prav/relic-forge.svg");--relic-metal:#f0a273;--relic-gem:#ffbc91;--relic-shade:#5b2f29;}
+.prav-track--meadow {--prav-relic:url("../images/portals/prav/relic-meadow.svg");--relic-metal:#edb2c2;--relic-gem:#ffcee8;--relic-shade:#502f48;}
+.prav-track--thunder {--prav-relic:url("../images/portals/prav/relic-thunder.svg");--relic-metal:#b8d2fb;--relic-gem:#b6dfff;--relic-shade:#293d69;}
+.prav-track--sun {--prav-relic:url("../images/portals/prav/relic-sun.svg");--relic-metal:#ffd477;--relic-gem:#ffe4a1;--relic-shade:#654020;}
+.prav-track {
+    border-color:var(--relic-metal);
+    background:linear-gradient(145deg,var(--relic-shade),#151b22 60%);
+}
+.prav-track .prav-poster {
+    position:relative;box-sizing:border-box;
+    border-bottom-color:var(--relic-metal);
+    background:#13252c;
+}
+.prav-track .prav-poster::after {
+    --prav-frame-width:clamp(26px,3.45vw,43px);
+    border-image-source:var(--prav-relic);
+    opacity:1;
+    filter:drop-shadow(0 2px 1px #070d12);
+}
+.prav-track-info h3 {color:#fff4da;}
+.prav-track-info > span {color:var(--relic-gem);}
+.fairy-site :is(.prav-jumps,#albums,.fairy-actions) a[href="#svetlaya-prav"].neon-ring,
+.fairy-site .prav-jumps a.neon-ring {
+    --ring-dark:#192b2a;--ring-mid:#476c61;--ring-hot:#8deedb;--ring-soft:#efffd2;
+    color:#fff8d7;
+}
+.fairy-site .prav-jumps a[href="#albums"].neon-ring {
+    --ring-dark:#362821;--ring-mid:#6c5731;--ring-hot:#ffc774;--ring-soft:#ffe8a9;
+}
+.fairy-site :is(.prav-jumps,#albums,.fairy-actions) a[href="#svetlaya-prav"].neon-ring::after,
+.fairy-site .prav-jumps a.neon-ring::after {
+    background-image:url("../images/portals/prav/prav-button-rim.svg");
+    filter:drop-shadow(0 3px 2px #07131a);
+}
+.prav-track-actions {column-gap:.36rem;row-gap:.48rem;padding:.36rem .46rem .58rem;}
+.prav-track-actions a,#prav-play {
+    --control-metal:var(--relic-metal,#eccb8c);--control-gem:var(--relic-gem,#9cfff1);
+    --control-core:var(--relic-shade,#29454b);--control-ink:#162329;
+    position:relative;box-sizing:border-box;isolation:isolate;
+    border:1px solid var(--control-metal);border-radius:.42rem;
+    background:linear-gradient(157deg,var(--control-core),var(--control-ink) 72%);
+    box-shadow:inset 0 0 0 2px #101820,inset 0 0 0 3px var(--control-metal),0 2px 3px #080f14b8;
+    text-shadow:0 1px 2px #04070a;
+    color:#fff9e9;
+}
+.prav-track-actions a {padding-inline:.64rem;}
+.prav-track-actions a[download] {
+    --control-core:#674726;--control-ink:#261d15;
+    background:linear-gradient(155deg,var(--control-core),var(--control-ink) 77%);
+}
+.prav-track-actions a::before,.prav-track-actions a::after,#prav-play::before,#prav-play::after {
+    content:"";position:absolute;top:50%;width:4px;height:4px;
+    background:var(--control-gem);border:1px solid var(--control-metal);
+    transform:translateY(-50%) rotate(45deg);filter:drop-shadow(0 0 2px var(--control-gem));
+    pointer-events:none;
+}
+.prav-track-actions a::before,#prav-play::before {left:2px;}
+.prav-track-actions a::after,#prav-play::after {right:2px;}
+.prav-track-actions a:is(:hover,:focus-visible,[aria-current]),#prav-play:is(:hover,:focus-visible,.is-playing) {
+    background:linear-gradient(145deg,var(--control-core),#141d20 82%);
+    box-shadow:inset 0 0 0 2px #152127,inset 0 0 0 3px var(--control-gem),0 0 8px #abe4cf54;
+}
+.prav-track-actions a:focus-visible,#prav-play:focus-visible,#prav-position:focus-visible {
+    outline:2px solid #fff6cf;outline-offset:2px;
+}
+@media (forced-colors:active) {
+    .prav-track .prav-poster::after,.prav-track-actions a::before,.prav-track-actions a::after,#prav-play::before,#prav-play::after {display:none;}
+    .prav-track-actions a,#prav-play {color:LinkText;background:Canvas;border:1px solid LinkText;box-shadow:none;text-shadow:none;}
+}

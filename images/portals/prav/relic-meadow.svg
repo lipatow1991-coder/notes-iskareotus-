@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+ <defs>
+  <linearGradient id="metal" x2=".16" y2="1"><stop stop-color="#76445b"/><stop offset=".23" stop-color="#e7a2b7"/><stop offset=".42" stop-color="#fff0e5"/><stop offset=".56" stop-color="#e7a2b7"/><stop offset=".74" stop-color="#76445b"/><stop offset="1" stop-color="#fff0e5"/></linearGradient>
+  <g id="corner">
+   <path d="M97 7H38L7 38v59h15V46l24-24h51Z" fill="url(#metal)" stroke="#fff0e5" stroke-width="1.8"/>
+   <path d="M2 42 42 2l52 24-15 24-16 2-11 11-2 16-24 15Z" fill="url(#metal)" stroke="#fff0e5" stroke-width="2"/>
+   <path d="M11 45 45 11l39 18-12 15-15 3-10 10-3 15-15 12Z" fill="#76445b" stroke="#fff0e5" stroke-width="1.2"/>
+   <path d="m18 45 27-27 32 13-8 9-14 5-10 10-5 14-9 8Z" fill="#12282c" stroke="#ffc7ed" stroke-width="1.4"/>
+   <g transform="translate(43 42) rotate(-45) scale(.8)"><g fill="none" stroke="#ffc7ed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M0 10c0 6-5 10-12 11 1-7 5-11 12-11Zm0 0c0 6 5 10 12 11-1-7-5-11-12-11Z"/><path d="M0-4C-22-20-29 7 0 1 29 7 22-20 0-4 14-28-14-28 0-4Z"/><circle cy="-2" r="4"/></g></g>
+   <path d="M18 92v-5m74-69h-5M29 88l8-8m51-51-8 8" fill="none" stroke="#ffc7ed" stroke-width="2"/>
+  </g>
+  <g id="bar">
+   <path d="M100 7h100v15H100Z" fill="url(#metal)" stroke="#fff0e5" stroke-width="1"/>
+   <path d="M100 13h100" fill="none" stroke="#76445b" stroke-width="5"/>
+   <path d="M100 13h100" fill="none" stroke="#ffc7ed" stroke-width="1"/>
+   <path d="m116 14 6-5 6 5-6 5Zm27 0 7-7 7 7-7 7Zm29 0 6-5 6 5-6 5Z" fill="#76445b" stroke="#fff0e5" stroke-width="1.3"/>
+   <path d="m147 14 3-3 3 3-3 3Z" fill="#ffc7ed"/>
+  </g>
+ </defs><use href="#corner" transform=""/><use href="#bar" transform=""/><use href="#corner" transform="translate(300 0) rotate(90)"/><use href="#bar" transform="translate(300 0) rotate(90)"/><use href="#corner" transform="translate(300 300) rotate(180)"/><use href="#bar" transform="translate(300 300) rotate(180)"/><use href="#corner" transform="translate(0 300) rotate(270)"/><use href="#bar" transform="translate(0 300) rotate(270)"/></svg>
