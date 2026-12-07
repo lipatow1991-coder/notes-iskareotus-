@@ -1,16 +1,22 @@
 (() => {
-    const section = document.querySelector('#nav-tracks');
-    const deck = document.querySelector('#fairy-deck');
-    if (!section || !deck) return;
+    const decks = [
+        ['#nav-tracks', '#fairy-deck', 'deck', '#fairy-playback-status'],
+        ['#prav-tracks', '#prav-deck', 'prav', '#prav-status'],
+    ].map(([section, deck, ids, status]) =>
+        [document.querySelector(section), document.querySelector(deck), ids, status])
+        .filter(([section, deck]) => section && deck);
+    const players = decks.map(([, deck]) => deck.querySelector('audio'));
+    decks.forEach(init);
+    function init([section, deck, ids, statusSelector]) {
     const audio = deck.querySelector('audio');
     const controls = deck.querySelector('.fairy-deck-interface');
-    const canvas = deck.querySelector('#deck-spectrum');
-    const button = deck.querySelector('#deck-play');
-    const timeline = deck.querySelector('#deck-position');
-    const title = deck.querySelector('#deck-track-title');
-    const elapsed = deck.querySelector('#deck-elapsed');
-    const duration = deck.querySelector('#deck-duration');
-    const status = deck.querySelector('#fairy-playback-status');
+    const canvas = deck.querySelector('#' + ids + '-spectrum');
+    const button = deck.querySelector('#' + ids + '-play');
+    const timeline = deck.querySelector('#' + ids + '-position');
+    const title = deck.querySelector('#' + ids + '-track-title');
+    const elapsed = deck.querySelector('#' + ids + '-elapsed');
+    const duration = deck.querySelector('#' + ids + '-duration');
+    const status = deck.querySelector(statusSelector);
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const g = canvas.getContext('2d');
     let current, ctx, analyser, signal, spectrum, frame = 0, previousDraw = 0, selection = 0;
@@ -142,6 +148,9 @@
         if(!timeline.disabled && Number.isFinite(audio.duration))audio.currentTime=Number(timeline.value)/1000*audio.duration;
     });
     for(const e of ['timeupdate','durationchange','loadedmetadata','play','pause','ended','emptied'])audio.addEventListener(e,syncTransport);
+    audio.addEventListener('play',()=> players.forEach(other=>{
+        if(other!==audio && !other.paused)other.pause();
+    }));
     audio.addEventListener('playing',()=>{notify('Сейчас играет: '+label());syncCanvas();});
     audio.addEventListener('pause',syncCanvas);
     audio.addEventListener('ended',()=>{notify('Прослушано: '+label());syncCanvas();});
@@ -151,4 +160,5 @@
     document.addEventListener('visibilitychange',syncCanvas);
     motion.addEventListener?.('change',syncCanvas);
     syncTransport();syncCanvas();
+    }
 })();
