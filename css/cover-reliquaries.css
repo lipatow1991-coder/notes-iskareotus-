@@ -1,0 +1,75 @@
+[data-cover="notes-moon"] {--cover-art:url("../images/cover-frames/notes-moon.svg");--cover-edge:#d9b18a;--cover-gold:#795032;--cover-prism:#f29291;--cover-core:#4b2029;}
+[data-cover="notes-threshold"] {--cover-art:url("../images/cover-frames/notes-threshold.svg");--cover-edge:#b7c1a7;--cover-gold:#53635c;--cover-prism:#9ddfd8;--cover-core:#203f44;}
+[data-cover="notes-halo"] {--cover-art:url("../images/cover-frames/notes-halo.svg");--cover-edge:#d4d7e8;--cover-gold:#656777;--cover-prism:#c6d6f2;--cover-core:#42465d;}
+[data-cover="notes-flame"] {--cover-art:url("../images/cover-frames/notes-flame.svg");--cover-edge:#ecb87d;--cover-gold:#925332;--cover-prism:#ffc278;--cover-core:#573324;}
+[data-cover="notes-earth"] {--cover-art:url("../images/cover-frames/notes-earth.svg");--cover-edge:#d5bb81;--cover-gold:#756747;--cover-prism:#d0edb1;--cover-core:#47412d;}
+[data-cover="witch-koven"] {--cover-art:url("../images/cover-frames/witch-koven.svg");--cover-edge:#dac3da;--cover-gold:#694e65;--cover-prism:#e0a9ff;--cover-core:#47234b;}
+[data-cover="witch-zachem"] {--cover-art:url("../images/cover-frames/witch-zachem.svg");--cover-edge:#ceb4c1;--cover-gold:#775264;--cover-prism:#f5a2c4;--cover-core:#522b4a;}
+[data-cover="witch-cherny"] {--cover-art:url("../images/cover-frames/witch-cherny.svg");--cover-edge:#b5abb7;--cover-gold:#5d515e;--cover-prism:#d2bdde;--cover-core:#393143;}
+[data-cover="witch-shabash"] {--cover-art:url("../images/cover-frames/witch-shabash.svg");--cover-edge:#cea6aa;--cover-gold:#774b71;--cover-prism:#f6b3e2;--cover-core:#593445;}
+[data-cover="witch-kukla"] {--cover-art:url("../images/cover-frames/witch-kukla.svg");--cover-edge:#d9b9c9;--cover-gold:#8a5876;--cover-prism:#fbc8d0;--cover-core:#59314f;}
+[data-cover="witch-teni"] {--cover-art:url("../images/cover-frames/witch-teni.svg");--cover-edge:#b2b8d2;--cover-gold:#515877;--cover-prism:#a8b5f5;--cover-core:#33324b;}
+[data-cover="witch-skazka"] {--cover-art:url("../images/cover-frames/witch-skazka.svg");--cover-edge:#cbb49d;--cover-gold:#705355;--cover-prism:#ffd398;--cover-core:#493647;}
+[data-cover="witch-zerkala"] {--cover-art:url("../images/cover-frames/witch-zerkala.svg");--cover-edge:#c2c8de;--cover-gold:#58627a;--cover-prism:#bbdefc;--cover-core:#354861;}
+[data-cover="witch-leti"] {--cover-art:url("../images/cover-frames/witch-leti.svg");--cover-edge:#c2b3cd;--cover-gold:#635371;--cover-prism:#dcc0ff;--cover-core:#443351;}
+[data-cover="witch-zelie"] {--cover-art:url("../images/cover-frames/witch-zelie.svg");--cover-edge:#b2bfab;--cover-gold:#53665c;--cover-prism:#bcebba;--cover-core:#324a43;}
+[data-cover="witch-luna"] {--cover-art:url("../images/cover-frames/witch-luna.svg");--cover-edge:#c5c2e0;--cover-gold:#625a80;--cover-prism:#c3b6ff;--cover-core:#414269;}
+
+/* Original cover artwork sits inside the decorative metalwork, not beneath a crop. */
+.cover-reliquary {
+    display:block;position:relative;isolation:isolate;box-sizing:border-box;
+    min-width:0;width:100%;--cover-inlay:clamp(5px,1.1vw,13px);
+    padding:var(--cover-inlay);
+    background:linear-gradient(135deg,var(--cover-gold),#1a141b 34%,var(--cover-core) 70%,var(--cover-gold));
+    box-shadow:0 0 0 1px var(--cover-gold),0 5px 12px #08060cba;
+    border-radius:3px;
+}
+.cover-reliquary::after {
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    border:1px solid transparent;
+    border-image:var(--cover-art) 100 / var(--cover-work,clamp(24px,4.15vw,51px)) round;
+    filter:drop-shadow(0 2px 2px #07050aa6);
+}
+.cover-reliquary > img {
+    display:block;width:100%;height:auto;box-sizing:border-box;
+    max-height:none;object-fit:contain;border-radius:0;
+    border:1px solid var(--cover-edge);margin:0;
+}
+.world-cover:has(> .cover-reliquary) {
+    padding:0;border:0;background:none;
+}
+.world-cover > .cover-reliquary {height:100%;--cover-work:clamp(34px,5vw,62px);}
+.world-cover .cover-reliquary > img {height:100%;aspect-ratio:1;object-fit:contain;}
+.album-card > .cover-reliquary {margin-bottom:15px;}
+.album-card .cover-reliquary > img,.album .cover-reliquary > img {
+    margin:0;border-radius:0;object-fit:contain;
+}
+.album .cover-reliquary {--cover-work:clamp(20px,3vw,40px);}
+.cover-reliquary--hero {max-width:min(100%,420px);justify-self:end;align-self:center;}
+.cover-reliquary--hero > .hero-art {max-height:none;border-color:var(--cover-edge);border-radius:0;object-fit:contain;}
+.koven-cover > .cover-reliquary {--cover-work:clamp(34px,5vw,62px);}
+.witch-poster .cover-reliquary {--cover-inlay:clamp(4px,.82vw,9px);--cover-work:clamp(23px,3.65vw,47px);}
+.witch-poster .cover-reliquary > img {
+    object-fit:contain;border-radius:0;box-shadow:none;border-color:var(--cover-gold);
+}
+.witch-dossier > .cover-reliquary--dossier {--cover-work:clamp(24px,3.8vw,45px);}
+.witch-dossier .cover-reliquary--dossier > img {
+    border-color:var(--cover-edge);border-radius:0;object-fit:cover;object-position:50% 33%;
+}
+@media(max-width:670px) {
+    .cover-reliquary--hero {max-width:300px;justify-self:center;}
+    .world-cover > .cover-reliquary {--cover-work:clamp(28px,7vw,42px);}
+}
+@media(forced-colors:active) {
+    .cover-reliquary,.cover-reliquary > img {background:Canvas;border:1px solid CanvasText;box-shadow:none;}
+    .cover-reliquary::after {display:none;}
+}
+/* Let the cast edge read against the darkest artwork at poster scale. */
+.cover-reliquary {
+    box-shadow:0 0 0 1px var(--cover-gold),0 5px 12px #08060cba,
+        inset 0 0 0 2px #171019,inset 0 0 0 3px var(--cover-edge);
+}
+.witch-poster .cover-reliquary {
+    --cover-inlay:clamp(6px,.94vw,12px);--cover-work:clamp(29px,4.1vw,51px);
+}
+@media(forced-colors:active) {.cover-reliquary {box-shadow:none;}}
