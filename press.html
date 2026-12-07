@@ -24,67 +24,77 @@
 @media(max-width:23rem){header{flex-wrap:wrap;gap:.15rem}nav{justify-content:start}}
 @media print{*{color:#121212!important;background:none!important;box-shadow:none!important;text-shadow:none!important}.hero{min-height:0}.hero-inner{padding-block:1rem}.hero::before,.screen,nav,.skip{display:none}.chapter{break-inside:avoid}}
 </style>
+<link rel="stylesheet" href="css/press-gothic.css?v=1">
+<script src="js/press-gothic.js?v=1" defer></script>
 </head>
-<body>
+<body class="press">
 <a class="skip" href="#main">Skip to content</a>
-<header>
+<header class="press-header">
   <a class="wordmark" href="./" hreflang="ru">NOTES ISKAREOTUS</a>
-  <nav aria-label="Press kit navigation"><a href="#featured">Watch</a><a href="#assets">Assets</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Press kit navigation"><a data-jewel="ruby" href="#bio">Artist</a><a data-jewel="blue" href="#featured">Watch</a><a data-jewel="violet" href="#worlds">Worlds</a><a data-jewel="gold" href="#assets">Assets</a><a data-jewel="green" href="#contact">Contact</a></nav>
+  <div class="press-progress" aria-hidden="true"><i></i></div>
 </header>
 <main id="main">
   <section class="hero" aria-labelledby="artist">
-    <div class="boundary hero-inner">
+    <div class="press-atmosphere" aria-hidden="true"><span class="press-halo"></span><span class="press-mist"></span><span class="press-embers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><span class="forged-frame forged-frame--moon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div class="boundary hero-inner"><div class="press-hero-copy">
       <div class="eyebrow">Official press kit · Minsk, Belarus</div>
       <h1 id="artist">NOTES ISKAREOTUS</h1>
       <p class="lead">Symphonic gothic metal with heavy guitars, operatic baritone and stories set in a dark fantasy world.</p>
       <div class="actions"><a class="button" href="#featured">Watch the featured video</a><a class="button secondary" href="#contact">Press &amp; label inquiries</a></div>
+      <div class="press-tools" aria-label="Page controls">
+        <button type="button" id="press-sound" aria-pressed="false" hidden>Ambient sound: off</button>
+        <button type="button" id="press-motion" aria-pressed="false" hidden>Effects: on</button>
+      </div>
+      </div><div class="press-emblem"><img src="images/logo.jpg" alt="NOTES ISKAREOTUS emblem beneath a red moon" width="1088" height="1936" decoding="async"><span class="forged-frame forged-frame--moon" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
     </div>
   </section>
   <div class="boundary flow">
-    <section class="chapter columns" id="bio">
+    <div class="press-divider" aria-hidden="true"><img src="images/dividers/rose.webp" alt="" width="1200" height="210" loading="lazy" decoding="async"></div><section class="chapter columns press-scene press-bio" id="bio"><span class="forged-frame forged-frame--raven" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <div>
         <p class="eyebrow">01 / About the artist</p><h2>Artist biography</h2>
         <p>NOTES ISKAREOTUS is the independent music project of Sergey Lipatov, based in Minsk, Belarus. It builds Russian-language songs around heavy guitars, symphonic arrangements and a theatrical baritone. Its dark fantasy setting takes shape across songs, illustrated artwork and videos.</p>
         <p>Lipatov develops the lyrics, stories and musical direction and uses Suno in production. The project’s five released albums are collected in the official discography.</p>
         <p><a href="./#album-catalog" hreflang="ru">Explore the official discography</a></p>
       </div>
-      <div class="ornament" id="next-release">
+      <div class="ornament press-release" id="next-release"><span class="forged-frame forged-frame--dragon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <p class="eyebrow">In development</p><h3>Black Liturgy</h3>
         <p class="meta" lang="ru">Чёрная литургия</p>
         <p>A forthcoming NOTES ISKAREOTUS album, conceived as a dark fantasy cycle. A release date has not been announced.</p>
       </div>
     </section>
-    <section class="chapter columns media" id="featured">
+    <div class="press-divider" aria-hidden="true"><img src="images/dividers/gate.webp" alt="" width="1200" height="210" loading="lazy" decoding="async"></div><section class="chapter columns media press-scene press-feature" id="featured"><span class="forged-frame forged-frame--gargoyle" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <div>
         <p class="eyebrow">02 / Featured video</p><h2>Spires with Gargoyles</h2>
         <p class="meta" lang="ru">Шпили с горгульями</p>
         <p>A lone figure carries a lantern into a castle, watched by faces carved in stone. The track is from <em>World of the Red Moon</em>.</p>
         <div class="actions"><a class="button" href="https://band.link/QFJIl">Find the album on streaming services</a><a class="button secondary" href="./#clip-spires" hreflang="ru">Open the official screening room</a></div>
       </div>
-      <div class="screen">
+      <div class="screen"><span class="forged-frame forged-frame--gargoyle" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <video controls playsinline preload="none" poster="images/clips/spires.webp" aria-label="Spires with Gargoyles music video">
           <source src="videos/spires.mp4" type="video/mp4">
           <a href="videos/spires.mp4">Open the video file</a>.
         </video>
       </div>
     </section>
-    <section class="chapter" id="worlds">
+    <div class="press-divider" aria-hidden="true"><img src="images/dividers/portals.webp" alt="" width="1200" height="210" loading="lazy" decoding="async"></div><section class="chapter press-scene press-worlds" id="worlds"><span class="forged-frame forged-frame--dragon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <p class="eyebrow">03 / Companion projects</p><h2>Two other worlds</h2>
       <ul class="worlds">
-        <li><h3><a href="fairy-tale-land.html#nav-tracks" hreflang="ru">FAIRY TALE LAND</a></h3><p>Slavic myth meets neon-lit cyberpunk. Start with <em>Dark Nav</em> on the official site.</p></li>
-        <li><h3><a href="s-habas-h.html#sumrachny-koven" hreflang="ru">S-HABAS-H</a></h3><p>Gothic witch house set in a world where monsters tell scary stories about humans and daylight is the danger. Start with <em>Twilight Coven</em>.</p></li>
+        <li class="press-world press-world--fairy"><a class="press-world-art" href="fairy-tale-land.html#nav-tracks" hreflang="ru" tabindex="-1" aria-hidden="true"><img src="images/portals/fairy-tale-land-logo.webp" alt="" loading="lazy" decoding="async"></a><h3><a href="fairy-tale-land.html#nav-tracks" hreflang="ru">FAIRY TALE LAND</a></h3><p>Slavic myth meets neon-lit cyberpunk. Start with <em>Dark Nav</em> on the official site.</p></li>
+        <li class="press-world press-world--shabas"><a class="press-world-art" href="s-habas-h.html#sumrachny-koven" hreflang="ru" tabindex="-1" aria-hidden="true"><img src="images/portals/s-habas-h-logo.webp" alt="" loading="lazy" decoding="async"></a><h3><a href="s-habas-h.html#sumrachny-koven" hreflang="ru">S-HABAS-H</a></h3><p>Gothic witch house set in a world where monsters tell scary stories about humans and daylight is the danger. Start with <em>Twilight Coven</em>.</p></li>
       </ul>
     </section>
-    <section class="chapter columns" id="assets">
+    <div class="press-divider" aria-hidden="true"><img src="images/dividers/seal.webp" alt="" width="1200" height="210" loading="lazy" decoding="async"></div><section class="chapter columns press-scene press-assets" id="assets"><span class="forged-frame forged-frame--raven" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <div>
         <p class="eyebrow">04 / Press assets</p><h2>Artwork and bio</h2>
         <p>Credit: NOTES ISKAREOTUS. For other uses or additional material, please get in touch.</p>
         <div class="actions assets"><a class="button" href="images/logo.jpg" download="NOTES-ISKAREOTUS-artwork.jpg">Project artwork · JPG</a><a class="button secondary" href="images/clips/spires.webp" download="NOTES-ISKAREOTUS-Spires-with-Gargoyles.webp">Video artwork · WebP</a><a class="button secondary" href="press-bio-en.txt" download="NOTES-ISKAREOTUS-bio-EN.txt">English bio · TXT</a></div>
       </div>
-      <div class="ornament" id="contact">
+      <div class="ornament" id="contact"><span class="forged-frame forged-frame--moon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <p class="eyebrow">05 / Contact</p><h2>Press &amp; labels</h2>
         <p>For interviews, editorial features, release partnerships and soundtrack commissions, contact Sergey Lipatov.</p>
-        <div class="actions"><a class="button" href="https://t.me/Wechernihuter">Contact via Telegram</a></div>
+        <div class="actions"><a class="button" href="https://t.me/Wechernihuter">Contact via Telegram</a><button id="copy-press" class="button secondary" type="button" hidden>Copy press kit link</button></div>
+        <input id="press-link" type="url" aria-label="Press kit link" readonly hidden>
+        <span id="copy-press-status" class="press-status" role="status"></span>
       </div>
     </section>
   </div>
