@@ -92,3 +92,82 @@
     .prav-album,.prav-track,.prav-intro h2,.prav-track-actions a,#prav-track-title,#prav-play,#prav-status {box-shadow:none;text-shadow:none;color:CanvasText;border-color:CanvasText;}
     .prav-bridge,#prav-spectrum {display:none;}
 }
+
+/* The cast, enamel-inlaid frame belongs only to the world of light. */
+@font-face {
+    font-family:"Prav Yeseva";src:url("../fonts/prav/YesevaOne-Regular.ttf") format("truetype");
+    font-style:normal;font-weight:400;font-display:swap;
+}
+.prav-bridge {
+    display:block;width:min(92%,69rem);height:auto;line-height:0;
+    margin:clamp(1.4rem,4vw,3.4rem) auto clamp(1rem,3vw,2.4rem);
+    background:none;filter:drop-shadow(0 6px 7px #050c13) drop-shadow(0 0 13px #5cf0db44);
+}
+.prav-bridge svg {display:block;width:100%;height:auto;overflow:visible;}
+.prav-current {stroke-dasharray:16 300;stroke-dashoffset:18;opacity:.72;}
+.prav-album {
+    position:relative;isolation:isolate;border-color:#d0aa68;
+    padding:clamp(1.35rem,4.9vw,4.25rem);
+    box-shadow:inset 0 0 0 5px #101c1d,inset 0 0 0 8px #385458,
+        0 14px 40px #020b12c4,0 0 26px #edb44f24;
+}
+.prav-album::before,.prav-cover-frame::after,.prav-poster::after,.prav-tracks .fairy-spectrum::before {
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    border:1px solid transparent;
+    border-image:url("../images/portals/prav/prav-metal.svg") 100 / var(--prav-frame-width, 26px) round;
+}
+.prav-album::before {
+    --prav-frame-width:clamp(30px,5vw,66px);inset:-4px;z-index:-1;
+    filter:drop-shadow(0 3px 2px #0c1014) drop-shadow(0 0 5px #88fff04d);
+}
+.prav-cover-frame {
+    position:relative;display:block;margin:0;min-width:0;
+    padding:clamp(.35rem,.85vw,.64rem);border:1px solid #8a6738;
+    background:linear-gradient(143deg,#f8deb0,#614728 26%,#25434a 56%,#6b4d26);
+    box-shadow:0 10px 18px #040a11bf,0 0 15px #f7c46d30;
+}
+.prav-cover-frame::after {
+    --prav-frame-width:clamp(30px,5vw,57px);inset:-2px;
+    filter:drop-shadow(0 2px 1px #152225);
+}
+.prav-cover {border-radius:0;border:1px solid #ead092;box-shadow:none;}
+.prav-intro h2,.prav-tracks > h3 {
+    font-family:"Prav Yeseva",Georgia,serif;font-weight:400;font-style:normal;
+    letter-spacing:-.018em;color:#fff0c7;line-height:1.05;
+    text-shadow:0 2px #7b4e27,0 4px 7px #120c0a,0 0 24px #f7c36648;
+}
+.prav-intro h2 {font-size:clamp(2.14rem,5.65vw,5.2rem);}
+.prav-tracks > h3 {font-size:clamp(1.55rem,3.65vw,2.8rem);text-wrap:balance;}
+.prav-intro .world-kicker {color:#b4fff2;}
+.prav-track {border-color:#c09759;background:linear-gradient(145deg,#253236,#141c22 70%,#2c2317);}
+.prav-poster {position:relative;}
+.prav-poster::after {
+    --prav-frame-width:20px;inset:-1px;opacity:.94;
+    filter:drop-shadow(0 1px 2px #121514);
+}
+.prav-track-info h3 {
+    font-family:"Prav Yeseva",Georgia,serif;font-weight:400;
+    line-height:1.18;color:#fff0ce;text-shadow:0 1px 1px #080b11;
+}
+.prav-tracks .fairy-spectrum::before {
+    --prav-frame-width:22px;inset:-2px;z-index:0;opacity:.85;
+}
+@media (max-width:770px) {
+    .prav-cover-frame {width:min(100%,32rem);margin-inline:auto;box-sizing:border-box;}
+    .prav-cover {width:100%;}
+    .prav-bridge {width:98%;}
+}
+@supports (animation-timeline:view()) {
+    @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+        .prav-current {animation:prav-solar-impulse linear both;animation-timeline:view();animation-range:entry 0% exit 100%;}
+        @keyframes prav-solar-impulse {
+            from {stroke-dashoffset:0;opacity:.4}
+            45% {opacity:1}
+            to {stroke-dashoffset:-390;opacity:.6}
+        }
+    }
+}
+@media (forced-colors:active) {
+    .prav-album::before,.prav-cover-frame::after,.prav-poster::after,.prav-tracks .fairy-spectrum::before {display:none;}
+    .prav-intro h2,.prav-tracks > h3,.prav-track-info h3 {color:CanvasText;text-shadow:none;}
+}
