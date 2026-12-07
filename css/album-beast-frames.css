@@ -1,0 +1,72 @@
+/* Real bas-relief surrounds, built outside the cover, like the cinema mounts. */
+.cover-reliquary--notes[data-cover="notes-moon"] {--beast-art:url("../images/cover-frames/beasts/dragon.webp");--rail-edge:#cca481;--rail-face:#71503c;--rail-night:#2c1a20;--rail-gem:#a74f54;}
+.cover-reliquary--notes[data-cover="notes-threshold"] {--beast-art:url("../images/cover-frames/beasts/bone-wolf.webp");--rail-edge:#bcc5b4;--rail-face:#566056;--rail-night:#232c28;--rail-gem:#688a86;}
+.cover-reliquary--notes[data-cover="notes-halo"] {--beast-art:url("../images/cover-frames/beasts/gargoyle.webp");--rail-edge:#b9b6c5;--rail-face:#535360;--rail-night:#27232e;--rail-gem:#8c83ac;}
+.cover-reliquary--notes[data-cover="notes-flame"] {--beast-art:url("../images/cover-frames/beasts/cerberus.webp");--rail-edge:#d2aa83;--rail-face:#774d3d;--rail-night:#361f21;--rail-gem:#d07955;}
+.cover-reliquary--notes[data-cover="notes-earth"] {--beast-art:url("../images/cover-frames/beasts/griffin.webp");--rail-edge:#ccbc8a;--rail-face:#706044;--rail-night:#2f281b;--rail-gem:#a28b62;}
+.cover-reliquary--notes {
+    --beast-size:clamp(68px,10.15vw,145px);
+    --beast-gutter:clamp(9px,1.6vw,24px);
+    padding:calc(var(--beast-size) * .62) var(--beast-gutter) var(--beast-gutter);
+    border:1px solid var(--rail-edge);
+    border-radius:4px;
+    background:
+      repeating-linear-gradient(123deg,transparent 0 7px,#21162070 8px,#e7c09a28 9px,transparent 10px 17px),
+      linear-gradient(140deg,var(--rail-edge),var(--rail-face) 21%,var(--rail-night) 48%,var(--rail-face) 71%,var(--rail-edge));
+    box-shadow:0 8px 17px #07050bcf,inset 0 0 0 2px #110d12,inset 0 0 0 4px var(--rail-face),
+      inset 0 0 0 5px var(--rail-edge),inset 0 0 19px #170e13b0;
+}
+.cover-reliquary--notes::after {
+    display:block;inset:3px 5px;width:auto;height:auto;border:0;filter:none;
+    background:
+      linear-gradient(90deg,#0d0910,var(--rail-edge) 20%,var(--rail-face) 43%,var(--rail-night) 76%,var(--rail-edge) 91%,#110d14) left center / 9px 100%,
+      linear-gradient(270deg,#0d0910,var(--rail-edge) 20%,var(--rail-face) 43%,var(--rail-night) 76%,var(--rail-edge) 91%,#110d14) right center / 9px 100%,
+      linear-gradient(0deg,#0d0910,var(--rail-edge) 22%,var(--rail-face) 51%,var(--rail-night) 78%,var(--rail-edge) 91%,#110d14) center bottom / 100% 11px;
+    background-repeat:no-repeat;
+    z-index:0;
+}
+.album-beast-metal {position:absolute;inset:0;pointer-events:none;z-index:1;}
+.album-beast-metal::before {
+    content:"";position:absolute;top:calc(var(--beast-size) * .13);left:7px;right:7px;
+    height:calc(var(--beast-size) * .35);
+    background:
+      radial-gradient(ellipse at 50% 56%,var(--rail-gem),transparent 41%),
+      repeating-linear-gradient(115deg,transparent 0 11px,#1d131b84 12px,#e7bd9060 13px,transparent 16px 24px),
+      linear-gradient(0deg,#130b11 0%,var(--rail-face) 16%,var(--rail-edge) 24%,var(--rail-face) 31%,var(--rail-night) 55%,var(--rail-face) 75%,var(--rail-edge) 83%,#140d12 100%);
+    border-top:1px solid var(--rail-edge);border-bottom:1px solid #24131b;
+    box-shadow:0 7px 10px #09070ac2,inset 0 0 0 2px #2d2025;
+}
+.album-beast-metal i:nth-child(-n+2) {
+    position:absolute;top:-1px;width:var(--beast-size);aspect-ratio:1;
+    background:var(--beast-art) center/contain no-repeat;
+    filter:drop-shadow(0 3px 2px #0b060adf);
+}
+.album-beast-metal i:first-child {left:-1px;}
+.album-beast-metal i:nth-child(2) {right:-1px;transform:scaleX(-1);}
+.album-beast-metal i:nth-child(n+3) {
+    position:absolute;bottom:0;width:calc(var(--beast-gutter) * 2.08);
+    aspect-ratio:1;background:linear-gradient(147deg,var(--rail-edge) 0 5%,var(--rail-face) 23%,#24171f 49%,var(--rail-edge) 60%,var(--rail-face) 77%,var(--rail-night) 100%);
+    border:1px solid var(--rail-edge);box-shadow:inset 0 0 0 2px #2d2126,0 2px 3px #0b060acd;
+    clip-path:polygon(0 8%,24% 8%,24% 33%,69% 78%,100% 78%,100% 100%,0 100%);
+}
+.album-beast-metal i:nth-child(3) {left:0;}
+.album-beast-metal i:nth-child(4) {right:0;transform:scaleX(-1);}
+.cover-reliquary--notes > img {
+    position:relative;z-index:2;
+    height:auto;object-fit:contain;border-color:var(--rail-edge);
+    box-shadow:0 0 0 1px #1d141a;
+}
+.world-cover:has(> .cover-reliquary--notes) {aspect-ratio:auto;}
+.world-cover > .cover-reliquary--notes {height:auto;}
+.world-cover .cover-reliquary--notes > img {height:auto;}
+.album .cover-reliquary--notes {--beast-size:clamp(53px,7.35vw,104px);}
+.cover-reliquary--notes.cover-reliquary--hero {--beast-size:clamp(82px,12vw,153px);}
+@media(max-width:700px) {
+    .cover-reliquary--notes {--beast-size:clamp(69px,20.5vw,119px);--beast-gutter:clamp(11px,3.7vw,18px);}
+    .album .cover-reliquary--notes {--beast-size:clamp(46px,14vw,77px);--beast-gutter:clamp(7px,2.2vw,12px);}
+}
+@media(forced-colors:active) {
+    .album-beast-metal,.cover-reliquary--notes::after {display:none;}
+    .cover-reliquary--notes {background:Canvas;border:1px solid CanvasText;box-shadow:none;padding:5px;}
+    .cover-reliquary--notes > img {border-color:CanvasText;box-shadow:none;}
+}
