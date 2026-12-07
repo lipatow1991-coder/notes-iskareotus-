@@ -171,3 +171,47 @@
     .prav-album::before,.prav-cover-frame::after,.prav-poster::after,.prav-tracks .fairy-spectrum::before {display:none;}
     .prav-intro h2,.prav-tracks > h3,.prav-track-info h3 {color:CanvasText;text-shadow:none;}
 }
+
+/* The solar crest and botanical reliefs are mounted on the album frame. */
+.prav-bridge {margin-bottom:clamp(2.7rem,6.4vw,6.5rem);}
+.prav-grove {
+    position:absolute;inset:0;z-index:2;pointer-events:none;
+    overflow:visible;
+}
+.prav-grove > svg {
+    position:absolute;display:block;
+    filter:drop-shadow(1px 3px 2px #080d0dcb);
+}
+.prav-grove-crown {
+    width:clamp(70px,11vw,166px);height:auto;aspect-ratio:200/131;
+    top:0;left:50%;transform:translate(-50%,-61%);
+    filter:drop-shadow(0 2px 2px #24190f) drop-shadow(0 0 11px #ffcc7366)!important;
+}
+.prav-grove-birches-left,.prav-grove-birches-right {
+    width:clamp(42px,7.4vw,110px);height:auto;aspect-ratio:155/410;
+    top:clamp(1.5rem,5vw,4.75rem);
+}
+.prav-grove-birches-left {left:0;transform:translateX(-34%);}
+.prav-grove-birches-right {right:0;transform:translateX(34%) scaleX(-1);}
+.prav-grove-blooms-left,.prav-grove-blooms-right {
+    width:clamp(70px,12vw,168px);height:auto;aspect-ratio:244/174;
+    bottom:0;
+}
+.prav-grove-blooms-left {left:0;transform:translate(-9%,16%);}
+.prav-grove-blooms-right {right:0;transform:translate(9%,16%) scaleX(-1);}
+.prav-album {padding-bottom:clamp(2.45rem,7vw,6.4rem);}
+@media(max-width:600px) {
+    .prav-grove-birches-left {transform:translateX(-17%);}
+    .prav-grove-birches-right {transform:translateX(17%) scaleX(-1);}
+    .prav-grove-crown {width:80px;}
+}
+@media(forced-colors:active) {.prav-grove {display:none;}}
+.prav-grove-buds-left,.prav-grove-buds-right {
+    width:clamp(39px,6.8vw,96px);height:auto;aspect-ratio:244/174;
+    top:calc(clamp(1.5rem,5vw,4.75rem) + clamp(78px,16vw,235px));
+}
+.prav-grove-buds-left {left:0;transform:translateX(-14%);}
+.prav-grove-buds-right {right:0;transform:translateX(14%) scaleX(-1);}
+@media(min-width:771px) {
+    .prav-intro {padding-inline-end:clamp(.45rem,1.7vw,1.55rem);}
+}
