@@ -1,0 +1,68 @@
+/* Keep the Gothic artwork and red/violet palette, not the ornamental glyphs
+   or heavy outlines that obscured Cyrillic at small sizes. */
+.shabas-world {
+    --manuscript: Georgia, "Times New Roman", serif;
+    --blackletter: var(--manuscript);
+    --ink-red: #ffc1ca;
+    --ink-violet: #ead2ff;
+    --ink-red-copy: #ffe0e4;
+    --ink-violet-copy: #f0e2fa;
+}
+.shabas-world .witch-hero h1 {
+    font-size: clamp(1.6rem, 11.6cqi, 5.2rem);
+    letter-spacing: .015em;
+    line-height: 1.12;
+}
+.shabas-world :is(.witch-hero h1, .witch-content h2, .koven-heading h2,
+    .witch-dossier h3, .witch-sound-note h3, .witch-album-intro h3, .sofia-copy h3) {
+    font-weight: 700;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 2px 3px #09050d, 0 0 12px #09050d;
+}
+.shabas-world :is(.witch-content h2, .koven-heading h2) {
+    font-size: clamp(1.7rem, 5.4vw, 4.25rem);
+    line-height: 1.14;
+}
+.shabas-world :is(.witch-content h2, .koven-heading h2)::first-letter {font-size: 1em;}
+.shabas-world .sofia-copy h3 {
+    font-size: clamp(1.85rem, 4.9vw, 3.65rem);
+    line-height: 1.16;
+}
+.shabas-world :is(.witch-hero-line, .sofia-copy .sofia-role) {
+    font: 650 clamp(1.02rem, 1.8vw, 1.27rem)/1.44 system-ui, sans-serif;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 1px 3px #09050d;
+}
+.shabas-world :is(.sofia-copy > p, .witch-hero .world-lead, .witch-content .witch-story,
+    .witch-dossier p:last-child, .witch-sound-note p, .witch-album-intro p) {
+    font: 500 clamp(1rem, 1.35vw, 1.125rem)/1.65 system-ui, sans-serif;
+    text-shadow: none;
+}
+.shabas-world .world-nav a.potion-link,
+.shabas-world .world-footer .potion-link,
+.shabas-world .potion-link .potion-label,
+.shabas-world .world-nav a.potion-link > span:not(.potion-liquid) {
+    font: 700 clamp(.875rem, 1.23vw, 1.0625rem)/1.18 system-ui, sans-serif;
+    letter-spacing: 0;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 1px 2px #09050d, 0 0 4px #09050d;
+}
+.shabas-world .potion-liquid::after {
+    background: radial-gradient(ellipse at 50% 57%, #0e0713 14%, #100713ec 42%, transparent 82%),
+                radial-gradient(ellipse at 50% 12%, #fff9ef31, transparent 31%);
+}
+@media (max-width: 760px) {
+    .shabas-world .world-nav a.potion-link,
+    .shabas-world .world-nav a.potion-link > span:not(.potion-liquid) {
+        font-size: clamp(.6875rem, 2.85vw, .875rem);
+    }
+    .shabas-world .world-nav a.potion-link > span:not(.potion-liquid) {max-width: 98%;}
+}
+@media (forced-colors: active) {
+    .shabas-world :is(.witch-hero h1, .witch-content h2, .koven-heading h2,
+        .witch-dossier h3, .witch-sound-note h3, .witch-album-intro h3, .witch-hero-line,
+        .sofia-copy h3, .sofia-copy .sofia-role) {text-shadow: none;}
+    .shabas-world .world-nav a.potion-link > span:not(.potion-liquid),
+    .shabas-world .world-footer .potion-link,
+    .shabas-world .potion-link .potion-label {color: LinkText; text-shadow: none;}
+}
