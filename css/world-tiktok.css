@@ -1,0 +1,69 @@
+/* One substantial, direct profile link paired with each world's original logo. */
+.world-identity {
+    justify-self:center;align-self:center;width:min(100%,408px);min-width:0;
+    display:grid;justify-items:center;gap:clamp(.82rem,1.55vw,1.42rem);
+}
+.world-identity .world-portrait {width:100%;margin:0;}
+.world-tiktok-cta {
+    --tt-accent:#69f4e6;--tt-deep:#063943;--tt-ink:#101c31;--tt-secondary:#ff77cb;
+    --tt-rim:url("../images/portals/forge/tech-ring.svg");
+    position:relative;isolation:isolate;box-sizing:border-box;
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+    align-items:center;gap:clamp(.42rem,1.35vw,.9rem);
+    width:100%;min-width:0;min-height:clamp(85px,9vw,116px);
+    padding:.94rem clamp(1.12rem,3.45vw,2.9rem);
+    color:#fff9fb;text-decoration:none;border-radius:26%;text-align:left;
+}
+.world-tiktok-cta--shabas {
+    --tt-accent:#d9a4ff;--tt-deep:#4a215a;--tt-ink:#221124;--tt-secondary:#fa6279;
+    --tt-rim:url("../images/portals/shabas/thorn-ring.svg");
+}
+.world-tiktok-cta::before,.world-tiktok-cta::after {
+    content:"";position:absolute;pointer-events:none;
+}
+.world-tiktok-cta::before {
+    inset:13% 7% 14%;z-index:-2;border-radius:45%/40%;
+    background:
+      radial-gradient(ellipse at 21% 120%,color-mix(in srgb,var(--tt-secondary) 49%,transparent),transparent 58%),
+      radial-gradient(ellipse at 82% -10%,color-mix(in srgb,var(--tt-accent) 67%,transparent),transparent 67%),
+      linear-gradient(162deg,var(--tt-deep),var(--tt-ink) 53%);
+    border:1px solid var(--tt-accent);
+    box-shadow:inset 0 0 14px color-mix(in srgb,var(--tt-accent) 55%,transparent),0 0 17px color-mix(in srgb,var(--tt-accent) 38%,transparent);
+}
+.world-tiktok-cta::after {
+    inset:0;z-index:-1;background:var(--tt-rim) center/100% 100% no-repeat;
+    filter:drop-shadow(0 3px 4px #07050cca);
+}
+.world-tiktok-icon {
+    display:grid;place-items:center;width:clamp(1.72rem,3.8vw,2.82rem);aspect-ratio:1;
+    border:1px solid color-mix(in srgb,var(--tt-accent) 66%,transparent);border-radius:22%;
+    color:#fff9f8;background:#11121c;
+    box-shadow:inset 0 0 8px color-mix(in srgb,var(--tt-accent) 28%,transparent),0 3px 5px #050611a4;
+}
+.world-tiktok-icon svg {
+    width:72%;height:auto;filter:drop-shadow(-1.1px -1px var(--tt-accent)) drop-shadow(1.1px 1px var(--tt-secondary));
+}
+.world-tiktok-copy {min-width:0;display:grid;gap:.19rem;line-height:1.14;text-shadow:0 2px 3px #07040a,0 0 6px #02040e;}
+.world-tiktok-label {font:760 clamp(.95rem,2.25vw,1.52rem)/1.1 system-ui,sans-serif;letter-spacing:0;}
+.world-tiktok-handle {font:620 clamp(.66rem,1.3vw,.92rem)/1.18 system-ui,sans-serif;color:#e9e8fb;overflow-wrap:anywhere;}
+.world-tiktok-arrow {color:var(--tt-accent);font:760 clamp(1rem,2.6vw,1.6rem)/1 system-ui,sans-serif;text-shadow:0 2px 3px #05060c;}
+.world-tiktok-cta:is(:focus-visible,:hover)::before {
+    box-shadow:inset 0 0 17px color-mix(in srgb,var(--tt-accent) 71%,transparent),0 0 25px color-mix(in srgb,var(--tt-accent) 67%,transparent);
+}
+.world-tiktok-cta:focus-visible {outline:2px solid #fff;outline-offset:3px;}
+@media(max-width:760px) {
+    .world-identity {width:min(100%,318px);}
+    .world-identity .world-portrait {width:min(100%,280px);}
+    .world-tiktok-cta {width:min(100%,310px);padding-inline:clamp(.96rem,6vw,2rem);min-height:86px;}
+    .world-tiktok-label {font-size:clamp(.94rem,4.5vw,1.23rem);}
+    .world-tiktok-handle {font-size:clamp(.71rem,3vw,.94rem);}
+}
+@media(forced-colors:active) {
+    .world-tiktok-cta {color:LinkText;background:Canvas;border:1px solid LinkText;border-radius:4px;}
+    .world-tiktok-cta::before,.world-tiktok-cta::after {display:none;}
+    .world-tiktok-cta :is(.world-tiktok-copy,.world-tiktok-icon,.world-tiktok-arrow,.world-tiktok-handle) {
+        color:LinkText;background:Canvas;box-shadow:none;text-shadow:none;
+    }
+    .world-tiktok-icon svg {filter:none;}
+}
+.world-tiktok-arrow svg {display:block;width:clamp(.83rem,1.85vw,1.32rem);height:auto;filter:drop-shadow(0 1px 2px #06050d);}
