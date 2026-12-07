@@ -1,0 +1,124 @@
+/* A full-width landscape behind the chapter and its approach. Frames,
+   poster art and text surfaces are independent of the scenery. */
+.scenery-stage {
+    position:relative;isolation:isolate;display:flow-root;
+    --scenery-position:50% center;
+    --scenery-mask:linear-gradient(180deg,#000a,#0005 15%,#0003 72%,#0009);
+    background:var(--scenery-mask),var(--scenery-art) var(--scenery-position)/cover no-repeat var(--scenery-ink,#15212a);
+}
+.scenery-stage::before {
+    content:"";position:absolute;z-index:-1;inset:0 0 auto;height:min(100%,64vw);
+    pointer-events:none;
+    background:linear-gradient(180deg,#0b11295e,#0b112928 34%,#0b11292b),
+      var(--scenery-art) var(--scenery-position)/cover no-repeat;
+    mask-image:linear-gradient(#000 35%,transparent);
+}
+.scenery-stage::after {
+    content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,#050b16ad,transparent min(12vw,140px),transparent calc(100% - min(10vw,110px)),#090c18b3);
+}
+.scene-fairy-city {--scenery-art:url("../images/portals/fairy-city.webp");--scenery-pocket:url("../images/portals/fairy-city-mobile.webp");--scenery-position:56% center;}
+.scene-fairy-workshop {--scenery-art:url("../images/portals/fairy-workshop.webp");--scenery-pocket:url("../images/portals/fairy-workshop-mobile.webp");--scenery-position:57% center;}
+.scene-fairy-nav {--scenery-art:url("../images/portals/temnaya-nav-scene.webp");--scenery-pocket:url("../images/portals/temnaya-nav-scene-mobile.webp");--scenery-position:58% center;}
+.scene-fairy-bridge {--scenery-art:url("../images/portals/fairy-bridge.webp");--scenery-pocket:url("../images/portals/fairy-bridge-mobile.webp");--scenery-position:53% center;}
+.scene-fairy-prav {--scenery-art:url("../images/portals/prav/prav-landscape.webp");--scenery-pocket:url("../images/portals/prav/prav-landscape-mobile.webp");--scenery-position:52% center;--scenery-ink:#465536;}
+.scene-shabas-gates {--scenery-art:url("../images/portals/shabas/castle-gates.webp");--scenery-pocket:url("../images/portals/shabas/castle-gates-mobile.webp");--scenery-position:61% center;}
+.scene-shabas-orchard {--scenery-art:url("../images/portals/shabas/castle-orchard.webp");--scenery-pocket:url("../images/portals/shabas/castle-orchard-mobile.webp");--scenery-position:56% center;}
+.scene-shabas-hall {--scenery-art:url("../images/portals/shabas/castle-hall.webp");--scenery-pocket:url("../images/portals/shabas/castle-hall-mobile.webp");--scenery-position:57% center;}
+.scene-shabas-archive {--scenery-art:url("../images/portals/shabas/castle-archive.webp");--scenery-pocket:url("../images/portals/shabas/castle-archive-mobile.webp");--scenery-position:58% center;}
+.shabas-world .scenery-stage {
+    --scenery-ink:#261b2e;
+    --scenery-mask:linear-gradient(180deg,#20132c8c,#28192d47 28%,#19162565 70%,#180e209f);
+}
+.fairy-site .scenery-stage > :is(#world,#about-world,#temnaya-nav,#nav-tracks),
+.shabas-world .scenery-stage > :is(#world,#about-world,#sumrachny-koven,#world-media) {
+    background:var(--scene-shade);
+}
+.fairy-site .scenery-stage > :is(#about-world,#nav-tracks)::after,
+.shabas-world .scenery-stage > :is(#about-world,#world-media)::before {display:none;}
+.fairy-site .scene-fairy-prav {
+    --scenery-mask:linear-gradient(180deg,#32281742,#1528293c 41%,#162c2855 72%,#282a21b6);
+}
+.fairy-site .prav-album {
+    background:
+      radial-gradient(ellipse at 77% 6%,#563f22b0,transparent 50%),
+      linear-gradient(144deg,#0b1c22a6,#172c2fc9 52%,#0e2527a8);
+}
+.fairy-site .prav-intro {
+    background:linear-gradient(110deg,#10252ae8,#152629a6);
+    border-left:1px solid #bcdfb18c;padding:clamp(.7rem,1.8vw,1.5rem);
+    box-shadow:0 8px 22px #10141b44;
+}
+.fairy-site .fairy-album-picker {
+    width:min(calc(100% - 2rem),34rem);padding:.38rem .85rem;
+    background:linear-gradient(110deg,#151c30ee,#1f283bc4);
+    border:1px solid #778b9f5e;border-radius:12px;
+}
+.fairy-site :is(.fairy-lore-head,.fairy-track-heading,.nav-album-content),
+.shabas-world :is(.witch-content > header,.koven-heading) {
+    text-shadow:0 1px 3px #06070d,0 3px 14px #05040c;
+}
+/* Keep a landscape visible in the approaches between the NOTES chapters. */
+.scenery-lintel {--scenery-mask:linear-gradient(90deg,#1b0e1569,#1109119f,#190c145e);}
+.scenery-lintel::before,.scenery-lintel::after {display:none;}
+.scenery-lintel--gate {--scenery-art:url("../images/chapters/cinema.webp");--scenery-pocket:url("../images/chapters/cinema-mobile.webp");--scenery-position:50% 40%;}
+.scenery-lintel--rose {--scenery-art:url("../images/chapters/discography.webp");--scenery-pocket:url("../images/chapters/discography-mobile.webp");--scenery-position:50% 46%;}
+.scenery-lintel--seal {--scenery-art:url("../images/bg_runes.jpg");--scenery-position:50% 46%;}
+.scenery-lintel--portals {--scenery-art:url("../images/chapters/worlds.webp");--scenery-pocket:url("../images/chapters/worlds-mobile.webp");--scenery-position:50% 53%;}
+.artist-home:not(.commission-page) .artist-footer {
+    background:linear-gradient(180deg,#0c181ce8,#111019ba),url("../images/chapters/worlds.webp") 50% 60%/cover no-repeat;
+}
+.fairy-site .world-footer {
+    background:linear-gradient(180deg,#17292ce0,#171e32b2),url("../images/portals/prav/prav-landscape.webp") center 65%/cover no-repeat;
+}
+.shabas-world .world-footer {
+    background:linear-gradient(180deg,#241931d9,#130d1be3),url("../images/portals/shabas/castle-archive.webp") center 68%/cover no-repeat;
+}
+.fairy-site .world-header {
+    background:linear-gradient(180deg,#1e3846e3,#0b1524ed),url("../images/portals/fairy-city.webp") 60% 36%/cover no-repeat;
+}
+.shabas-world .world-header {
+    background:linear-gradient(180deg,#3b2a37dc,#181021ef),url("../images/portals/shabas/castle-gates.webp") 64% 42%/cover no-repeat;
+}
+/* Service pages share the artist identity, each with a different view. */
+body[data-site-scenery] {position:relative;isolation:isolate;}
+body[data-site-scenery]::before {
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(90deg,#180c179d,#100915de 35%,#140b15e0 63%,#24161d91),
+      var(--service-scene,url("../images/chapters/discography.webp")) var(--service-position,center)/cover no-repeat;
+}
+body[data-site-scenery="events"] {--service-scene:url("../images/chapters/discography.webp");--service-position:68% center;}
+body[data-site-scenery="games"] {--service-scene:url("../images/bg1.jpg");--service-position:70% center;}
+body[data-site-scenery="commercial"] {--service-scene:url("../images/chapters/cinema.webp");--service-position:50% center;}
+body[data-site-scenery="portfolio"] {--service-scene:url("../images/chapters/worlds.webp");--service-position:55% center;}
+body[data-site-scenery="orders"],body[data-site-scenery="brief"] {--service-scene:url("../images/bg_dungeon.jpg");--service-position:55% center;}
+.commission-page #orders {
+    background:
+      linear-gradient(90deg,#130e18c4,#161019e0 46%,#1d131ce6 65%,#120b13b2),
+      url("../images/bg_dungeon.jpg") center/cover no-repeat;
+}
+.commission-page .artist-footer {background:linear-gradient(0deg,#1c111de1,#130c14e5);}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference) {
+    .fairy-relics .scenery-stage > section:target > .relic-frame {animation:relic-response .55s ease-out both;}
+}
+@media(max-width:760px) {
+    .scenery-stage {--scenery-art:var(--scenery-pocket,var(--scenery-fallback,url("../images/bg_runes.jpg")));}
+    .scenery-stage::before {height:min(100%,120vw);}
+    .scenery-lintel--seal {--scenery-fallback:url("../images/bg_runes.jpg");}
+    .fairy-site .fairy-album-picker {box-sizing:border-box;}
+    .fairy-site .world-footer {background:linear-gradient(180deg,#17292ce0,#171e32b2),url("../images/portals/prav/prav-landscape-mobile.webp") center 65%/cover no-repeat;}
+    body[data-site-scenery]::before {
+        background:linear-gradient(180deg,#180c1799,#100915dd 42%,#140b15ee 84%),
+          var(--service-scene,url("../images/chapters/discography.webp")) var(--service-position,center)/cover no-repeat;
+    }
+}
+@media(forced-colors:active) {
+    .scenery-stage,.fairy-site .scenery-stage > :is(#world,#about-world,#temnaya-nav,#nav-tracks),
+    .shabas-world .scenery-stage > :is(#world,#about-world,#sumrachny-koven,#world-media),
+    .fairy-site .prav-album,.fairy-site .prav-intro,.fairy-site .fairy-album-picker,
+    .fairy-site .world-header,.shabas-world .world-header,
+    .fairy-site .world-footer,.shabas-world .world-footer,.artist-home .artist-footer,.commission-page #orders {
+        background:Canvas;color:CanvasText;box-shadow:none;text-shadow:none;
+    }
+    .scenery-stage::before,.scenery-stage::after,body[data-site-scenery]::before {display:none;}
+}
