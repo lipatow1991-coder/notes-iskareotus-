@@ -6,7 +6,8 @@
     const status = document.querySelector('#feedback-status');
     const copy = document.querySelector('#feedback-copy');
     const support = document.querySelector('#support-contact');
-    const draft = () => ['NOTES ISKAREOTUS | ' + kind.value, field.value.trim()].join('\n\n');
+    const project = form?.dataset.project || 'NOTES ISKAREOTUS';
+    const draft = () => [project + ' | ' + kind.value, field.value.trim()].join('\n\n');
     if (form && field && kind && count && copy && status) {
         const updateCount = () => { count.textContent = field.value.length + ' / ' + field.maxLength; };
         const hasText = () => {
@@ -39,7 +40,7 @@
     }
     if (support) {
         const url = new URL(support.href);
-        url.searchParams.set('text', 'Привет! Хочу поддержать NOTES ISKAREOTUS. Подскажи, пожалуйста, как это сделать.');
+        url.searchParams.set('text', 'Привет! Хочу поддержать ' + (support.dataset.project || project) + '. Подскажи, пожалуйста, как это сделать.');
         support.href = url.href;
     }
 })();
