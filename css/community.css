@@ -77,3 +77,23 @@
     .community-card :is(label,h3,.collection-label,.community-note,.community-status,.community-count),.community-heading {color:CanvasText;}
     .community-hero-links a {color:LinkText;}
 }
+
+.community-erip {text-align:center;}
+.community-erip .community-erip-label {
+    margin:.6rem 0 .85rem;color:#ffe6bd;font:730 clamp(.92rem,1.6vw,1.05rem)/1.35 system-ui,sans-serif;
+}
+.community-erip-qr {
+    width:min(100%,252px);margin:.3rem auto .8rem;box-sizing:border-box;
+    border:2px solid #d7b382;padding:4px;border-radius:6px;
+    background:#fff;box-shadow:0 0 0 1px #55392a,0 8px 18px #110a12bf;
+}
+.community-erip-qr img {display:block;width:100%;height:auto;aspect-ratio:1;}
+.community-erip .community-erip-hint {
+    margin:.75rem auto .92rem;max-width:35ch;
+    color:#ead8cc;font:400 .9rem/1.52 system-ui,sans-serif;
+}
+.community-erip .community-actions {justify-content:center;}
+@media(forced-colors:active) {
+    .community-erip .community-erip-label,.community-erip .community-erip-hint {color:CanvasText;}
+    .community-erip-qr {forced-color-adjust:none;box-shadow:none;}
+}
